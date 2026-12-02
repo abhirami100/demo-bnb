@@ -5,7 +5,7 @@ import { Accent } from "@/components/ui/Accent";
 import { useI18n } from "@/i18n/I18nProvider";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 
-/** The six "Why BNB" points from the current home page, as a sticky editorial index. */
+/** The "Why choose BnB Group" points from the company profile, as a sticky editorial index. */
 export function WhyBnb() {
   const { t } = useI18n();
   return (

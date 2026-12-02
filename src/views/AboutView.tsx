@@ -56,8 +56,7 @@ export function AboutView({ locale }: { locale: Locale }) {
       <section aria-label={a.pillarsAria} className="container-x pb-24 lg:pb-36">
         <div className="grid gap-4 md:grid-cols-3">
           {PILLARS.map((p, i) => (
-            <Reveal key={p.k} delay={i * 0.08} className={`flex min-h-[22rem] flex-col justify-between rounded-[2rem] p-8 lg:p-10 ${p.tone}`}>
-              <p className="eyebrow opacity-70">0{i + 1}</p>
+            <Reveal key={p.k} delay={i * 0.08} className={`flex min-h-[22rem] flex-col justify-end rounded-[2rem] p-8 lg:p-10 ${p.tone}`}>
               <div>
                 <h2 className="text-h2 font-semibold">{a.pillars[p.k]}</h2>
                 <p className="mt-4 leading-relaxed opacity-85">{t.copy[p.k]}</p>
@@ -78,9 +77,12 @@ export function AboutView({ locale }: { locale: Locale }) {
               </span>
             </SplitReveal>
           </div>
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-line sm:grid-cols-3 lg:grid-cols-5">
+          {/* Dividers are cell borders (not a coloured gap) so an unfilled last row stays card-white.
+              The list overhangs its frame by 1px so the outer right/bottom borders are clipped. */}
+          <div className="overflow-hidden rounded-[1.5rem] border border-line">
+          <ul className="-mb-px -me-px grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
             {CLIENT_LOGOS.map((src, i) => (
-              <li key={src} className="group grid aspect-[3/2] place-items-center bg-card p-6">
+              <li key={src} className="group grid aspect-[3/2] place-items-center border-e border-b border-line bg-card p-6">
                 <img
                   src={src}
                   alt={a.clientLogo(i + 1)}
@@ -90,6 +92,7 @@ export function AboutView({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 

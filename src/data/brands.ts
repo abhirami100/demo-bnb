@@ -1,14 +1,18 @@
 import type { Brand } from "./types";
 
-/** Copy from the existing "Our Brands" page (typos and HTML entities cleaned, wording unchanged). */
+/**
+ * Brand copy from the BnB Group Company Profile (revised edition). Orion and Digno are not in the
+ * profile, so they keep the copy from the existing "Our Brands" page.
+ */
 export const BRANDS: Brand[] = [
   {
     id: "cello",
     name: "Cello",
     logo: "",
     visual: "/brand-assets/cello.webp",
+    tagline: "The Joy of Writing",
     description:
-      "Cello Pen is a vertically integrated manufacturer with strong in house research, product development and marketing capabilities. With its broad portfolio of products and country wide distribution network the Cello® is the number one brand in Saudi Arabia. We are the sole distributor of Cello pen and Cello Trimate is the most selling ball point pen in KSA. We ensure the quality of pen with customized packing, taste and preference of customers.",
+      "Cello Pen is a vertically integrated manufacturer with strong in-house research, product development, and marketing capabilities. With its broad portfolio of smooth-writing instruments and country-wide distribution network, Cello is the number one pen brand in Saudi Arabia. As the sole distributor of Cello pens in the Kingdom—led by Cello Tri-Mate, the most-selling ballpoint pen in KSA—we ensure consistent product excellence tailored to customer tastes and preferences.",
   },
   {
     id: "camlin",
@@ -16,8 +20,9 @@ export const BRANDS: Brand[] = [
     logo: "/brand-assets/brand11.webp",
     visual: "/brand-assets/camlin.webp",
     collection: "camlin",
+    tagline: "Brightening Lives, Adding Colors, Enriching Experiences",
     description:
-      "Where it all started; Brightening lives, adding colors, enriching experiences; Camlin were a single product company. Today, Camel and Camlin have achieved the vision and have over 2000 innovative products. This is why Camel and Camlin are the most recognized stationery and art brand in India as well as abroad. Camlin is the number one brand in India in School Stationeries. After acquiring by the Japan company Kokuyo, Camlin and Camel Brands are one of the leading brands all over the world.",
+      "Camlin began as a single-product company and today, together with its sister brand Camel, offers over 2,000 innovative products—making both names among the most recognized stationery and fine art brands in India and internationally. Camlin is India’s number one brand in school stationery, and since its acquisition by the renowned Japanese corporation KOKUYO, Camlin and Camel have expanded into leading brands on the global stage across colors, crayons, drawing instruments, markers, pens, pencils, and art materials.",
     lines: [
       "Poster Colours", "Sketch Pen", "Colour Pencils", "Plastic Crayons", "Wax Crayons with Glitter", "Drawing Instruments",
       "Fountain Pen Ink", "Fountain Pens", "Permanent Markers", "Krafty Glue Stick", "Sharpener", "Synthetic Erasers",
@@ -30,16 +35,18 @@ export const BRANDS: Brand[] = [
     name: "Smart Kids",
     logo: "",
     visual: "/brand-assets/smartkid.webp",
+    tagline: "Everyday Educational Essentials Built for Learning",
     description:
-      "We supply a comprehensive range of students’ day-to-day essentials including textbooks, notebooks, vocational requirements, trophies & medals, and all other stationeries under the Brand Name Smartkids. Smartkids notebooks are high-quality notebooks and are well accepted by most of the schools in the Kingdom.",
+      "Under our in-house brand, Smart Kids, we offer a comprehensive range of everyday educational essentials designed to meet students’ academic and extracurricular needs. Our portfolio includes textbooks, notebooks, vocational and educational supplies, trophies, medals, and a wide variety of stationery products. Smart Kids notebooks are recognized for their dependable quality and have earned widespread acceptance among schools across the Kingdom of Saudi Arabia.",
   },
   {
     id: "montex",
     name: "Montex",
     logo: "/brand-assets/brand16.webp",
     visual: "/brand-assets/montex.webp",
+    tagline: "Create Imagination — Crafting Writing Masterpieces Since 1976",
     description:
-      "Montex is known for its quality pen in the writing instruments industry. Montex pen is available in wide range from ball pen to gel pen, ink pen, metal pen, glitter pen and many more. Today undeniable for the past decades the company has been doing exceptionally well has proved to be one of the top ball pen companies of India. It has turned out to be one of the leading brands in India. It is equipped with state-of-art machinery that moulds each pen into a master piece. This is also complimented with a professional work force that takes innovations in its stride and endeavors to evolve the best in industry.",
+      "Montex is a trusted name in the writing instruments industry, offering a wide range of pens including ballpoint pens, gel pens, liquid-ink pens, fountain pens, glitter pens, and executive metal pens. Over nearly five decades, the company has built a strong international reputation and become one of India’s leading ballpoint pen brands. Equipped with state-of-the-art precision molding machinery and driven by a skilled team committed to continuous innovation, Montex crafts every pen to an exceptional standard.",
   },
   {
     id: "orion",
@@ -63,8 +70,9 @@ export const BRANDS: Brand[] = [
     logo: "/brand-assets/brand18.webp",
     visual: "/brand-assets/bnb.webp",
     collection: "english-notebook",
+    tagline: "Best... Never... Before",
     description:
-      "BnB Brand provides customers good quality products with reasonable price at right time. Currently under BnB Brand all kind of tapes and packing solutions are available (Bahrain Made). Our range includes BOPP tapes (Brown and Clear), Masking Tapes, Aluminum tapes, Duct cloth tapes, Double sided adhesive tapes, Kraft paper tapes, printed and color tapes, garbage bags, strapping products. BnB brand is looking forward to introduce new customized models with high quality products of all kind of schools and office stationeries i.e. Pen, Pencils, A4 Papers, Box files and Arabic notebooks.",
+      "Our flagship proprietary brand, BnB, is committed to delivering quality products at competitive prices, with a strong focus on timely availability and customer satisfaction. Currently, BnB offers a diverse range of adhesive tapes and packaging solutions manufactured in Bahrain—including BOPP tapes (clear and brown), masking tapes, aluminum tapes, duct cloth tapes, double-sided adhesive tapes, kraft paper tapes, printed and colored tapes, garbage bags, and strapping products. Looking ahead, we are expanding the BnB portfolio with high-quality, customized school and office stationery—including pens, pencils, A4 copy paper, box files, Arabic notebooks, and vibrant art and craft supplies.",
   },
   {
     id: "flexoffice",
@@ -72,8 +80,9 @@ export const BRANDS: Brand[] = [
     logo: "/brand-assets/brand15.webp",
     visual: "/brand-assets/flexoffice.webp",
     collection: "flexoffice",
+    tagline: "Contributing to Conquering the Peak of Humankind Knowledge",
     description:
-      "Contributing to conquering the peak of humankind knowledge. Plimsoll rates Thien Long Group as the highest revenue growth stationery company in South east Asia, Top 15 stationery companies with highest earnings growth in the world. Additionally, Thien Long Group is also valued as The world's best trading partner of the stationery industry for five consecutive years. Thien Long's products have officially been presented in over 65 countries worldwide under global brand names: FlexOffice, Colokit, and Bizner.",
+      "Driven by a commitment to advancing education and knowledge since 1981, Thien Long Group is recognized as Southeast Asia’s leading stationery manufacturer, with strong revenue growth and distribution across more than 65 countries under established global brands including FlexOffice®, Colokit®, and Bizner®. The range offers a complete selection of stationery and creative essentials.",
     lines: [
       "Ball Point Pens", "Low-Viscosity Ink Pens", "Gel Pens", "Rollerball Pens", "Whiteboard & Permanent Markers", "Fineliners",
       "Chalk Marker", "Highlighters", "Files and Folders", "Correction Pens", "Calculators", "Packaging Tapes", "Colorings",
@@ -86,32 +95,46 @@ export const BRANDS: Brand[] = [
     logo: "/brand-assets/brand17.webp",
     visual: "/brand-assets/pelikan.webp",
     collection: "pelikan",
+    tagline: "German Heritage, Precision & Passion for Writing",
     description:
-      "Pelikan Group GmbH is headquartered in Berlin Germany and is a leading brand-name company of quality paper, office and stationery supplies. Its product range features more than 12,000 items, from pencil sharpeners and napkins to school bags and high-quality writing instruments. The attractive and diverse range of products is divided into the segments Writing/Painting/Crafts, Office, School Bags/School Rucksacks, Premium Writing Instruments and Greetings/Gifts/Decorations.",
+      "Pelikan Group GmbH—headquartered in Falkensee near Berlin, Germany, and part of the Hamelin Group—is a leading brand-name manufacturer of quality paper, office, and stationery supplies. Its diverse portfolio features more than 12,000 items, spanning pencil sharpeners, school bags, and classroom supplies to high-quality writing instruments, organized across Writing/Painting/Crafts, Office, Bags/School Rucksacks, Premium Writing Instruments, and Greetings/Gifts/Decorations.",
   },
   {
     id: "boardex",
     name: "boardEx",
     logo: "/brand-assets/brand21.webp",
     visual: "/brand-assets/boardex-main.webp",
+    tagline: "Exceed Boundaries — Transforming Classrooms & Boardrooms into Collaborative Spaces",
     description:
-      "Being the leading brand for the GCC sector, we have now become a manufacturer for the education sector. With cutting-edge technology designed to transform traditional classrooms into interactive and engaging spaces, we create immersive learning experiences for students of all ages. Boardex Interactive flat panel displays are collaboration solutions designed for interactive whiteboarding, video conferencing, screen sharing, and more.",
+      "A leading educational and corporate technology brand across the GCC, boardEX engineers cutting-edge interactive flat panel displays designed to transform traditional classrooms and corporate meeting rooms into dynamic, engaging spaces. Featuring interactive whiteboarding, seamless wireless screen sharing, video conferencing, and precision multi-touch collaboration, boardEX empowers educators and organizations to communicate, teach, and collaborate effortlessly. Our range also includes Smart Tablets, PTZ Vision Pro Cameras, and movable trolley stands.",
   },
   {
     id: "dbnb",
     name: "DBNB",
     logo: "/brand-assets/brand24.webp",
     visual: "/brand-assets/dbnb-main.webp",
+    tagline: "Dar Bader Nasser Al Bader Publishing & Distribution Est.",
     description:
-      "It has been established in 2013 and is a full service trading establishment. Head office located in Dammam, Saudi Arabia with its branches in Jeddah as well as in Riyadh. Group is actively involved in dealership and marketing of Stationeries, Office & school supplies, etc. DBNB mainly deals with supply of school related materials and stationery i.e. Notebooks, Textbooks, School bags, School Uniforms, Students Shoes & other stationery products. We supply course materials for many schools including community schools in the kingdom. On time Supply and sufficient buffer stock of materials are our outstanding features that make us unique in this field.",
+      "Established in 2013 and headquartered in Dammam, Saudi Arabia, with branches in Jeddah and Riyadh, DBnB specializes in the supply and distribution of school and educational essentials. Our product range includes notebooks, textbooks, school bags, uniforms, student footwear, and classroom stationery. We serve numerous schools across the Kingdom—including international and community schools—by providing comprehensive course materials backed by timely deliveries and sufficient buffer stock for a reliable, uninterrupted supply.",
   },
   {
     id: "double-a",
     name: "Double A",
     logo: "/brand-assets/brand14.webp",
     visual: "/brand-assets/doublea-main.webp",
+    tagline: "No Jam, No Stress — Engineered for High-Speed Perfection",
     description:
-      "Double A (1991) Public Company Limited, a fully integrated pulp and paper mill, was incorporated in 1991. Located in Thailand’s central plains in the province of Prachinburi, the mill began operating in 1995 and has an annual capacity of 600,000 tons of pulp and 600,000 tons of paper. Today, Double A’s supplies in more than 120 countries on six continents and is a testament to a truly global brand with a premium product of unmatched quality and brand awareness in its key markets around the world.",
+      "Double A (1991) Public Company Limited, a fully integrated pulp and paper manufacturer incorporated in 1991 in Prachinburi, Thailand, operates with an annual capacity of 600,000 tons of pulp and 600,000 tons of paper. Supplied across more than 120 countries on six continents, Double A sets the global benchmark for premium copy paper—engineered with 30 million fibers per gram for a super-smooth surface, sharp print clarity, and proven 24-hour jam-free performance in high-speed copiers and printers.",
+  },
+  {
+    id: "kangaro",
+    name: "Kangaro",
+    logo: "/brand-assets/logo-min.png",
+    // TODO: placeholder — swap for a Kangaro product visual when available.
+    visual: "/brand-assets/logo-min.png",
+    tagline: "Precision Tools That Make Everyday Tasks Simpler — Since 1959",
+    description:
+      "Trusted in over 100 countries worldwide, Kangaro (Kangaro Group of Companies) is a globally recognized manufacturer of desktop fastening and paper-handling tools. Engineered with durable steel components and ergonomic precision, Kangaro’s comprehensive range of plastic- and metal-body staplers, high-precision staples, damage-free staple removers, 1-to-4-hole paper punches, gun tackers, and tape dispensers delivers reliable speed, neatness, and long-lasting efficiency for offices, schools, and packaging workspaces.",
   },
 ];
 
@@ -128,4 +151,5 @@ export const BRAND_LOGOS = [
   { name: "BnB", src: "/brand-assets/brand18.webp" },
   { name: "boardEx", src: "/brand-assets/brand21.webp" },
   { name: "DBNB", src: "/brand-assets/brand24.webp" },
+  { name: "Kangaro", src: "/brand-assets/logo-min.png" },
 ] as const;

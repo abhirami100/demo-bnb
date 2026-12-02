@@ -70,8 +70,9 @@ export function ContactView({ locale }: { locale: Locale }) {
         }
       />
       <section aria-label={c.formAria} className="container-x pb-24 lg:pb-32">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* form stays pinned below the fixed header while the info cards scroll past (desktop only) */}
+          <div className="lg:sticky lg:top-28 lg:col-span-7">
             <ContactForm />
           </div>
           <div className="space-y-4 lg:col-span-5">

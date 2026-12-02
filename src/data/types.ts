@@ -21,6 +21,8 @@ export interface Brand {
   logo: string;
   /** Product cut-out composition from the original brands page. */
   visual: string;
+  /** Brand tagline from the company profile. */
+  tagline?: string;
   description: string;
   /** Product line list where the original site provides one. */
   lines?: string[];

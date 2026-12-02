@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { LIFESTYLE, SITE } from "@/data/site";
 import { BRANCHES } from "@/data/locations";
 import Link from "next/link";
@@ -19,55 +19,11 @@ const FACTS = [
   { value: 1 + SITE.branches.length, from: 0, suffix: "" },
 ];
 
-const icon = (d: ReactNode) => (
-  <svg
-    viewBox="0 0 24 24"
-    className="size-6"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-  >
-    {d}
-  </svg>
-);
-
-const PILLARS = [
-  {
-    k: "vision",
-    icon: icon(
-      <>
-        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-        <circle cx="12" cy="12" r="3" />
-      </>,
-    ),
-  },
-  {
-    k: "mission",
-    icon: icon(
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="5" />
-        <circle cx="12" cy="12" r="1" />
-      </>,
-    ),
-  },
-  {
-    k: "strength",
-    icon: icon(
-      <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3.5 9 2.5 2.5 4.5-5" />,
-    ),
-  },
-] as const;
-
-/** Brand introduction on full indigo: story + key facts, layered parallax photography, and vision/mission/strength cards. */
+/** Brand introduction on full indigo: story + key facts and layered parallax photography (vision/mission/strength live on the About page). */
 export function BrandStory() {
   const { t, l } = useI18n();
   const st = t.home.story;
   const ref = useRef<HTMLElement>(null);
-  const grid = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -130,15 +86,6 @@ export function BrandStory() {
             el.textContent = String(Math.round(obj.n));
           },
         });
-      });
-
-      // Entrance runs on the outer wrappers; the inner cards own the CSS hover transitions,
-      // so the two never fight over transform/opacity.
-      gsap.from(".pillar-in", {
-        y: 60,
-        autoAlpha: 0,
-        stagger: 0.12,
-        scrollTrigger: { trigger: grid.current, start: "top 85%", once: true },
       });
     },
     { scope: ref },
@@ -306,37 +253,6 @@ export function BrandStory() {
               </span>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* vision / mission / strength */}
-      <div className="container-x relative mt-20 lg:mt-28">
-        <div ref={grid} className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          {PILLARS.map((p, i) => (
-            <div key={p.k} className="pillar-in flex">
-              <div className="pillar-card group relative flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-paper/10 bg-paper/[0.04] p-7 backdrop-blur-sm transition-[translate,border-color,background-color] duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-sun/40 hover:bg-paper/[0.08] lg:p-9">
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 rtl:origin-right bg-sun transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
-                />
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-sun/15 text-sun transition-colors duration-500 group-hover:bg-sun group-hover:text-ink">
-                    {p.icon}
-                  </span>
-                  <span className="text-sm font-medium text-paper/35 tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-8 text-h3 font-semibold">
-                  {st.pillarsPrefix && `${st.pillarsPrefix} `}
-                  <span className="serif-accent font-normal text-sun">
-                    {st.pillars[p.k]}
-                  </span>
-                </h3>
-                <p className="mt-4 leading-relaxed text-paper/75">{t.copy[p.k]}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

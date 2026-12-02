@@ -1,10 +1,10 @@
 /**
- * Company content — copied from the existing bnbgroup.org pages (Home, About Us, Contact Us, footer).
- * Do not add claims, figures or history here that are not on the current site.
+ * Company content — from the existing bnbgroup.org pages and the BnB Group Company Profile (revised edition).
+ * Do not add claims, figures or history here that are not in either source.
  */
 export const SITE = {
   name: "BnB Group",
-  legalName: "Badarath Al-Aamal Trading Company",
+  legalName: "Badarat Al-Aamal Trading Company",
   url: "https://bnbgroup.org",
   founded: 2006,
   tollFree: { label: "+966 11 474 7170", href: "tel:+966114747170" },
@@ -37,40 +37,37 @@ export const COPY = {
   partnerBody:
     "We are Baderat al Amal Trading Company (BNB Group), your trusted partner in the world of stationery and packaging. Established in 2006, we have grown to become a leading distributor in Saudi Arabia, with our headquarters in Riyadh and branches in Dammam, Jeddah, and Khamis Mushayth. Our commitment to quality and customer satisfaction has made us a trusted name in the industry. Explore our wide range of products and services, and discover why we are the go-to choice for businesses and individuals alike.",
   aboutIntro:
-    "Badarath Al-Aamal Trading Company (BnB Group) is one of the most reputed trading Company started in 2006 with head office located in Riyadh KSA. Within a short span of time we became a leading distributor in the field of School and office Stationery in Saudi Arabia with branches in Dammam, Jeddah and Khamis Mushayth. We take pride in our happy and satisfied customer's base. Our energetic sales, marketing and logistics teams ensures that all our commitments are fulfilled with precision as we make further inroads to the new markets riding on our formidable reputation. Our aim is boundless growth based on symbiotic ethos.",
-  vision: "Provide quality products to the best satisfaction of the customers.",
+    "Established in 2006 and headquartered in Riyadh, Saudi Arabia, Badarat Al-Aamal Trading Company (BnB Group) has grown into a well-established and trusted distributor of school stationery, office essentials, and packaging solutions across the Kingdom. With a strong operational presence in Riyadh, Dammam, Jeddah, and Khamis Mushayt, we have built a lasting reputation for delivering superior-quality products and nurturing long-term partnerships with our customers. Our dedicated sales, marketing, and logistics teams work collaboratively to ensure operational excellence, reliable service, and the consistent fulfillment of every commitment. At BnB Group, we believe in sustainable growth built on mutual trust, strong partnerships, and shared success.",
+  vision:
+    "To deliver high-quality products while consistently exceeding customer expectations and ensuring the highest levels of customer satisfaction.",
   mission:
-    "The mission of BnB Group is to contribute Material value to its clients and to help them establish strong, successful long-term Positions in their markets.",
+    "To create meaningful value for our clients by delivering reliable products and services, empowering them to build strong, sustainable, and successful positions in their respective markets.",
   strength:
-    "All our products are sourced with utmost attention to quality from the best companies in the world. Being part of a large trading establishment any requirement other than stationery also could be arranged promptly.",
+    "We source our products with an uncompromising commitment to quality, partnering with some of the world’s most reputable manufacturers and global brands. Backed by the resources and distribution network of a diversified trading group, we also possess the agility and capability to promptly fulfill requirements beyond stationery—offering our clients comprehensive, end-to-end sourcing solutions.",
   contactCta: "We are BNB Group. Quality Service is all that matters to us.",
   contactCtaSub: "Kindly Reach out to us for Orders and Queries",
 } as const;
 
 export const WHY_BNB = [
   {
-    title: "A to Z Solution for School and Office Stationery",
-    body: "We offer a comprehensive range of stationery supplies and packaging products, providing an all-encompassing solution for your needs.",
+    title: "Comprehensive End-to-End Solutions",
+    body: "Complete portfolio covering school stationery, corporate office supplies, smart classroom technology, and packaging products.",
   },
   {
-    title: "Trusted in the Saudi Market",
-    body: "Our reputation precedes us. We have gained the trust of countless clients in the Saudi market, establishing ourselves as a reliable partner.",
+    title: "Trusted Market Presence",
+    body: "A well-established and respected name across Saudi Arabia with a strong, growing network of loyal national and international clients.",
   },
   {
-    title: "Vast Loyal Customer Base",
-    body: "Our success is rooted in the satisfaction of our customers. We take pride in our extensive and loyal customer base who rely on us for their stationery and packaging requirements.",
+    title: "Uncompromising Quality & Competitive Value",
+    body: "Consistent product and service excellence paired with competitive market pricing.",
   },
   {
-    title: "National & International Reach",
-    body: "Serving both national and international clients, our reach extends beyond borders, making us a global player in the industry.",
+    title: "Operational Reliability",
+    body: "Prompt, efficient delivery backed by deep buffer stock, high standards of credibility, and proven readiness for government and private tenders.",
   },
   {
-    title: "Uncompromising Quality",
-    body: "Quality is non-negotiable for us. We ensure that our products and services meet the highest standards, providing you with excellence in every purchase.",
-  },
-  {
-    title: "Speedy Delivery & Best-in-Market Prices",
-    body: "We understand the importance of timely delivery and competitive pricing. Experience the convenience of prompt delivery without compromising on affordability.",
+    title: "Dedicated Customer Care",
+    body: "24/7 customer support and responsive after-sales service across every aspect of our business.",
   },
 ] as const;
 

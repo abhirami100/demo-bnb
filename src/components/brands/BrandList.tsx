@@ -80,6 +80,7 @@ export function BrandList() {
                     <h2 id={`${b.id}-name`} className="text-h2 font-semibold">
                       {b.name}
                     </h2>
+                    {copy.tagline && <p className="mt-3 text-lg font-medium text-indigo">{copy.tagline}</p>}
                     <p className="mt-5 leading-relaxed text-ink-soft">{copy.description}</p>
                     {copy.lines && (
                       <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={t.brands.linesAria(b.name)}>

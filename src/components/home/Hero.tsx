@@ -14,6 +14,26 @@ import { BRANDS } from "@/data/brands";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+/** Outline stationery glyphs (24×24, stroke = currentColor) that separate brand names in the marquee. */
+const STATIONERY_ICONS = [
+  // pen
+  <path key="pen" d="M17 3l4 4L8 20l-5 1 1-5L17 3Zm-3 3 4 4" />,
+  // pencil
+  <path key="pencil" d="M4 20l1.5-5L16 4.5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L9 18.5 4 20Zm1.5-5 3.5 3.5M14 6.5l3.5 3.5" />,
+  // ruler
+  <path key="ruler" d="M3 16 16 3l5 5L8 21l-5-5Zm4-1 2 2m1-5 2 2m1-5 2 2m1-5 2 2" />,
+  // scissors
+  <g key="scissors">
+    <circle cx="6" cy="6" r="3" />
+    <circle cx="6" cy="18" r="3" />
+    <path d="M8.1 8.1 20 20M8.1 15.9 20 4" />
+  </g>,
+  // paper clip
+  <path key="clip" d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" />,
+  // notebook
+  <path key="book" d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 0v18M12 8h4M12 11h4" />,
+];
+
 export function Hero() {
   const section = useRef<HTMLElement>(null);
   const { t, l } = useI18n();
@@ -135,8 +155,20 @@ export function Hero() {
           <div dir="ltr" className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
             <div className="flex w-max animate-[marquee_38s_linear_infinite] gap-10">
               {[...BRANDS, ...BRANDS].map((b, i) => (
-                <span key={i} aria-hidden={i >= BRANDS.length} className="eyebrow whitespace-nowrap text-ink-mute">
-                  {b.name} <span className="ms-10 text-marker">✦</span>
+                <span key={i} aria-hidden={i >= BRANDS.length} className="eyebrow flex items-center whitespace-nowrap text-ink-mute">
+                  {b.name}
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden
+                    className="ms-10 size-5 shrink-0 text-indigo"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {STATIONERY_ICONS[i % STATIONERY_ICONS.length]}
+                  </svg>
                 </span>
               ))}
             </div>

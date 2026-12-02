@@ -13,7 +13,7 @@ export const en = {
     siteName: "BnB Group",
     defaultTitle: "BnB Group | Wholesale Stationery & School Supplies Distributor in Saudi Arabia",
     defaultDescription:
-      "BnB Group (Badarath Al-Aamal Trading Company) — trusted stationery & packaging distributor in Saudi Arabia since 2006. Wholesale school and office supplies from Riyadh, Dammam, Jeddah and Khamis Mushayth.",
+      "BnB Group (Badarat Al-Aamal Trading Company) — trusted stationery & packaging distributor in Saudi Arabia since 2006. Wholesale school and office supplies from Riyadh, Dammam, Jeddah and Khamis Mushayth.",
     pages: {
       home: {
         title: "BnB Group | Wholesale Stationery & School Supplies Distributor in Saudi Arabia",
@@ -23,12 +23,12 @@ export const en = {
       about: {
         title: "About Us | Stationery Distributor in Saudi Arabia Since 2006",
         description:
-          "Badarath Al-Aamal Trading Company (BnB Group) is a leading school and office stationery distributor in Saudi Arabia, founded in 2006 with its head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth.",
+          "Badarat Al-Aamal Trading Company (BnB Group) is a leading school and office stationery distributor in Saudi Arabia, founded in 2006 with its head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth.",
       },
       brands: {
         title: "Stationery Brands We Distribute in KSA | Cello, Camlin, Pelikan & More",
         description:
-          "BnB Group distributes Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB and Double A across Saudi Arabia — school and office supplies from trusted brands.",
+          "BnB Group distributes Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB, Double A and Kangaro across Saudi Arabia — school and office supplies from trusted brands.",
       },
       gallery: {
         title: "Stationery Products Gallery | School & Office Supplies KSA",
@@ -128,49 +128,46 @@ export const en = {
   hoursShort: "Sat–Thu 8:30–5:30",
 
   copy: {
-    legalName: "Badarath Al-Aamal Trading Company",
+    legalName: "Badarat Al-Aamal Trading Company",
     footerIntro:
       "Established in 2006, BADERAT AL-AAMAL is a trusted name in the world of stationery and packaging. With our headquarters in Riyadh, KSA, and branches in Dammam, Jeddah, and Khamis Mushayth, we have swiftly become a leading distributor in Saudi Arabia.",
     homeTagline: "Big Ideas Start with Little Supplies",
     partnerBody:
       "We are Baderat al Amal Trading Company (BNB Group), your trusted partner in the world of stationery and packaging. Established in 2006, we have grown to become a leading distributor in Saudi Arabia, with our headquarters in Riyadh and branches in Dammam, Jeddah, and Khamis Mushayth. Our commitment to quality and customer satisfaction has made us a trusted name in the industry. Explore our wide range of products and services, and discover why we are the go-to choice for businesses and individuals alike.",
     aboutIntro:
-      "Badarath Al-Aamal Trading Company (BnB Group) is one of the most reputed trading Company started in 2006 with head office located in Riyadh KSA. Within a short span of time we became a leading distributor in the field of School and office Stationery in Saudi Arabia with branches in Dammam, Jeddah and Khamis Mushayth. We take pride in our happy and satisfied customer's base. Our energetic sales, marketing and logistics teams ensures that all our commitments are fulfilled with precision as we make further inroads to the new markets riding on our formidable reputation. Our aim is boundless growth based on symbiotic ethos.",
+      "Established in 2006 and headquartered in Riyadh, Saudi Arabia, Badarat Al-Aamal Trading Company (BnB Group) has grown into a well-established and trusted distributor of school stationery, office essentials, and packaging solutions across the Kingdom. With a strong operational presence in Riyadh, Dammam, Jeddah, and Khamis Mushayt, we have built a lasting reputation for delivering superior-quality products and nurturing long-term partnerships with our customers. Our dedicated sales, marketing, and logistics teams work collaboratively to ensure operational excellence, reliable service, and the consistent fulfillment of every commitment. At BnB Group, we believe in sustainable growth built on mutual trust, strong partnerships, and shared success.",
     aboutIntroShort:
-      "Badarath Al-Aamal Trading Company (BnB Group) is one of the most reputed trading Company started in 2006 with head office located in Riyadh KSA. Within a short span of time we became a leading distributor in the field of School and office Stationery in Saudi Arabia with branches in Dammam, Jeddah and Khamis Mushayth.",
-    vision: "Provide quality products to the best satisfaction of the customers.",
+      "Established in 2006 and headquartered in Riyadh, Saudi Arabia, Badarat Al-Aamal Trading Company (BnB Group) has grown into a well-established and trusted distributor of school stationery, office essentials, and packaging solutions across the Kingdom, with a strong operational presence in Riyadh, Dammam, Jeddah, and Khamis Mushayt.",
+    vision:
+      "To deliver high-quality products while consistently exceeding customer expectations and ensuring the highest levels of customer satisfaction.",
     mission:
-      "The mission of BnB Group is to contribute Material value to its clients and to help them establish strong, successful long-term Positions in their markets.",
+      "To create meaningful value for our clients by delivering reliable products and services, empowering them to build strong, sustainable, and successful positions in their respective markets.",
     strength:
-      "All our products are sourced with utmost attention to quality from the best companies in the world. Being part of a large trading establishment any requirement other than stationery also could be arranged promptly.",
+      "We source our products with an uncompromising commitment to quality, partnering with some of the world’s most reputable manufacturers and global brands. Backed by the resources and distribution network of a diversified trading group, we also possess the agility and capability to promptly fulfill requirements beyond stationery—offering our clients comprehensive, end-to-end sourcing solutions.",
     contactCta: "We are BNB Group. Quality Service is all that matters to us.",
     contactCtaSub: "Kindly Reach out to us for Orders and Queries",
   },
 
   why: [
     {
-      title: "A to Z Solution for School and Office Stationery",
-      body: "We offer a comprehensive range of stationery supplies and packaging products, providing an all-encompassing solution for your needs.",
+      title: "Comprehensive End-to-End Solutions",
+      body: "Complete portfolio covering school stationery, corporate office supplies, smart classroom technology, and packaging products.",
     },
     {
-      title: "Trusted in the Saudi Market",
-      body: "Our reputation precedes us. We have gained the trust of countless clients in the Saudi market, establishing ourselves as a reliable partner.",
+      title: "Trusted Market Presence",
+      body: "A well-established and respected name across Saudi Arabia with a strong, growing network of loyal national and international clients.",
     },
     {
-      title: "Vast Loyal Customer Base",
-      body: "Our success is rooted in the satisfaction of our customers. We take pride in our extensive and loyal customer base who rely on us for their stationery and packaging requirements.",
+      title: "Uncompromising Quality & Competitive Value",
+      body: "Consistent product and service excellence paired with competitive market pricing.",
     },
     {
-      title: "National & International Reach",
-      body: "Serving both national and international clients, our reach extends beyond borders, making us a global player in the industry.",
+      title: "Operational Reliability",
+      body: "Prompt, efficient delivery backed by deep buffer stock, high standards of credibility, and proven readiness for government and private tenders.",
     },
     {
-      title: "Uncompromising Quality",
-      body: "Quality is non-negotiable for us. We ensure that our products and services meet the highest standards, providing you with excellence in every purchase.",
-    },
-    {
-      title: "Speedy Delivery & Best-in-Market Prices",
-      body: "We understand the importance of timely delivery and competitive pricing. Experience the convenience of prompt delivery without compromising on affordability.",
+      title: "Dedicated Customer Care",
+      body: "24/7 customer support and responsive after-sales service across every aspect of our business.",
     },
   ],
 
@@ -287,8 +284,6 @@ export const en = {
       title: ["More than stationery. ", "A part of every idea.", ""] as Accent,
       cta: "Our story",
       facts: ["Established in Riyadh", "Years serving the Saudi market", "Cities across the Kingdom"],
-      pillarsPrefix: "Our",
-      pillars: { vision: "vision", mission: "mission", strength: "strength" },
       badge: (year: number) => `Stationery • Packaging • Since ${year} •`,
       photoAlts: ["Camel art supplies and paints laid out on a desk", "Pens arranged on a red notebook", "Camel oil pastels and crayons in bright colours"],
     },
@@ -484,7 +479,7 @@ export const en = {
     faq: [
       {
         q: "Which brands can I buy wholesale?",
-        a: "We distribute Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB and Double A. Mention the brands you need in your enquiry.",
+        a: "We distribute Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB, Double A and Kangaro. Mention the brands you need in your enquiry.",
       },
       {
         q: "Do you supply schools?",

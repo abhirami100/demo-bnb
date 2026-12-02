@@ -2,10 +2,10 @@ import type { Dict, Locale } from "@/i18n";
 import type { Brand, GalleryItem } from "./types";
 import { BRANDS_AR } from "./ar/brands";
 
-/** Brand description + product lines in the requested language (names stay as printed). */
-export function brandCopy(b: Brand, locale: Locale): { description: string; lines?: string[] } {
+/** Brand tagline, description + product lines in the requested language (names stay as printed). */
+export function brandCopy(b: Brand, locale: Locale): { tagline?: string; description: string; lines?: string[] } {
   if (locale === "ar" && BRANDS_AR[b.id]) return BRANDS_AR[b.id];
-  return { description: b.description, lines: b.lines };
+  return { tagline: b.tagline, description: b.description, lines: b.lines };
 }
 
 export const collectionName = (t: Dict, id: GalleryItem["collection"]) => t.collections[id].name;
