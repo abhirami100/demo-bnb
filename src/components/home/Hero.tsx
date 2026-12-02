@@ -43,13 +43,25 @@ export function Hero() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      // Composition drifts up and tilts away as the hero scrolls out.
-      gsap.to(".hero-art-inner", {
-        yPercent: -32,
-        rotation: -5,
-        scale: 0.94,
-        ease: "none",
-        scrollTrigger: { trigger: section.current, start: "top top", end: "bottom top", scrub: true },
+      // Composition drifts up and tilts away as the hero scrolls out. On phones the artwork sits
+      // directly below the buttons, so it must not move up (it would slide over them).
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        gsap.to(".hero-art-inner", {
+          yPercent: -32,
+          rotation: -5,
+          scale: 0.94,
+          ease: "none",
+          scrollTrigger: { trigger: section.current, start: "top top", end: "bottom top", scrub: true },
+        });
+      });
+      mm.add("(max-width: 1023px)", () => {
+        gsap.to(".hero-art-inner", {
+          rotation: -4,
+          scale: 0.92,
+          ease: "none",
+          scrollTrigger: { trigger: section.current, start: "top top", end: "bottom top", scrub: true },
+        });
       });
       gsap.to(".hero-copy", {
         yPercent: -18,
@@ -90,12 +102,13 @@ export function Hero() {
     >
       {/* soft paper backdrop + oversized brand glyph */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70rem_40rem_at_75%_40%,#fbfaf7_0%,transparent_60%)]" />
-      <div className="absolute inset-0 -z-0">
+      {/* Mobile: artwork sits in the flow below the copy. Desktop: it fills the hero behind the copy. */}
+      <div className="relative order-2 mt-10 min-h-[min(74vw,24rem)] flex-1 sm:mt-12 sm:min-h-[min(67vw,34rem)] lg:absolute lg:mt-0 lg:inset-0 lg:-z-0 lg:order-none lg:min-h-0">
         <HeroArt paused={!visible} />
       </div>
 
-      <div className="hero-copy container-x pointer-events-none relative z-10 mt-auto grid flex-1 grid-cols-[minmax(0,1fr)] items-end pb-10 lg:items-center lg:pb-0">
-        <div className="pointer-events-auto max-w-[44rem] pt-[46svh] lg:pt-0">
+      <div className="hero-copy container-x pointer-events-none relative z-10 order-1 grid grid-cols-[minmax(0,1fr)] pt-6 lg:mt-auto lg:flex-1 lg:items-center lg:pt-0">
+        <div className="pointer-events-auto max-w-[44rem]">
           <PromoPill />
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -143,7 +156,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 1.8 }}
-        className="relative z-10 mt-10 border-t border-line"
+        className="relative z-10 order-3 mt-6 border-t border-line lg:mt-10"
       >
         <div className="container-x flex items-center gap-6 py-4">
           <a href="#intro" className="group hidden shrink-0 items-center gap-3 text-sm text-ink-soft sm:flex" aria-label={t.common.scrollAria}>

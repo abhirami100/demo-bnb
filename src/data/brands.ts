@@ -130,8 +130,7 @@ export const BRANDS: Brand[] = [
     id: "kangaro",
     name: "Kangaro",
     logo: "/brand-assets/logo-min.png",
-    // TODO: placeholder — swap for a Kangaro product visual when available.
-    visual: "/brand-assets/logo-min.png",
+    visual: "/brand-assets/kangaro.webp",
     tagline: "Precision Tools That Make Everyday Tasks Simpler — Since 1959",
     description:
       "Trusted in over 100 countries worldwide, Kangaro (Kangaro Group of Companies) is a globally recognized manufacturer of desktop fastening and paper-handling tools. Engineered with durable steel components and ergonomic precision, Kangaro’s comprehensive range of plastic- and metal-body staplers, high-precision staples, damage-free staple removers, 1-to-4-hole paper punches, gun tackers, and tape dispensers delivers reliable speed, neatness, and long-lasting efficiency for offices, schools, and packaging workspaces.",

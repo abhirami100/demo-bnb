@@ -159,7 +159,9 @@ export function Showcase() {
 
   return (
     <section ref={wrap} id="showcase" aria-labelledby="showcase-title" className="relative h-[460vh] bg-paper-2/60">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
+      {/* Mobile: heading → artwork (fills the space left) → copy card, stacked so they never overlap.
+          Desktop: artwork floats beside the vertically centred copy. */}
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden lg:block">
         {/* backdrop: ruled paper + spine line */}
         <div
           aria-hidden
@@ -168,13 +170,18 @@ export function Showcase() {
         />
         <div aria-hidden className="absolute top-0 bottom-0 left-[8%] w-px bg-marker/30" />
 
-        <ShowcaseArt />
-
-        {/* chapter copy */}
-        <div className="container-x pointer-events-none relative flex h-full flex-col justify-end pb-24 lg:justify-center lg:pb-0">
-          <h2 id="showcase-title" className="eyebrow pointer-events-auto absolute top-24 flex items-center gap-3 text-indigo lg:top-28">
+        <div className="container-x relative shrink-0 pt-24 lg:absolute lg:inset-x-0 lg:top-28 lg:z-10 lg:pt-0">
+          <h2 id="showcase-title" className="eyebrow flex items-center gap-3 text-indigo">
             <span className="h-px w-10 bg-indigo" /> {heading}
           </h2>
+        </div>
+
+        <div className="relative my-4 min-h-0 flex-1 lg:static lg:my-0">
+          <ShowcaseArt />
+        </div>
+
+        {/* chapter copy */}
+        <div className="container-x pointer-events-none relative shrink-0 pb-20 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pb-0">
           <div className="pointer-events-auto max-w-[28rem] rounded-3xl bg-paper/80 p-5 backdrop-blur-md lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <AnimatePresence mode="wait">
               <motion.div

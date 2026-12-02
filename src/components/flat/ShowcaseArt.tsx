@@ -53,7 +53,7 @@ export function ShowcaseArt() {
     <div
       aria-hidden
       dir="ltr"
-      className="absolute top-[15svh] left-1/2 aspect-square w-[min(84vw,44svh)] -translate-x-1/2 lg:top-1/2 lg:right-[5%] lg:left-auto lg:w-[min(46vw,78svh)] lg:translate-x-0 lg:-translate-y-1/2 rtl:lg:right-auto rtl:lg:left-[5%]"
+      className="absolute top-1/2 left-1/2 aspect-square h-full max-h-[84vw] -translate-x-1/2 -translate-y-1/2 lg:h-auto lg:max-h-none lg:top-1/2 lg:right-[5%] lg:left-auto lg:w-[min(46vw,78svh)] lg:translate-x-0 lg:-translate-y-1/2 rtl:lg:right-auto rtl:lg:left-[5%]"
     >
       {/* 01 notebook: the real cover opens and closes */}
       <div className="sc-nb absolute top-[11%] left-[28%] w-[44%]">

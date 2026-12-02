@@ -232,7 +232,8 @@ function ClassicFooter() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-paper/10 pt-6 text-sm text-paper/50 sm:flex-row sm:items-center">
+        {/* Extra bottom room on phones so the floating WhatsApp button doesn't cover "Back to top". */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-paper/10 pt-6 pb-16 text-sm text-paper/50 sm:flex-row sm:items-center sm:pb-0">
           <p>
             © {year} BnB Group · {t.copy.legalName}
           </p>

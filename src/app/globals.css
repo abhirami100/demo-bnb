@@ -187,6 +187,12 @@
   }
 }
 
+/* "keep scrolling" arrow cue in the featured rail */
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
 /* ───────────────────────── Arabic / RTL ─────────────────────────
    Latin glyphs (brand names, numbers) keep Bricolage; Arabic falls through to Noto Kufi Arabic.
    The serif accent uses Amiri (upright — Arabic has no italic tradition). Tight display

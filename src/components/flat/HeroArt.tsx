@@ -54,7 +54,7 @@ export function HeroArt({ paused }: { paused: boolean }) {
       aria-hidden
       dir="ltr"
       data-paused={paused || undefined}
-      className="absolute top-[13svh] left-1/2 aspect-[5/4] w-[min(92vw,30rem)] -translate-x-1/2 lg:top-1/2 lg:right-[3%] lg:left-auto lg:w-[min(50vw,62rem)] lg:translate-x-0 lg:-translate-y-[46%] rtl:lg:right-auto rtl:lg:left-[3%]"
+      className="absolute top-1/2 left-1/2 -translate-y-1/2 aspect-[5/4] w-[min(84vw,28rem)] -translate-x-1/2 sm:w-[min(84vw,42rem)] lg:top-1/2 lg:right-[3%] lg:left-auto lg:w-[min(50vw,62rem)] lg:translate-x-0 lg:-translate-y-[46%] rtl:lg:right-auto rtl:lg:left-[3%]"
     >
       <div className="hero-art-inner relative size-full">
         {PIECES.map((p, i) => (

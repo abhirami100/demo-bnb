@@ -11,16 +11,17 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 const SIZES = [
-  "w-[78vw] sm:w-[46vw] lg:w-[min(32vw,52vh)]",
-  "w-[64vw] sm:w-[36vw] lg:w-[min(24vw,40vh)]",
-  "w-[70vw] sm:w-[40vw] lg:w-[min(28vw,46vh)]",
+  "w-[74vw] sm:w-[44vw] lg:w-[min(28vw,50vh)]",
+  "w-[74vw] sm:w-[40vw] lg:w-[min(24vw,43vh)]",
 ];
-const OFFSETS = ["lg:mt-0", "lg:mt-[10vh]", "lg:-mt-[4vh]", "lg:mt-[6vh]"];
+const OFFSETS = ["lg:mt-0", "lg:mt-[12vh]", "lg:-mt-[2vh]", "lg:mt-[8vh]"];
 
 /** Featured products: horizontal gallery driven by vertical scroll on desktop; swipeable rail on touch. */
 export function FeaturedRail() {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const counter = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const { t } = useI18n();
   const tx = t.home.featured;
@@ -43,6 +44,13 @@ export function FeaturedRail() {
             // after the pin released (and anticipatePin jolts under smooth scroll).
             scrub: true,
             invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              gsap.set(bar.current, { scaleX: self.progress });
+              if (counter.current) {
+                const n = Math.min(FEATURED.length, 1 + Math.floor(self.progress * FEATURED.length));
+                counter.current.textContent = String(n).padStart(2, "0");
+              }
+            },
           },
         });
         // Each card counter-rotates slightly as it travels — subtle depth.
@@ -77,26 +85,52 @@ export function FeaturedRail() {
         ref={section}
         dir="ltr"
         aria-labelledby="featured-title"
-        className="relative overflow-hidden bg-ink py-20 text-paper lg:flex lg:h-[100svh] lg:items-center lg:py-0"
+        className="grain relative overflow-hidden bg-ink py-20 text-paper lg:flex lg:h-[100svh] lg:items-center lg:py-0"
       >
+        {/* ambient glow + faint grid */}
+        <div aria-hidden className="pointer-events-none absolute -top-48 -left-40 size-[42rem] rounded-full bg-indigo/40 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-40 -bottom-56 size-[34rem] rounded-full bg-indigo-bright/20 blur-3xl" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]"
+        />
+        {/* Mobile/tablet: heading sits above a full-width swipe row (visual copy of the desktop intro below). */}
+        <div aria-hidden className="container-x relative mb-10 lg:hidden">
+          <p className="eyebrow inline-flex items-center gap-3 text-sun">
+            <span className="h-px w-8 bg-sun" />
+            {tx.eyebrow}
+          </p>
+          <p className="mt-5 text-h1 font-semibold">
+            <Accent parts={tx.title} className="text-sun" />
+          </p>
+          <p className="mt-6 max-w-md leading-relaxed text-paper/70">{tx.body}</p>
+        </div>
         {/* The rail always runs left → right (the scroll-driven translate assumes it); copy inside keeps the page direction. */}
         <div
           ref={track}
           dir="ltr"
-          className="no-scrollbar flex will-change-transform snap-x snap-mandatory scroll-px-4 items-center gap-5 overflow-x-auto px-4 sm:scroll-px-8 sm:px-8 lg:snap-none lg:overflow-visible lg:gap-8 lg:pr-[10vw] lg:pl-[clamp(1rem,4vw,3.5rem)]"
+          className="no-scrollbar relative flex will-change-transform snap-x snap-mandatory scroll-px-4 items-center gap-5 overflow-x-auto px-4 sm:scroll-px-8 sm:px-8 lg:snap-none lg:overflow-visible lg:gap-8 lg:pr-[10vw] lg:pl-[clamp(1rem,4vw,3.5rem)]"
         >
           <div
             dir={t.locale === "ar" ? "rtl" : "ltr"}
-            className="w-[80vw] shrink-0 snap-start sm:w-[50vw] lg:w-[32vw] lg:pe-10"
+            className="sr-only lg:not-sr-only lg:w-[32vw] lg:shrink-0 lg:pe-10"
           >
-            <p className="eyebrow text-sun">{tx.eyebrow}</p>
+            <p className="eyebrow inline-flex items-center gap-3 text-sun">
+              <span className="h-px w-8 bg-sun" />
+              {tx.eyebrow}
+            </p>
             <h2 id="featured-title" className="mt-5 text-h1 font-semibold">
               <Accent parts={tx.title} className="text-sun" />
             </h2>
-            <p className="mt-6 max-w-sm text-paper/70">{tx.body}</p>
-            <p className="mt-10 hidden items-center gap-3 text-sm text-paper/50 lg:flex">
-              <span className="h-px w-10 bg-paper/40" /> {tx.keepScrolling}
-            </p>
+            <p className="mt-6 max-w-sm leading-relaxed text-paper/70">{tx.body}</p>
+            <div className="mt-10 hidden items-center gap-4 lg:flex">
+              <span className="grid size-12 place-items-center rounded-full border border-paper/20">
+                <svg viewBox="0 0 24 24" className="rtl-flip size-4 animate-[nudge_1.8s_ease-in-out_infinite]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </span>
+              <span className="text-sm text-paper/55">{tx.keepScrolling}</span>
+            </div>
           </div>
           {FEATURED.map((item, i) => (
             <button
@@ -110,29 +144,49 @@ export function FeaturedRail() {
                 OFFSETS[i % OFFSETS.length],
               )}
             >
-              <span className="rail-img relative block aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-white p-8 transition-[border-radius] duration-700 ease-out-expo group-hover:rounded-[3rem]">
-                <ProductImage
-                  item={item}
-                  className="size-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]"
-                  sizes="(min-width:1024px) 30vw, 70vw"
-                />
-                <span className="absolute right-4 bottom-4 grid size-11 translate-y-3 place-items-center rounded-full bg-ink text-sm text-paper opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  ⤢
+              <span className="rail-img block">
+                <span className="relative block overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] ring-1 ring-paper/10 transition-[translate,box-shadow] duration-700 ease-out-expo group-hover:-translate-y-2 group-hover:shadow-[0_50px_90px_-35px_rgba(43,49,148,0.75)] group-focus-visible:ring-2 group-focus-visible:ring-sun">
+                  {/* top meta */}
+                  <span className="absolute inset-x-5 top-5 z-10 flex items-center justify-between gap-3">
+                    <span className="truncate rounded-full bg-ink/[0.06] px-3 py-1.5 text-[0.65rem] font-semibold tracking-[0.14em] text-ink/70 uppercase">
+                      {collectionName(t, item.collection)}
+                    </span>
+                    <span className="text-xs font-medium text-ink/35 tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </span>
+                  {/* product */}
+                  <span className="relative block aspect-[4/5] bg-[radial-gradient(circle_at_50%_55%,#fff_0%,#fff_45%,var(--color-paper)_100%)] px-8 pt-16 pb-6">
+                    <ProductImage
+                      item={item}
+                      className="size-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]"
+                      sizes="(min-width:1024px) 30vw, 70vw"
+                    />
+                  </span>
+                  {/* footer */}
+                  <span className="flex items-center justify-between gap-4 border-t border-ink/[0.07] px-5 py-4">
+                    <span className="line-clamp-1 font-medium tracking-[-0.01em]">{itemLabelT(t, item)}</span>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-paper transition-[background-color,rotate] duration-500 ease-out-expo group-hover:-rotate-45 group-hover:bg-indigo">
+                      <svg viewBox="0 0 24 24" className="rtl-flip size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M5 12h14m-5-5 5 5-5 5" />
+                      </svg>
+                    </span>
+                  </span>
                 </span>
-              </span>
-              <span className="mt-4 flex items-baseline justify-between gap-4">
-                <span className="eyebrow text-paper/50">
-                  {collectionName(t, item.collection)}
-                </span>
-                <span className="text-xs text-paper/40 tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </span>
-              <span className="mt-1 block font-medium tracking-[-0.01em] text-paper/90">
-                {itemLabelT(t, item)}
               </span>
             </button>
           ))}
+        </div>
+
+        {/* scroll progress (desktop, where the rail is scroll-driven) */}
+        <div aria-hidden className="absolute inset-x-[clamp(1rem,4vw,3.5rem)] bottom-10 hidden items-center gap-6 lg:flex">
+          <span className="text-sm font-medium tabular-nums text-paper">
+            <span ref={counter}>01</span>
+            <span className="text-paper/40"> / {String(FEATURED.length).padStart(2, "0")}</span>
+          </span>
+          <span className="relative h-px flex-1 bg-paper/15">
+            <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-sun" />
+          </span>
         </div>
       </section>
       <Lightbox items={FEATURED} index={open} onChange={setOpen} />
