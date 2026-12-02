@@ -1,0 +1,24 @@
+{
+  "_help": "Homepage promotional banner. Edit this file on the server to change the offer, no rebuild needed. Set enabled=false to hide it. startsAt/endsAt are optional YYYY-MM-DD dates. theme: sun | indigo | marker. image: any image path on the site (product cut-outs in /brand-assets work best). href: internal path (Arabic pages get /ar added automatically) or a full URL.",
+  "enabled": true,
+  "id": "school-office-essentials",
+  "startsAt": "",
+  "endsAt": "",
+  "theme": "sun",
+  "image": "/brand-assets/pelikan.webp",
+  "href": "/contact-us/?promo=School%20%26%20office%20essentials",
+  "en": {
+    "badge": "Seasonal campaign",
+    "title": "School & office essentials from Pelikan, Camlin and Flexoffice",
+    "body": "Retailers, schools and offices: ask our team about current offers, new arrivals and special brand promotions across our range.",
+    "cta": "Explore Promotion",
+    "pill": "Seasonal campaign — school & office essentials"
+  },
+  "ar": {
+    "badge": "حملة موسمية",
+    "title": "مستلزمات مدرسية ومكتبية من Pelikan و Camlin و Flexoffice",
+    "body": "لتجار التجزئة والمدارس والمكاتب: اسألوا فريقنا عن العروض الحالية والمنتجات الجديدة والعروض الخاصة على العلامات التجارية.",
+    "cta": "استكشف العرض",
+    "pill": "حملة موسمية — مستلزمات مدرسية ومكتبية"
+  }
+}

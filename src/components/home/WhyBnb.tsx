@@ -1,26 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { WHY_BNB } from "@/data/site";
+import { Accent } from "@/components/ui/Accent";
+import { useI18n } from "@/i18n/I18nProvider";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 
 /** The six "Why BNB" points from the current home page, as a sticky editorial index. */
 export function WhyBnb() {
+  const { t } = useI18n();
   return (
     <section aria-labelledby="why-title" className="container-x py-24 lg:py-40">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <p className="eyebrow text-indigo">Why BNB</p>
+            <p className="eyebrow text-indigo">{t.home.why.eyebrow}</p>
             <SplitReveal as="h2" className="mt-5 text-h1 font-semibold">
               <span id="why-title">
-                Built on <span className="serif-accent font-normal text-indigo">trust</span>, delivered with care.
+                <Accent parts={t.home.why.title} className="text-indigo" />
               </span>
             </SplitReveal>
           </div>
         </div>
         <ol className="lg:col-span-7">
-          {WHY_BNB.map((w, i) => (
+          {t.why.map((w, i) => (
             <motion.li
               key={w.title}
               initial={{ opacity: 0, y: 40 }}

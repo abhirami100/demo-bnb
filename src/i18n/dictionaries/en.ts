@@ -1,0 +1,558 @@
+/**
+ * English copy. Company facts are taken from the existing bnbgroup.org pages — do not add claims,
+ * figures or history that are not on the current site. `ar.ts` must mirror this shape exactly.
+ *
+ * Headlines with a serif accent word are written as [before, accent, after].
+ */
+type Accent = readonly [string, string, string];
+
+export const en = {
+  locale: "en",
+
+  seo: {
+    siteName: "BnB Group",
+    defaultTitle: "BnB Group | Wholesale Stationery & School Supplies Distributor in Saudi Arabia",
+    defaultDescription:
+      "BnB Group (Badarath Al-Aamal Trading Company) — trusted stationery & packaging distributor in Saudi Arabia since 2006. Wholesale school and office supplies from Riyadh, Dammam, Jeddah and Khamis Mushayth.",
+    pages: {
+      home: {
+        title: "BnB Group | Wholesale Stationery & School Supplies Distributor in Saudi Arabia",
+        description:
+          "Stationery distributor in Saudi Arabia since 2006. Wholesale school and office supplies, bulk stationery and trusted brands — Cello, Camlin, Pelikan, Flexoffice and more — from Riyadh, Dammam, Jeddah and Khamis Mushayth.",
+      },
+      about: {
+        title: "About Us | Stationery Distributor in Saudi Arabia Since 2006",
+        description:
+          "Badarath Al-Aamal Trading Company (BnB Group) is a leading school and office stationery distributor in Saudi Arabia, founded in 2006 with its head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth.",
+      },
+      brands: {
+        title: "Stationery Brands We Distribute in KSA | Cello, Camlin, Pelikan & More",
+        description:
+          "BnB Group distributes Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB and Double A across Saudi Arabia — school and office supplies from trusted brands.",
+      },
+      gallery: {
+        title: "Stationery Products Gallery | School & Office Supplies KSA",
+        description:
+          "Browse genuine stationery products from Camlin, Flexoffice, Pelikan, BnB English notebooks and Art & Craft — school and office supplies distributed by BnB Group across Saudi Arabia.",
+      },
+      contact: {
+        title: "Contact Us | Stationery Supplier in Riyadh, Saudi Arabia",
+        description:
+          "Contact BnB Group for stationery orders and queries. Head office in Riyadh with branches in Dammam, Jeddah and Khamis Mushayth. Call +966 920002268, toll free +966 11 474 7170, or email info@bnbgroup.org.",
+      },
+      wholesale: {
+        title: "Wholesale Stationery Saudi Arabia | Bulk School & Office Supplies",
+        description:
+          "Request a wholesale quote from BnB Group — bulk stationery, wholesale school supplies and office supplies for retailers, wholesalers, schools and corporate buyers in Riyadh, across KSA and the GCC.",
+      },
+      locations: {
+        title: "Our Branches | Stationery Distributor in Riyadh, Dammam, Jeddah & Khamis Mushayth",
+        description:
+          "BnB Group stationery branches across Saudi Arabia: head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth. Contact details, opening hours and wholesale enquiries.",
+      },
+      privacy: {
+        title: "Privacy Policy",
+        description: "How BnB Group collects, uses and protects your information when you use bnbgroup.org.",
+      },
+    },
+    location: {
+      title: (city: string) => `Stationery Wholesale & Supplies in ${city}`,
+      description: (city: string, hq: boolean) =>
+        `${hq ? "BnB Group head office" : "BnB Group branch"} in ${city}, Saudi Arabia — wholesale stationery, school and office supplies from Cello, Camlin, Pelikan, Flexoffice and more. Request a wholesale quote or contact our team.`,
+    },
+  },
+
+  common: {
+    skip: "Skip to content",
+    home: "Home",
+    breadcrumb: "Breadcrumb",
+    homeAria: "BnB Group — home",
+    logoTagline: "Since 2006 · Riyadh",
+    tollFree: "Toll free",
+    email: "Email",
+    whatsapp: "WhatsApp",
+    callUs: "Call us",
+    chatWithTeam: "Chat with our team",
+    chatWithUs: "Chat with us",
+    whatsappAria: "Chat with BnB Group on WhatsApp",
+    enquire: "Enquire",
+    enquireNow: "Enquire now",
+    wholesaleQuote: "Request a Wholesale Quote",
+    wholesaleQuoteShort: "Wholesale quote",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    menu: "Menu",
+    primaryNav: "Primary",
+    mobileNav: "Mobile",
+    footerNav: "Footer",
+    switchLabel: "العربية",
+    switchAria: "Switch to Arabic",
+    hq: "HQ",
+    headOffice: "Head office",
+    branch: "Branch",
+    optional: "(optional)",
+    scroll: "Scroll",
+    scrollAria: "Scroll to content",
+    backToTop: "Back to top",
+    privacy: "Privacy Policy",
+    explore: "Explore",
+    visitUs: "Visit us",
+    ourLocations: "Our locations",
+    tollFreeSuffix: "toll free",
+    products: (n: number) => `${n} products`,
+    viewProducts: (n: number) => `View ${n} products`,
+    productNo: (collection: string, n: number) => `${collection} — No. ${n}`,
+    productAlt: (collection: string, n: number) => `${collection} stationery product No. ${n}, distributed by BnB Group in Saudi Arabia`,
+    rights: "BnB Group",
+  },
+
+  nav: {
+    home: "Home",
+    about: "About Us",
+    brands: "Our Brands",
+    gallery: "Gallery",
+    wholesale: "Wholesale",
+    locations: "Branches",
+    contact: "Contact Us",
+  },
+
+  cities: {
+    riyadh: "Riyadh",
+    dammam: "Dammam",
+    jeddah: "Jeddah",
+    "khamis-mushayt": "Khamis Mushayth",
+  },
+  country: "Saudi Arabia",
+
+  hours: ["Saturday – Thursday: 8:30 – 05:30", "Friday – Off Day"],
+  hoursShort: "Sat–Thu 8:30–5:30",
+
+  copy: {
+    legalName: "Badarath Al-Aamal Trading Company",
+    footerIntro:
+      "Established in 2006, BADERAT AL-AAMAL is a trusted name in the world of stationery and packaging. With our headquarters in Riyadh, KSA, and branches in Dammam, Jeddah, and Khamis Mushayth, we have swiftly become a leading distributor in Saudi Arabia.",
+    homeTagline: "Big Ideas Start with Little Supplies",
+    partnerBody:
+      "We are Baderat al Amal Trading Company (BNB Group), your trusted partner in the world of stationery and packaging. Established in 2006, we have grown to become a leading distributor in Saudi Arabia, with our headquarters in Riyadh and branches in Dammam, Jeddah, and Khamis Mushayth. Our commitment to quality and customer satisfaction has made us a trusted name in the industry. Explore our wide range of products and services, and discover why we are the go-to choice for businesses and individuals alike.",
+    aboutIntro:
+      "Badarath Al-Aamal Trading Company (BnB Group) is one of the most reputed trading Company started in 2006 with head office located in Riyadh KSA. Within a short span of time we became a leading distributor in the field of School and office Stationery in Saudi Arabia with branches in Dammam, Jeddah and Khamis Mushayth. We take pride in our happy and satisfied customer's base. Our energetic sales, marketing and logistics teams ensures that all our commitments are fulfilled with precision as we make further inroads to the new markets riding on our formidable reputation. Our aim is boundless growth based on symbiotic ethos.",
+    aboutIntroShort:
+      "Badarath Al-Aamal Trading Company (BnB Group) is one of the most reputed trading Company started in 2006 with head office located in Riyadh KSA. Within a short span of time we became a leading distributor in the field of School and office Stationery in Saudi Arabia with branches in Dammam, Jeddah and Khamis Mushayth.",
+    vision: "Provide quality products to the best satisfaction of the customers.",
+    mission:
+      "The mission of BnB Group is to contribute Material value to its clients and to help them establish strong, successful long-term Positions in their markets.",
+    strength:
+      "All our products are sourced with utmost attention to quality from the best companies in the world. Being part of a large trading establishment any requirement other than stationery also could be arranged promptly.",
+    contactCta: "We are BNB Group. Quality Service is all that matters to us.",
+    contactCtaSub: "Kindly Reach out to us for Orders and Queries",
+  },
+
+  why: [
+    {
+      title: "A to Z Solution for School and Office Stationery",
+      body: "We offer a comprehensive range of stationery supplies and packaging products, providing an all-encompassing solution for your needs.",
+    },
+    {
+      title: "Trusted in the Saudi Market",
+      body: "Our reputation precedes us. We have gained the trust of countless clients in the Saudi market, establishing ourselves as a reliable partner.",
+    },
+    {
+      title: "Vast Loyal Customer Base",
+      body: "Our success is rooted in the satisfaction of our customers. We take pride in our extensive and loyal customer base who rely on us for their stationery and packaging requirements.",
+    },
+    {
+      title: "National & International Reach",
+      body: "Serving both national and international clients, our reach extends beyond borders, making us a global player in the industry.",
+    },
+    {
+      title: "Uncompromising Quality",
+      body: "Quality is non-negotiable for us. We ensure that our products and services meet the highest standards, providing you with excellence in every purchase.",
+    },
+    {
+      title: "Speedy Delivery & Best-in-Market Prices",
+      body: "We understand the importance of timely delivery and competitive pricing. Experience the convenience of prompt delivery without compromising on affordability.",
+    },
+  ],
+
+  collections: {
+    camlin: {
+      name: "Camlin",
+      short: "Camlin",
+      summary: "Colours, crayons, pastels, brushes and art essentials from the Camlin & Camel range.",
+    },
+    flexoffice: {
+      name: "Flexoffice",
+      short: "Flexoffice",
+      summary: "Writing, marking and office supplies by Flexoffice, Colokit and Bizner.",
+    },
+    pelikan: {
+      name: "Pelikan",
+      short: "Pelikan",
+      summary: "Writing, painting, office and premium writing instruments from Pelikan.",
+    },
+    "english-notebook": {
+      name: "English Notebook",
+      short: "Notebooks",
+      summary: "BnB English notebooks — classic covers and illustrated spiral editions.",
+    },
+    "art-craft": {
+      name: "Art & Craft",
+      short: "Art & Craft",
+      summary: "Crepe and colour papers, drawing and colouring books, craft and party essentials.",
+    },
+  },
+
+  sister: {
+    zeal: "Zeal International School",
+    huda: "Huda Al-Noor International School",
+    mis: "Modern International School",
+    bader: "Bader Nasser Al-Bader Trading Est.",
+  },
+
+  promo: {
+    label: "Current offer",
+    close: "Hide offer",
+  },
+
+  home: {
+    hero: {
+      eyebrow: "School & office stationery · Saudi Arabia",
+      title: ["Where ", "Creativity", " Begins."] as Accent,
+      body: "Explore a world of thoughtfully selected stationery and office essentials designed to inspire creativity and productivity.",
+      primary: "Explore Our Collection",
+      artAlt: (brand: string) => `${brand} stationery products distributed by BnB Group`,
+    },
+    intro: {
+      title: ["Your trusted ", "stationery", " & packaging partner"] as Accent,
+      established: "Established",
+      headOffice: "Head office",
+      branches: "Branches",
+      caption: "Stationery & packaging, since 2006",
+      photoAlt: "Deli gel pens, ballpoint pens and stationery from the brands BnB Group distributes",
+    },
+    showcase: {
+      heading: "Product showcase",
+      goTo: (i: number, name: string) => `Go to chapter ${i}: ${name}`,
+      chapters: [
+        {
+          kicker: "Notebooks",
+          title: ["Pages that open ", "every", " idea."] as Accent,
+          body: "Smartkids notebooks are high-quality notebooks and are well accepted by most of the schools in the Kingdom — alongside BnB’s own English notebook range.",
+          link: "Browse English Notebooks",
+        },
+        {
+          kicker: "Writing instruments",
+          title: ["Made to ", "write", ", every day."] as Accent,
+          body: "We are the sole distributor of Cello pen, and Cello Trimate is the most selling ball point pen in KSA — with Montex, Orion, Digno, Flexoffice and Pelikan alongside.",
+          link: "Meet our brands",
+        },
+        {
+          kicker: "Colour & art",
+          title: ["A spectrum for ", "every", " artist."] as Accent,
+          body: "Camel and Camlin have over 2000 innovative products — the most recognized stationery and art brand in India as well as abroad.",
+          link: "Explore Camlin",
+        },
+        {
+          kicker: "One partner",
+          title: ["A to Z, for school ", "&", " office."] as Accent,
+          body: "We offer a comprehensive range of stationery supplies and packaging products, providing an all-encompassing solution for your needs.",
+          link: "See the full collection",
+        },
+      ],
+    },
+    collections: {
+      eyebrow: "Our product range",
+      title: ["Five collections, ", "one", " trusted source."] as Accent,
+      viewAll: "View the full gallery",
+    },
+    featured: {
+      eyebrow: "Featured products",
+      title: ["Picked from the ", "shelves", "."] as Accent,
+      body: "A handful of genuine products from across our five collections. Tap any piece for a closer look.",
+      keepScrolling: "Keep scrolling",
+    },
+    wholesale: {
+      eyebrow: "Wholesale",
+      title: ["Buying in ", "bulk", "? We supply the Kingdom."] as Accent,
+      body: "Retailers, wholesalers, schools and corporate buyers order school and office stationery from BnB Group in bulk — from our head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth.",
+      audiences: ["Retailers & stationery shops", "Wholesalers & distributors", "Schools & institutions", "Corporate & office buyers"],
+      secondary: "How wholesale works",
+    },
+    why: {
+      eyebrow: "Why BNB",
+      title: ["Built on ", "trust", ", delivered with care."] as Accent,
+    },
+    story: {
+      eyebrow: "About BnB Group",
+      title: ["More than stationery. ", "A part of every idea.", ""] as Accent,
+      cta: "Our story",
+      facts: ["Established in Riyadh", "Years serving the Saudi market", "Cities across the Kingdom"],
+      pillarsPrefix: "Our",
+      pillars: { vision: "vision", mission: "mission", strength: "strength" },
+      badge: (year: number) => `Stationery • Packaging • Since ${year} •`,
+      photoAlts: ["Camel art supplies and paints laid out on a desk", "Pens arranged on a red notebook", "Camel oil pastels and crayons in bright colours"],
+    },
+    marquee: {
+      eyebrow: "Our brands",
+      title: ["Names you ", "already", " trust."] as Accent,
+      all: "All brands",
+    },
+    stores: {
+      eyebrow: "Stores & warehouse",
+      title: ["Find us across ", "the Kingdom", "."] as Accent,
+      body: "Our head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth keep stock moving to retailers, schools and offices across Saudi Arabia.",
+      all: "All branches",
+      directions: "Get directions",
+      details: "Branch details",
+      call: "Call",
+      slot: "Photo / video slot",
+    },
+    cta: {
+      title: ["Quality service is ", "all", " that matters to us."] as Accent,
+      badge: "Contact us • Orders & queries • ",
+      open: "Open now",
+      closed: "Closed now",
+      hqLabel: "Riyadh HQ",
+      contactAria: "Contact us",
+    },
+  },
+
+  about: {
+    crumb: "About Us",
+    title: ["More than stationery. ", "A part of every idea.", ""] as Accent,
+    introHeading: "Introduction",
+    photoAlt: "Colourful stationery and writing instruments from brands distributed by BnB Group",
+    pillarsAria: "Vision, mission and strength",
+    pillars: { vision: "Vision", mission: "Mission", strength: "Strength" },
+    clientsEyebrow: "Our clients",
+    clientsTitle: ["Trusted by retailers ", "&", " schools across the Kingdom."] as Accent,
+    clientLogo: (i: number) => `Client logo ${i}`,
+    sisterEyebrow: "Our sister concerns",
+    sisterTitle: ["Part of a ", "wider", " family."] as Accent,
+  },
+
+  brands: {
+    crumb: "Our Brands",
+    title: ["Brands we ", "bring", " to the Kingdom."] as Accent,
+    intro: "From everyday ball pens to premium writing instruments, art colours, paper and classroom technology.",
+    navAria: "Brands",
+    productsAlt: (name: string) => `${name} stationery products distributed in Saudi Arabia by BnB Group`,
+    linesAria: (name: string) => `${name} product lines`,
+  },
+
+  gallery: {
+    crumb: "Gallery",
+    title: ["The ", "collection", "."] as Accent,
+    intro: (n: number, c: number) => `${n} genuine products across ${c} collections. Filter by collection, then open any piece full-screen.`,
+    all: "All products",
+    allSummary: "Browse the full range — Camlin, Flexoffice, Pelikan, BnB English notebooks and Art & Craft.",
+    filtersAria: "Filter by collection",
+    showing: (shown: number, total: number) => `Showing ${shown} of ${total}`,
+    enquire: "Enquire about this product",
+    open: "Open",
+    every: "Every collection",
+    loadMore: "Load more products",
+    view: (label: string) => `View ${label}`,
+    aboutBrand: (name: string) => `About ${name}`,
+    aria: "Product gallery",
+  },
+
+  lightbox: {
+    close: "Close viewer",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    prev: "Previous product",
+    next: "Next product",
+    enquire: "Enquire about this",
+  },
+
+  contact: {
+    crumb: "Contact Us",
+    title: ["Let’s ", "talk", " stationery."] as Accent,
+    formAria: "Contact form and details",
+    address: "Address",
+    headOffice: "Head Office",
+    branches: "Branches",
+    information: "Information",
+    open: "We’re open",
+    whatsapp: "Chat with us on WhatsApp",
+    mapAria: "Map",
+    mapTitle: "BnB Group location on Google Maps",
+    wholesaleNote: "Buying in bulk for a shop, school or business?",
+  },
+
+  form: {
+    name: "Name",
+    company: "Company",
+    email: "Email",
+    phone: "Phone",
+    message: "Message",
+    send: "Send message",
+    sending: "Sending…",
+    orCall: "Or call",
+    errName: "Please enter your name.",
+    errEmail: "Please enter your email.",
+    errEmailInvalid: "Please enter a valid email address.",
+    errPhone: "Please enter your phone number.",
+    errPhoneInvalid: "Please enter a valid phone number.",
+    errMessage: "Please tell us what you need.",
+    sent: "Thank you — your message has been sent. Our team will get back to you shortly.",
+    failed: (email: string, phone: string) => `Sorry, the message could not be sent. Please email ${email} or call ${phone}.`,
+    prefillProduct: (p: string) => `Hello, I would like to enquire about: ${p}.`,
+    prefillBrand: (b: string) => `Hello, I would like to enquire about ${b} products.`,
+    prefillPromo: (p: string) => `Hello, I would like to know more about your current offer: ${p}.`,
+  },
+
+  wholesale: {
+    crumb: "Wholesale",
+    title: ["Wholesale stationery for ", "Saudi Arabia", "."] as Accent,
+    intro:
+      "Bulk school and office supplies for retailers, wholesalers, schools and corporate buyers — from a stationery distributor trusted in the Saudi market since 2006.",
+    jump: "Request a Wholesale Quote",
+    whoEyebrow: "Who we supply",
+    whoTitle: ["One supplier for ", "every", " kind of buyer."] as Accent,
+    audiences: [
+      {
+        title: "Retailers & stationery shops",
+        body: "Stock your shelves with school and office stationery from the brands customers already ask for — Cello, Camlin, Pelikan, Flexoffice, Montex and more.",
+      },
+      {
+        title: "Wholesalers & distributors",
+        body: "Source bulk stationery and packaging products from one partner with a head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth.",
+      },
+      {
+        title: "Schools & institutions",
+        body: "Notebooks, art and craft supplies, writing instruments and classroom essentials — Smartkids notebooks are well accepted by most of the schools in the Kingdom.",
+      },
+      {
+        title: "Corporate & office buyers",
+        body: "Office supplies, files and folders, A4 paper, writing instruments and packaging tapes for your business, delivered promptly at competitive prices.",
+      },
+    ],
+    whyEyebrow: "Why buy wholesale from BnB",
+    brandsTitle: "Brands available for wholesale",
+    stepsEyebrow: "How it works",
+    stepsTitle: ["From enquiry to ", "delivery", "."] as Accent,
+    steps: [
+      { title: "Send your enquiry", body: "Tell us your business type, city, the products or brands you need and an estimated quantity." },
+      { title: "Receive your quote", body: "Our sales team reviews your requirement and gets back to you with availability and pricing." },
+      { title: "Confirm & receive", body: "Confirm your order and our logistics team arranges prompt delivery." },
+    ],
+    regionEyebrow: "Saudi Arabia & the GCC",
+    regionTitle: ["Serving the Kingdom, ", "and beyond", "."] as Accent,
+    regionBody:
+      "From our head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth we supply stationery across Saudi Arabia. We serve both national and international clients — buyers from across the GCC are welcome to request a wholesale quote.",
+    formEyebrow: "Wholesale enquiry",
+    formTitle: ["Request a ", "wholesale", " quote."] as Accent,
+    formBody: "Share a few details and our sales team will get back to you. Fields marked * are required.",
+    form: {
+      company: "Company name",
+      contact: "Contact person",
+      email: "Email",
+      phone: "Phone / mobile",
+      city: "City",
+      cityPlaceholder: "Select your city",
+      cityOptions: ["Riyadh", "Dammam", "Jeddah", "Khamis Mushayth", "Other city in Saudi Arabia", "GCC (outside Saudi Arabia)", "Other country"],
+      businessType: "Business type",
+      businessPlaceholder: "Select your business type",
+      businessTypes: ["Retailer / stationery shop", "Wholesaler / distributor", "School / educational institution", "Corporate / office buyer", "Other"],
+      interests: "Interested products / brands",
+      interestsHint: "Select all that apply",
+      interestOptions: [
+        "Writing instruments",
+        "Notebooks",
+        "Art & craft",
+        "Office supplies",
+        "Paper (A4)",
+        "Packaging & tapes",
+        "School bags & supplies",
+        "Classroom technology",
+      ],
+      quantity: "Estimated quantity",
+      quantityPlaceholder: "Select an estimate",
+      quantityOptions: ["Up to 50 cartons", "50 – 200 cartons", "200 – 500 cartons", "500+ cartons", "Not sure yet"],
+      details: "Details",
+      detailsPlaceholder: "Products, item codes, delivery timing or anything else we should know",
+      submit: "Request a Wholesale Quote",
+      sending: "Sending…",
+      errRequired: "This field is required.",
+      errInterests: "Please select at least one product or brand.",
+      sent: "Thank you — your wholesale enquiry has been sent. Our sales team will contact you shortly.",
+      subject: "Wholesale quote request",
+    },
+    faqEyebrow: "Wholesale questions",
+    faq: [
+      {
+        q: "Which brands can I buy wholesale?",
+        a: "We distribute Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB and Double A. Mention the brands you need in your enquiry.",
+      },
+      {
+        q: "Do you supply schools?",
+        a: "Yes. We supply school stationery, notebooks and art supplies, and Smartkids notebooks are well accepted by most of the schools in the Kingdom.",
+      },
+      {
+        q: "Which cities do you serve?",
+        a: "Our head office is in Riyadh with branches in Dammam, Jeddah and Khamis Mushayth, and we serve both national and international clients.",
+      },
+      {
+        q: "How do I get a price list?",
+        a: "Send a wholesale enquiry with the products and estimated quantity, or call our toll-free number, and our sales team will get back to you.",
+      },
+    ],
+  },
+
+  locations: {
+    crumb: "Branches",
+    title: ["Stationery branches across ", "Saudi Arabia", "."] as Accent,
+    intro: "Head office in Riyadh, with branches in Dammam, Jeddah and Khamis Mushayth.",
+    mediaEyebrow: "Inside our stores & warehouse",
+    mediaTitle: ["Stock you can ", "count", " on."] as Accent,
+    mediaBody: "A look inside our stores and warehouse operations.",
+    hours: "Opening hours",
+    contact: "Contact",
+    city: "City",
+    region: "Region",
+    map: "Map",
+    brandsEyebrow: "Available from this branch",
+    brandsTitle: (city: string) => `Stationery brands supplied in ${city}`,
+    cityIntro: (city: string, hq: boolean) =>
+      hq
+        ? `BnB Group’s head office is in ${city}. Since 2006 we have supplied school and office stationery and packaging products to retailers, wholesalers, schools and businesses across Saudi Arabia.`
+        : `BnB Group’s ${city} branch supplies school and office stationery and packaging products to retailers, wholesalers, schools and businesses in the region, backed by our head office in Riyadh.`,
+    services: [
+      "Wholesale stationery & bulk orders",
+      "School supplies for schools and retailers",
+      "Office supplies for businesses",
+      "Packaging tapes & solutions",
+    ],
+    servicesTitle: "What we supply",
+    otherBranches: "Other branches",
+    regions: {
+      riyadh: "Riyadh Province",
+      dammam: "Eastern Province",
+      jeddah: "Makkah Province",
+      "khamis-mushayt": "Asir Province",
+    },
+  },
+
+  privacy: {
+    crumb: "Privacy Policy",
+    title: "Privacy policy.",
+    note: "",
+  },
+
+  notFound: {
+    title: ["This page is ", "blank", "."] as Accent,
+    body: "The page you were looking for doesn’t exist — but the collection does.",
+    home: "Back home",
+    gallery: "Browse the gallery",
+  },
+
+  footer: {
+    wholesaleTitle: "Wholesale & bulk orders",
+    wholesaleBody: "For retailers, wholesalers, schools and corporate buyers.",
+    branchesTitle: "Branches",
+  },
+};
+
+export type Dict = typeof en;

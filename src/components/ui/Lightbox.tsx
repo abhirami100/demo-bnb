@@ -4,7 +4,9 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { COLLECTION_BY_ID, imgSrc, itemLabel } from "@/data/collections";
+import { imgSrc } from "@/data/collections";
+import { itemAltT, itemLabelT } from "@/data/localized";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { GalleryItem } from "@/data/types";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { cn } from "@/lib/cn";
@@ -18,6 +20,9 @@ type Props = {
 /** Full-screen product viewer: keyboard, swipe, click-to-zoom, thumbnails, focus management. */
 export function Lightbox({ items, index, onChange }: Props) {
   const lenis = useLenis();
+  const { t, l } = useI18n();
+  const lb = t.lightbox;
+  const itemLabel = (it: GalleryItem) => itemLabelT(t, it);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const [dir, setDir] = useState(0);
@@ -113,7 +118,7 @@ export function Lightbox({ items, index, onChange }: Props) {
               type="button"
               onClick={close}
               className="grid size-12 place-items-center rounded-full bg-paper/10 transition-colors hover:bg-paper hover:text-ink"
-              aria-label="Close viewer"
+              aria-label={lb.close}
             >
               <svg viewBox="0 0 16 16" className="size-4" stroke="currentColor" strokeWidth="1.6">
                 <path d="M3 3l10 10M13 3L3 13" />
@@ -156,7 +161,7 @@ export function Lightbox({ items, index, onChange }: Props) {
                     const r = e.currentTarget.getBoundingClientRect();
                     setOrigin(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`);
                   }}
-                  aria-label={zoom ? "Zoom out" : "Zoom in"}
+                  aria-label={zoom ? lb.zoomOut : lb.zoomIn}
                   className={cn(
                     "relative h-full w-full overflow-hidden rounded-[1.5rem] bg-white p-6 sm:p-10",
                     zoom ? "cursor-zoom-out" : "cursor-zoom-in",
@@ -164,7 +169,7 @@ export function Lightbox({ items, index, onChange }: Props) {
                 >
                   <img
                     src={imgSrc(item)}
-                    alt={itemLabel(item)}
+                    alt={itemAltT(t, item)}
                     draggable={false}
                     className="size-full object-contain transition-transform duration-500 ease-out-expo"
                     style={{ transform: zoom ? "scale(2.2)" : "scale(1)", transformOrigin: origin }}
@@ -177,7 +182,7 @@ export function Lightbox({ items, index, onChange }: Props) {
               type="button"
               onClick={() => go(-1)}
               className="absolute top-1/2 left-3 hidden size-14 -translate-y-1/2 place-items-center rounded-full bg-paper/10 transition-colors hover:bg-paper hover:text-ink sm:grid"
-              aria-label="Previous product"
+              aria-label={lb.prev}
             >
               ←
             </button>
@@ -185,7 +190,7 @@ export function Lightbox({ items, index, onChange }: Props) {
               type="button"
               onClick={() => go(1)}
               className="absolute top-1/2 right-3 hidden size-14 -translate-y-1/2 place-items-center rounded-full bg-paper/10 transition-colors hover:bg-paper hover:text-ink sm:grid"
-              aria-label="Next product"
+              aria-label={lb.next}
             >
               →
             </button>
@@ -193,22 +198,22 @@ export function Lightbox({ items, index, onChange }: Props) {
 
           <div className="container-x flex flex-col gap-4 py-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow text-sun">{COLLECTION_BY_ID[item.collection].name}</p>
+              <p className="eyebrow text-sun">{t.collections[item.collection].name}</p>
               <p className="mt-2 max-w-xl text-lg font-medium tracking-[-0.02em]">{itemLabel(item)}</p>
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => go(-1)} className="grid size-12 place-items-center rounded-full bg-paper/10 sm:hidden" aria-label="Previous product">
+              <button type="button" onClick={() => go(-1)} className="grid size-12 place-items-center rounded-full bg-paper/10 sm:hidden" aria-label={lb.prev}>
                 ←
               </button>
-              <button type="button" onClick={() => go(1)} className="grid size-12 place-items-center rounded-full bg-paper/10 sm:hidden" aria-label="Next product">
+              <button type="button" onClick={() => go(1)} className="grid size-12 place-items-center rounded-full bg-paper/10 sm:hidden" aria-label={lb.next}>
                 →
               </button>
               <Link
-                href={`/contact-us/?product=${encodeURIComponent(itemLabel(item))}`}
+                href={l(`/contact-us/?product=${encodeURIComponent(itemLabel(item))}`)}
                 className="inline-flex min-h-12 items-center rounded-full bg-paper px-5 text-sm font-medium text-ink transition-colors hover:bg-sun"
                 onClick={close}
               >
-                Enquire about this
+                {lb.enquire}
               </Link>
             </div>
           </div>

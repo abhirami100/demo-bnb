@@ -150,6 +150,9 @@ export function Footer2() {
               <Link href="/contact-us/" className="hover:text-ink">
                 Contact
               </Link>
+              <a href={SITE.linkedin} target="_blank" rel="noreferrer" className="hover:text-ink">
+                LinkedIn
+              </a>
             </p>
           </div>
         </div>

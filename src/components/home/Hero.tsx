@@ -5,6 +5,9 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { HeroArt } from "@/components/flat/HeroArt";
+import { PromoPill } from "@/components/promo/PromoBanner";
+import { Accent } from "@/components/ui/Accent";
+import { useI18n } from "@/i18n/I18nProvider";
 import { useNearViewport } from "@/hooks/useCan3D";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { BRANDS } from "@/data/brands";
@@ -13,6 +16,8 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   const section = useRef<HTMLElement>(null);
+  const { t, l } = useI18n();
+  const h = t.home.hero;
   const { visible } = useNearViewport(section, "0px");
 
   useGSAP(
@@ -69,15 +74,16 @@ export function Hero() {
         <HeroArt paused={!visible} />
       </div>
 
-      <div className="hero-copy container-x pointer-events-none relative z-10 mt-auto grid flex-1 items-end pb-10 lg:items-center lg:pb-0">
+      <div className="hero-copy container-x pointer-events-none relative z-10 mt-auto grid flex-1 grid-cols-[minmax(0,1fr)] items-end pb-10 lg:items-center lg:pb-0">
         <div className="pointer-events-auto max-w-[44rem] pt-[46svh] lg:pt-0">
+          <PromoPill />
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.9 }}
             className="eyebrow mb-6 flex items-center gap-3 text-indigo"
           >
-            <span className="h-px w-10 bg-indigo" /> School &amp; office stationery · Saudi Arabia
+            <span className="h-px w-10 bg-indigo" /> {h.eyebrow}
           </motion.p>
           <SplitReveal
             as="h1"
@@ -87,7 +93,7 @@ export function Hero() {
             className="text-display font-semibold text-balance"
           >
             <span id="hero-title">
-              Where <span className="serif-accent font-normal text-indigo">Creativity</span> Meets Everyday Essentials.
+              <Accent parts={h.title} className="text-indigo" />
             </span>
           </SplitReveal>
           <motion.p
@@ -96,7 +102,7 @@ export function Hero() {
             transition={{ duration: 1.1, ease, delay: 1.35 }}
             className="mt-7 max-w-lg text-lead text-ink-soft"
           >
-            Explore a world of thoughtfully selected stationery and office essentials designed to inspire creativity and productivity.
+            {h.body}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -104,9 +110,9 @@ export function Hero() {
             transition={{ duration: 1.1, ease, delay: 1.5 }}
             className="mt-9 flex flex-wrap gap-3"
           >
-            <Button href="/gallery/">Explore Our Collection</Button>
-            <Button href="#showcase" variant="outline">
-              Discover Our Products
+            <Button href={l("/gallery/")}>{h.primary}</Button>
+            <Button href={l("/wholesale/#quote")} variant="outline">
+              {t.common.wholesaleQuote}
             </Button>
           </motion.div>
         </div>
@@ -120,17 +126,17 @@ export function Hero() {
         className="relative z-10 mt-10 border-t border-line"
       >
         <div className="container-x flex items-center gap-6 py-4">
-          <a href="#intro" className="group hidden shrink-0 items-center gap-3 text-sm text-ink-soft sm:flex" aria-label="Scroll to content">
+          <a href="#intro" className="group hidden shrink-0 items-center gap-3 text-sm text-ink-soft sm:flex" aria-label={t.common.scrollAria}>
             <span className="relative grid h-9 w-6 place-items-start justify-center rounded-full border border-ink/30 pt-1.5">
               <span className="block h-2 w-0.5 animate-bounce rounded-full bg-ink" />
             </span>
-            Scroll
+            {t.common.scroll}
           </a>
-          <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+          <div dir="ltr" className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
             <div className="flex w-max animate-[marquee_38s_linear_infinite] gap-10">
               {[...BRANDS, ...BRANDS].map((b, i) => (
                 <span key={i} aria-hidden={i >= BRANDS.length} className="eyebrow whitespace-nowrap text-ink-mute">
-                  {b.name} <span className="ml-10 text-marker">✦</span>
+                  {b.name} <span className="ms-10 text-marker">✦</span>
                 </span>
               ))}
             </div>

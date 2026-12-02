@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { COPY, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
+import { Accent } from "@/components/ui/Accent";
+import { useI18n } from "@/i18n/I18nProvider";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 
 /** Office hours from SITE.hours: Saturday – Thursday, 8:30 – 17:30, Riyadh time. Friday off. */
@@ -34,15 +36,15 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-const CHANNELS = [
-  { icon: "phone", label: "Toll free", value: SITE.tollFree.label, href: SITE.tollFree.href },
-  { icon: "chat", label: "WhatsApp", value: "Chat with us", href: SITE.whatsapp, external: true },
-  { icon: "mail", label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-];
-
-const BADGE_TEXT = "Contact us • Orders & queries • ";
 
 export function ContactCta() {
+  const { t, l } = useI18n();
+  const c = t.home.cta;
+  const CHANNELS = [
+    { icon: "phone", label: t.common.tollFree, value: SITE.tollFree.label, href: SITE.tollFree.href, ltr: true },
+    { icon: "chat", label: t.common.whatsapp, value: t.common.chatWithUs, href: SITE.whatsapp, external: true },
+    { icon: "mail", label: t.common.email, value: SITE.email, href: `mailto:${SITE.email}` },
+  ];
   const [open, setOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -79,19 +81,19 @@ export function ContactCta() {
           className="pointer-events-none absolute inset-0 -z-10"
           style={{ background: "radial-gradient(32rem circle at var(--cx) var(--cy), rgb(61 68 201 / .45), transparent 70%)" }}
         />
-        <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-24 -z-10 size-96 rounded-full bg-sun/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-32 -start-24 -z-10 size-96 rounded-full bg-sun/20 blur-3xl" />
 
         <div className="px-6 pt-8 pb-6 sm:px-10 sm:pt-10 lg:px-16 lg:pt-14">
           {/* top bar */}
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="eyebrow text-paper/55">{COPY.contactCtaSub}</p>
+            <p className="eyebrow text-paper/55">{t.copy.contactCtaSub}</p>
             <p className="inline-flex items-center gap-2 rounded-full border border-paper/15 bg-paper/[0.04] px-3.5 py-1.5 text-xs text-paper/75 backdrop-blur-sm">
               <span className="relative flex size-2">
                 {open && <span className="absolute inset-0 animate-ping rounded-full bg-lime/70" />}
                 <span className={`relative size-2 rounded-full ${open === null ? "bg-paper/30" : open ? "bg-lime" : "bg-coral"}`} />
               </span>
-              {open === null ? "Riyadh HQ" : open ? "Open now" : "Closed now"}
-              <span className="text-paper/40">· Sat–Thu 8:30–5:30</span>
+              {open === null ? c.hqLabel : open ? c.open : c.closed}
+              <span className="text-paper/40">· {t.hoursShort}</span>
             </p>
           </div>
 
@@ -99,14 +101,14 @@ export function ContactCta() {
           <div className="mt-12 grid items-end gap-10 lg:mt-20 lg:grid-cols-12">
             <SplitReveal as="h2" className="text-h1 font-semibold lg:col-span-9">
               <span id="cta-title">
-                Quality service is <span className="serif-accent font-normal text-sun">all</span> that matters to us.
+                <Accent parts={c.title} className="text-sun" />
               </span>
             </SplitReveal>
 
             <div className="flex lg:col-span-3 lg:justify-end">
               <Link
-                href="/contact-us/"
-                aria-label="Contact us"
+                href={l("/contact-us/")}
+                aria-label={c.contactAria}
                 className="group relative grid size-36 shrink-0 place-items-center sm:size-44"
               >
                 <svg
@@ -118,13 +120,13 @@ export function ContactCta() {
                     <path id="cta-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
                   </defs>
                   <text className="fill-current text-[15.5px] font-medium tracking-[0.18em] uppercase">
-                    <textPath href="#cta-ring">{BADGE_TEXT.repeat(2)}</textPath>
+                    <textPath href="#cta-ring">{c.badge.repeat(2)}</textPath>
                   </text>
                 </svg>
                 <span className="grid size-20 place-items-center rounded-full bg-sun text-ink transition-transform duration-500 ease-out-expo group-hover:scale-110 sm:size-24">
                   <svg
                     viewBox="0 0 16 16"
-                    className="size-6 -rotate-45 transition-transform duration-500 ease-out-expo group-hover:rotate-0"
+                    className="rtl-flip size-6 -rotate-45 transition-transform duration-500 ease-out-expo group-hover:rotate-0 rtl:rotate-45 rtl:group-hover:rotate-0"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.6"
@@ -140,12 +142,12 @@ export function ContactCta() {
 
         {/* channels */}
         <ul className="mt-6 grid border-t border-paper/10 sm:grid-cols-3 lg:mt-10">
-          {CHANNELS.map((c, i) => (
-            <li key={c.label} className={i > 0 ? "border-t border-paper/10 sm:border-t-0 sm:border-l" : ""}>
+          {CHANNELS.map((ch, i) => (
+            <li key={ch.label} className={i > 0 ? "border-t border-paper/10 sm:border-t-0 sm:border-s" : ""}>
               <a
-                href={c.href}
-                target={c.external ? "_blank" : undefined}
-                rel={c.external ? "noreferrer" : undefined}
+                href={ch.href}
+                target={ch.external ? "_blank" : undefined}
+                rel={ch.external ? "noreferrer" : undefined}
                 className="group flex items-center gap-4 px-6 py-5 transition-colors duration-500 hover:bg-paper/[0.05] sm:px-10 lg:px-16 lg:py-7"
               >
                 <svg
@@ -158,15 +160,17 @@ export function ContactCta() {
                   strokeLinejoin="round"
                   aria-hidden
                 >
-                  {ICONS[c.icon]}
+                  {ICONS[ch.icon]}
                 </svg>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs text-paper/45">{c.label}</span>
-                  <span className="mt-0.5 block truncate font-medium tracking-[-0.01em]">{c.value}</span>
+                  <span className="block text-xs text-paper/45">{ch.label}</span>
+                  <span dir={ch.ltr ? "ltr" : undefined} className={`mt-0.5 block truncate font-medium tracking-[-0.01em] ${ch.ltr ? "rtl:text-right" : ""}`}>
+                    {ch.value}
+                  </span>
                 </span>
                 <svg
                   viewBox="0 0 16 16"
-                  className="size-4 shrink-0 text-paper/35 transition-all duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-sun"
+                  className="rtl-flip size-4 shrink-0 text-paper/35 transition-all duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-sun rtl:group-hover:-translate-x-1"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.6"

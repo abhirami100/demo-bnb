@@ -33,6 +33,28 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Late layout changes (async promo banner, images, fonts) shift everything below them; re-measure
+  // so pinned sections start exactly where they should instead of snapping into place.
+  useEffect(() => {
+    let timer: number | undefined;
+    let last = document.body.scrollHeight;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - last) < 2) return;
+      last = h;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        last = document.body.scrollHeight;
+      }, 150);
+    });
+    ro.observe(document.body);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   // New route: jump to top immediately and let triggers re-measure the new layout.
   useEffect(() => {
     if (first.current) {

@@ -186,3 +186,38 @@
     transform: translate3d(-50%, 0, 0);
   }
 }
+
+/* ───────────────────────── Arabic / RTL ─────────────────────────
+   Latin glyphs (brand names, numbers) keep Bricolage; Arabic falls through to Noto Kufi Arabic.
+   The serif accent uses Amiri (upright — Arabic has no italic tradition). Tight display
+   line-heights and letter-spacing break Arabic joining, so both are relaxed. */
+html[lang="ar"] {
+  --font-sans: "Bricolage Grotesque Variable", "Noto Kufi Arabic Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", "Instrument Serif", ui-serif, Georgia, serif;
+  --text-display--line-height: 1.2;
+  --text-h1--line-height: 1.2;
+  --text-h2--line-height: 1.25;
+  --text-h3--line-height: 1.35;
+  --text-display: clamp(2.5rem, 6.2vw, 6.5rem);
+  --text-h1: clamp(2.1rem, 4.8vw, 4.75rem);
+}
+html[lang="ar"] body,
+html[lang="ar"] body * {
+  letter-spacing: normal !important;
+}
+html[lang="ar"] .eyebrow {
+  text-transform: none;
+  font-size: 0.8rem;
+}
+html[lang="ar"] .serif-accent {
+  font-style: normal;
+  font-weight: 700;
+}
+/* Arrows and chevrons point the other way in RTL. Uses `transform`, which composes with
+   Tailwind's separate translate/rotate/scale properties. */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+:where(span.rtl-flip) {
+  display: inline-block;
+}

@@ -4,48 +4,55 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/site";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/i18n/I18nProvider";
+import { EMAIL_RE, PHONE_RE, cleanPhone, errCls, inputCls, labelCls, postToMailer } from "./fields";
 
 type Status = "idle" | "sending" | "sent" | "error";
-type Errors = Partial<Record<"name" | "email" | "number" | "message", string>>;
-
-const FIELDS = [
-  { name: "name", label: "Name", type: "text", autoComplete: "name", required: true },
-  { name: "company", label: "Company", type: "text", autoComplete: "organization", required: false },
-  { name: "email", label: "Email", type: "email", autoComplete: "email", required: true },
-  { name: "number", label: "Phone", type: "tel", autoComplete: "tel", required: true },
-] as const;
-
-function validate(data: FormData): Errors {
-  const e: Errors = {};
-  if (!String(data.get("name") ?? "").trim()) e.name = "Please enter your name.";
-  const email = String(data.get("email") ?? "").trim();
-  if (!email) e.email = "Please enter your email.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "Please enter a valid email address.";
-  const phone = String(data.get("number") ?? "").replace(/[\s()-]/g, "");
-  if (!phone) e.number = "Please enter your phone number.";
-  else if (!/^\+?\d{7,15}$/.test(phone)) e.number = "Please enter a valid phone number.";
-  if (!String(data.get("message") ?? "").trim()) e.message = "Please tell us what you need.";
-  return e;
-}
+type Field = "name" | "email" | "number" | "message";
+type Errors = Partial<Record<Field, string>>;
 
 /**
  * Posts the same urlencoded fields as the current site (name, company, email, number, message)
  * to the existing PHP mailer, so no backend change is needed.
  */
 export function ContactForm() {
+  const { t } = useI18n();
+  const f = t.form;
   const form = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [prefill, setPrefill] = useState("");
 
-  // "Enquire" links from brand / product pages pre-fill the message.
+  const FIELDS = [
+    { name: "name", label: f.name, type: "text", autoComplete: "name", required: true },
+    { name: "company", label: f.company, type: "text", autoComplete: "organization", required: false },
+    { name: "email", label: f.email, type: "email", autoComplete: "email", required: true },
+    { name: "number", label: f.phone, type: "tel", autoComplete: "tel", required: true },
+  ] as const;
+
+  function validate(data: FormData): Errors {
+    const e: Errors = {};
+    if (!String(data.get("name") ?? "").trim()) e.name = f.errName;
+    const email = String(data.get("email") ?? "").trim();
+    if (!email) e.email = f.errEmail;
+    else if (!EMAIL_RE.test(email)) e.email = f.errEmailInvalid;
+    const phone = cleanPhone(String(data.get("number") ?? ""));
+    if (!phone) e.number = f.errPhone;
+    else if (!PHONE_RE.test(phone)) e.number = f.errPhoneInvalid;
+    if (!String(data.get("message") ?? "").trim()) e.message = f.errMessage;
+    return e;
+  }
+
+  // "Enquire" links from brand / product pages and the promo banner pre-fill the message.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const brand = q.get("brand");
     const product = q.get("product");
-    if (product) setPrefill(`Hello, I would like to enquire about: ${product}.`);
-    else if (brand) setPrefill(`Hello, I would like to enquire about ${brand} products.`);
-  }, []);
+    const promo = q.get("promo");
+    if (product) setPrefill(f.prefillProduct(product));
+    else if (brand) setPrefill(f.prefillBrand(brand));
+    else if (promo) setPrefill(f.prefillPromo(promo));
+  }, [f]);
 
   const onSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
@@ -59,14 +66,9 @@ export function ContactForm() {
     }
     setStatus("sending");
     try {
-      const body = new URLSearchParams();
-      data.forEach((v, k) => body.append(k, String(v)));
-      const res = await fetch(SITE.mailEndpoint, {
-        method: "POST",
-        body: body.toString(),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      const fields: Record<string, string> = {};
+      data.forEach((v, k) => (fields[k] = String(v)));
+      await postToMailer(SITE.mailEndpoint, fields);
       setStatus("sent");
       form.current?.reset();
       setPrefill("");
@@ -75,38 +77,31 @@ export function ContactForm() {
     }
   };
 
-  const inputCls = (err?: string) =>
-    cn(
-      "peer w-full rounded-2xl border bg-card px-5 pt-6 pb-2.5 text-base outline-none transition-colors duration-300 placeholder-transparent focus:border-indigo focus:bg-white",
-      err ? "border-marker" : "border-line",
-    );
-  const labelCls =
-    "pointer-events-none absolute top-2 left-5 text-xs text-ink-mute transition-all duration-300 peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-indigo";
-
   return (
     <form ref={form} onSubmit={onSubmit} noValidate className="relative" aria-describedby="form-status">
       <div className="grid gap-4 sm:grid-cols-2">
-        {FIELDS.map((f) => {
-          const err = errors[f.name as keyof Errors];
+        {FIELDS.map((fd) => {
+          const err = errors[fd.name as Field];
           return (
-            <div key={f.name} className="relative">
+            <div key={fd.name} className="relative">
               <input
-                id={f.name}
-                name={f.name}
-                type={f.type}
-                autoComplete={f.autoComplete}
-                placeholder={f.label}
-                required={f.required}
+                id={fd.name}
+                name={fd.name}
+                type={fd.type}
+                autoComplete={fd.autoComplete}
+                placeholder={fd.label}
+                required={fd.required}
+                dir={fd.type === "email" || fd.type === "tel" ? "ltr" : undefined}
                 aria-invalid={!!err}
-                aria-describedby={err ? `${f.name}-err` : undefined}
-                className={inputCls(err)}
+                aria-describedby={err ? `${fd.name}-err` : undefined}
+                className={cn(inputCls(err), (fd.type === "email" || fd.type === "tel") && "rtl:text-right")}
               />
-              <label htmlFor={f.name} className={labelCls}>
-                {f.label}
-                {!f.required && <span className="ml-1 opacity-60">(optional)</span>}
+              <label htmlFor={fd.name} className={labelCls}>
+                {fd.label}
+                {!fd.required && <span className="ms-1 opacity-60">{t.common.optional}</span>}
               </label>
               {err && (
-                <p id={`${f.name}-err`} className="mt-1.5 pl-2 text-sm text-marker">
+                <p id={`${fd.name}-err`} className={errCls}>
                   {err}
                 </p>
               )}
@@ -118,7 +113,7 @@ export function ContactForm() {
             id="message"
             name="message"
             rows={6}
-            placeholder="Message"
+            placeholder={f.message}
             required
             defaultValue={prefill}
             key={prefill}
@@ -127,10 +122,10 @@ export function ContactForm() {
             className={cn(inputCls(errors.message), "resize-y")}
           />
           <label htmlFor="message" className={labelCls}>
-            Message
+            {f.message}
           </label>
           {errors.message && (
-            <p id="message-err" className="mt-1.5 pl-2 text-sm text-marker">
+            <p id="message-err" className={errCls}>
               {errors.message}
             </p>
           )}
@@ -141,13 +136,18 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex min-h-13 items-center gap-3 rounded-full bg-ink py-2 pr-2.5 pl-7 font-medium text-paper transition-colors duration-500 hover:bg-indigo disabled:opacity-60"
+          className="group inline-flex min-h-13 items-center gap-3 rounded-full bg-ink py-2 ps-7 pe-2.5 font-medium text-paper transition-colors duration-500 hover:bg-indigo disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send message"}
-          <span className="grid size-8 place-items-center rounded-full bg-paper/15 transition-transform duration-500 group-hover:rotate-[-45deg]">→</span>
+          {status === "sending" ? f.sending : f.send}
+          <span className="grid size-8 place-items-center rounded-full bg-paper/15 transition-transform duration-500 group-hover:rotate-[-45deg] rtl:group-hover:rotate-45">
+            <span className="rtl-flip">→</span>
+          </span>
         </button>
         <p className="text-sm text-ink-mute">
-          Or call <a href={SITE.phone.href} className="font-medium text-ink hover:text-indigo">{SITE.phone.label}</a>
+          {f.orCall}{" "}
+          <a href={SITE.phone.href} dir="ltr" className="font-medium text-ink hover:text-indigo">
+            {SITE.phone.label}
+          </a>
         </p>
       </div>
 
@@ -155,16 +155,12 @@ export function ContactForm() {
         <AnimatePresence mode="wait">
           {status === "sent" && (
             <motion.p key="ok" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-2xl bg-[#e6f6ec] px-5 py-4 text-[#145c32]">
-              Thank you — your message has been sent. Our team will get back to you shortly.
+              {f.sent}
             </motion.p>
           )}
           {status === "error" && (
             <motion.p key="err" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-2xl bg-marker/10 px-5 py-4 text-[#9a2a12]">
-              Sorry, the message could not be sent. Please email{" "}
-              <a className="underline" href={`mailto:${SITE.email}`}>
-                {SITE.email}
-              </a>{" "}
-              or call {SITE.phone.label}.
+              {f.failed(SITE.email, SITE.phone.label)}
             </motion.p>
           )}
         </AnimatePresence>

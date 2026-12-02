@@ -50,9 +50,9 @@ export function Button({ href, children, variant = "solid", className, icon = tr
       {icon && (
         <span
           aria-hidden
-          className="relative z-10 grid size-7 place-items-center overflow-hidden rounded-full bg-current/10 transition-transform duration-500 ease-out-expo group-hover:rotate-[-45deg]"
+          className="relative z-10 grid size-7 place-items-center overflow-hidden rounded-full bg-current/10 transition-transform duration-500 ease-out-expo group-hover:rotate-[-45deg] rtl:group-hover:rotate-45"
         >
-          <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <svg viewBox="0 0 16 16" className="rtl-flip size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
             <path d="M2 8h12M9 3l5 5-5 5" />
           </svg>
         </span>
@@ -60,8 +60,8 @@ export function Button({ href, children, variant = "solid", className, icon = tr
     </>
   );
   const cls = cn(
-    "group relative inline-flex min-h-12 items-center gap-3 rounded-full py-2 pr-2.5 pl-6 text-[0.95rem] font-medium tracking-[-0.01em] transition-colors duration-500 ease-out-expo",
-    !icon && "pr-6",
+    "group relative inline-flex min-h-12 items-center gap-3 rounded-full py-2 pe-2.5 ps-6 text-[0.95rem] font-medium tracking-[-0.01em] transition-colors duration-500 ease-out-expo",
+    !icon && "pe-6",
     styles[variant],
     className,
   );

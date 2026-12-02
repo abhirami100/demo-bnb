@@ -1,26 +1,45 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Eraser, Highlighter, Notebook, PaperClip, Pen, Pencil, Ruler } from "./Stationery2D";
+import { CUTOUTS as P, type Cutout } from "@/data/products";
+import { Notebook } from "./Stationery2D";
+import { ProductCutout } from "./ProductCutout";
 
-export const PENCIL_COLOURS = ["#e53935", "#ff7a1a", "#f4d23c", "#8bc34a", "#1e9e5a", "#18b6c7", "#2b6fd6", "#2b3194", "#7b3fb8", "#e05aa8", "#8d5a3b", "#121318"];
+/** Chapter 03 fan: genuine markers, highlighters and a pencil, left → right. */
+export const FAN: Cutout[] = [
+  P.markerRed,
+  P.flexlinerPink,
+  P.flexlinerYellow,
+  P.flexlinerGreen,
+  P.flexlinerTeal,
+  P.highlighterBlue,
+  P.markerBlue,
+  P.flexlinerLavender,
+  P.markerBlack,
+  P.pencilCamlin,
+];
+
+/** Chapter 02: three real writing instruments, stacked. */
+const PENS: { item: Cutout; w: number; x: number }[] = [
+  { item: P.penPelikan, w: 100, x: 0 },
+  { item: P.penHiMaster, w: 94, x: 4 },
+  { item: P.markerBlack, w: 78, x: 12 },
+];
 
 type FlatItem = { x: number; y: number; w: number; r: number; node: ReactNode };
 
 /** Final "desk flat-lay" chapter, ordered back → front. */
 const FLAT: FlatItem[] = [
-  { x: 8, y: 87, w: 78, r: -2, node: <Ruler /> },
-  { x: 4, y: 8, w: 40, r: -7, node: <Notebook cover="/textures/spiral-1.jpg" bare /> },
-  { x: 40, y: 12, w: 56, r: -24, node: <Pen body="#2b3194" accent="#e8c66a" /> },
-  ...["#e53935", "#f4d23c", "#1e9e5a", "#2b6fd6", "#7b3fb8"].map((c, i) => ({
+  { x: 8, y: 89, w: 72, r: -2, node: <ProductCutout item={P.pencilCamlin} /> },
+  { x: 4, y: 6, w: 40, r: -7, node: <ProductCutout item={P.notebookFlowers} /> },
+  { x: 42, y: 12, w: 56, r: -24, node: <ProductCutout item={P.penPelikan} /> },
+  ...[P.markerRed, P.flexlinerYellow, P.flexlinerGreen, P.markerBlue, P.flexlinerLavender].map((item, i) => ({
     x: 46,
     y: 40 + i * 5.5,
     w: 50,
     r: -4 + i * 1.2,
-    node: <Pencil color={c} lead={c} eraser={false} />,
+    node: <ProductCutout item={item} />,
   })),
-  { x: 6, y: 68, w: 34, r: 14, node: <Highlighter /> },
-  { x: 77, y: 72, w: 14, r: -16, node: <Eraser /> },
-  { x: 45, y: 68, w: 4, r: 30, node: <PaperClip color="#ff5b36" /> },
-  { x: 52, y: 71, w: 4, r: 8, node: <PaperClip /> },
+  { x: 4, y: 66, w: 34, r: 14, node: <ProductCutout item={P.textmarkerPelikan} /> },
+  { x: 74, y: 70, w: 20, r: -16, node: <ProductCutout item={P.eraserPelikan} /> },
 ];
 
 const shadow = "drop-shadow-[0_14px_14px_rgb(18_21_77/0.2)]";
@@ -33,14 +52,15 @@ export function ShowcaseArt() {
   return (
     <div
       aria-hidden
-      className="absolute top-[15svh] left-1/2 aspect-square w-[min(84vw,44svh)] -translate-x-1/2 lg:top-1/2 lg:right-[5%] lg:left-auto lg:w-[min(46vw,78svh)] lg:translate-x-0 lg:-translate-y-1/2"
+      dir="ltr"
+      className="absolute top-[15svh] left-1/2 aspect-square w-[min(84vw,44svh)] -translate-x-1/2 lg:top-1/2 lg:right-[5%] lg:left-auto lg:w-[min(46vw,78svh)] lg:translate-x-0 lg:-translate-y-1/2 rtl:lg:right-auto rtl:lg:left-[5%]"
     >
-      {/* 01 notebook: opens and closes */}
+      {/* 01 notebook: the real cover opens and closes */}
       <div className="sc-nb absolute top-[11%] left-[28%] w-[44%]">
         <Notebook
-          cover="/textures/spiral-3.jpg"
-          spine="#7b2d26"
-          spiral
+          cover={P.notebookRedCar.src}
+          spine="transparent"
+          bare
           coverClassName="sc-nb-cover"
           page={
             <>
@@ -54,16 +74,28 @@ export function ShowcaseArt() {
         />
       </div>
 
-      {/* 02 pen: glides in, uncaps, tilts, recaps */}
-      <div className={`sc-pen absolute top-[45%] left-[12%] w-[76%] opacity-0 ${shadow}`}>
-        <Pen body="#1d2170" accent="#e3e5ea" capClassName="sc-cap" />
+      {/* 02 writing instruments: slide in one by one, tilt to a writing angle */}
+      <div className={`sc-pens absolute top-[36%] left-[10%] w-[80%] opacity-0 ${shadow}`}>
+        {PENS.map((p, i) => (
+          <div key={i} className="sc-pen-i mb-[6%]" style={{ width: `${p.w}%`, marginLeft: `${p.x}%` }}>
+            <ProductCutout item={p.item} />
+          </div>
+        ))}
       </div>
 
-      {/* 03 colour pencils: fan out into an arc */}
+      {/* 03 colour: markers and highlighters fan out into an arc */}
       <div className={`sc-pencils absolute inset-0 opacity-0 ${shadow}`}>
-        {PENCIL_COLOURS.map((c) => (
-          <div key={c} className="sc-pencil absolute bottom-[10%] left-[47.5%] w-[5%]">
-            <Pencil vertical color={c} lead={c} eraser={false} />
+        {FAN.map((item) => (
+          <div key={item.src} className="absolute bottom-[10%] left-1/2 flex h-[64%] w-0 justify-center">
+            <div className="sc-pencil relative h-full" style={{ aspectRatio: `${item.h} / ${item.w}` }}>
+              {/* horizontal cut-out turned upright, writing end up */}
+              <div
+                className="absolute top-1/2 left-1/2"
+                style={{ width: `${(item.w / item.h) * 100}%`, transform: "translate(-50%, -50%) rotate(90deg)" }}
+              >
+                <ProductCutout item={item} />
+              </div>
+            </div>
           </div>
         ))}
       </div>

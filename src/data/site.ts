@@ -11,6 +11,7 @@ export const SITE = {
   phone: { label: "+966 920002268", href: "tel:+966920002268" },
   email: "info@bnbgroup.org",
   whatsapp: "https://wa.me/966557772715",
+  linkedin: "https://www.linkedin.com/company/baderat-al-amal-trading-company-bnb-group/",
   hours: ["Saturday – Thursday: 8:30 – 05:30", "Friday – Off Day"],
   headOffice: "Riyadh, KSA",
   branches: ["Dammam", "Jeddah", "Khamis Mushayth"],
@@ -98,3 +99,23 @@ export const LIFESTYLE = {
   pastelPens: "/brand-assets/prod8.webp",
   store: "/brand-assets/store.webp",
 } as const;
+
+/** Main-site navigation (labels come from the i18n dictionary `nav`). Home-2 keeps using NAV above. */
+export const MAIN_NAV = [
+  { key: "home", href: "/" },
+  { key: "about", href: "/aboutus/" },
+  { key: "brands", href: "/brand/" },
+  { key: "gallery", href: "/gallery/" },
+  { key: "wholesale", href: "/wholesale/" },
+  { key: "locations", href: "/locations/" },
+  { key: "contact", href: "/contact-us/" },
+] as const;
+export type NavKey = (typeof MAIN_NAV)[number]["key"];
+
+/** Sister concerns keyed for the i18n dictionary `sister`. */
+export const SISTER_KEYS = [
+  { key: "zeal", logo: "/brand-assets/zealschool.webp" },
+  { key: "huda", logo: "/brand-assets/huda-al-noor.webp" },
+  { key: "mis", logo: "/brand-assets/mis-logo-transp.png" },
+  { key: "bader", logo: "/brand-assets/al-bader.webp" },
+] as const;

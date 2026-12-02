@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GALLERY } from "@/data/gallery.generated";
-import { COLLECTIONS, COLLECTION_BY_ID, itemLabel } from "@/data/collections";
+import { COLLECTIONS } from "@/data/collections";
+import { itemLabelT } from "@/data/localized";
+import { useI18n } from "@/i18n/I18nProvider";
 import { BRANDS } from "@/data/brands";
 import type { CollectionId, GalleryItem } from "@/data/types";
 import { ProductImage } from "@/components/ui/ProductImage";
@@ -22,6 +24,7 @@ const isFilter = (v: string | null): v is CollectionId => !!v && COLLECTIONS.som
 const isFeature = (i: number) => i % 11 === 0;
 
 function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpen: () => void }) {
+  const { t } = useI18n();
   const feature = isFeature(index);
   return (
     <motion.li
@@ -35,8 +38,8 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
       <button
         type="button"
         onClick={onOpen}
-        className="group relative block h-full w-full overflow-hidden rounded-[1.5rem] bg-white text-left transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(18_19_24/.35)]"
-        aria-label={`View ${itemLabel(item)}`}
+        className="group relative block h-full w-full overflow-hidden rounded-[1.5rem] bg-white text-start transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(18_19_24/.35)]"
+        aria-label={t.gallery.view(itemLabelT(t, item))}
       >
         <span className={cn("relative block aspect-[4/5] p-[9%]", feature && "sm:aspect-auto sm:h-full")} style={{ backgroundColor: "#fff" }}>
           <ProductImage
@@ -47,8 +50,8 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
         </span>
         <span className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-2 items-end justify-between gap-3 rounded-xl bg-paper/90 px-3 py-2.5 opacity-0 backdrop-blur transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
           <span className="min-w-0">
-            <span className="eyebrow block text-[0.6rem] text-indigo">{COLLECTION_BY_ID[item.collection].name}</span>
-            <span className="mt-0.5 block truncate text-sm font-medium">{item.title ?? `No. ${item.n}`}</span>
+            <span className="eyebrow block text-[0.6rem] text-indigo">{t.collections[item.collection].name}</span>
+            <span className="mt-0.5 block truncate text-sm font-medium">{item.title ?? `#${item.n}`}</span>
           </span>
           <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-xs text-paper">
             ⤢
@@ -61,6 +64,8 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
 
 export function GalleryExplorer() {
   const router = useRouter();
+  const { t, l } = useI18n();
+  const g = t.gallery;
   const [filter, setFilter] = useState<Filter>("all");
   const [count, setCount] = useState(PAGE);
   const [open, setOpen] = useState<number | null>(null);
@@ -86,7 +91,7 @@ export function GalleryExplorer() {
   const choose = (f: Filter) => {
     setFilter(f);
     setCount(PAGE);
-    router.replace(f === "all" ? "/gallery/" : `/gallery/?c=${f}`, { scroll: false });
+    router.replace(l(f === "all" ? "/gallery/" : `/gallery/?c=${f}`), { scroll: false });
     const y = (top.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 90;
     if (window.scrollY > y) window.scrollTo({ top: y });
   };
@@ -105,19 +110,19 @@ export function GalleryExplorer() {
     return () => cancelAnimationFrame(id);
   }, [visible.length, filter]);
 
-  const current = filter === "all" ? null : COLLECTION_BY_ID[filter];
-  const brand = current ? BRANDS.find((b) => b.collection === current.id) : null;
+  const current = filter === "all" ? null : t.collections[filter];
+  const brand = filter === "all" ? null : BRANDS.find((b) => b.collection === filter);
 
   return (
-    <section aria-label="Product gallery" className="pb-24 lg:pb-36">
+    <section aria-label={g.aria} className="pb-24 lg:pb-36">
       <div ref={top} />
       {/* filter bar */}
       <div className="sticky top-[var(--header-h,4.5rem)] z-30 border-y border-line bg-paper/85 backdrop-blur-xl transition-[top] duration-500 ease-out-expo lg:top-[var(--header-h,5rem)]">
-        <div className="container-x no-scrollbar flex items-center gap-2 overflow-x-auto py-3" role="tablist" aria-label="Filter by collection">
+        <div className="container-x no-scrollbar flex items-center gap-2 overflow-x-auto py-3" role="tablist" aria-label={g.filtersAria}>
           <LayoutGroup id="filters">
             {(["all", ...COLLECTIONS.map((c) => c.id)] as Filter[]).map((f) => {
               const active = f === filter;
-              const label = f === "all" ? "All products" : COLLECTION_BY_ID[f].name;
+              const label = f === "all" ? g.all : t.collections[f].name;
               const n = f === "all" ? GALLERY.length : GALLERY.filter((g) => g.collection === f).length;
               return (
                 <button
@@ -132,7 +137,7 @@ export function GalleryExplorer() {
                 >
                   {active && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
                   <span className="relative">
-                    {label} <span className={cn("ml-1 tabular-nums", active ? "text-paper/60" : "text-ink-mute")}>{n}</span>
+                    {label} <span className={cn("ms-1 tabular-nums", active ? "text-paper/60" : "text-ink-mute")}>{n}</span>
                   </span>
                 </button>
               );
@@ -153,18 +158,18 @@ export function GalleryExplorer() {
             className="flex flex-col justify-between gap-4 py-10 sm:flex-row sm:items-end"
           >
             <div>
-              <h2 className="text-h2 font-semibold">{current ? current.name : "Every collection"}</h2>
+              <h2 className="text-h2 font-semibold">{current ? current.name : g.every}</h2>
               <p className="mt-2 max-w-xl text-ink-soft">
-                {current ? current.summary : "Browse the full range — Camlin, Flexoffice, Pelikan, BnB English notebooks and Art & Craft."}
+                {current ? current.summary : g.allSummary}
               </p>
             </div>
             <p className="text-sm text-ink-mute tabular-nums" aria-live="polite">
-              Showing {visible.length} of {items.length}
+              {g.showing(visible.length, items.length)}
               {brand && (
                 <>
                   {" · "}
-                  <Link href={`/brand/#${brand.id}`} className="font-medium text-indigo hover:underline">
-                    About {brand.name}
+                  <Link href={l(`/brand/#${brand.id}`)} className="font-medium text-indigo hover:underline">
+                    {g.aboutBrand(brand.name)}
                   </Link>
                 </>
               )}
@@ -188,7 +193,7 @@ export function GalleryExplorer() {
               onClick={() => setCount((c) => Math.min(c + PAGE, items.length))}
               className="min-h-12 rounded-full border border-ink/25 px-6 text-sm font-medium transition-colors hover:border-ink"
             >
-              Load more products
+              {g.loadMore}
             </button>
           </div>
         )}

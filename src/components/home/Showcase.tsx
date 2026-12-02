@@ -5,68 +5,48 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useMedia";
-import { ShowcaseArt, PENCIL_COLOURS } from "@/components/flat/ShowcaseArt";
+import { ShowcaseArt, FAN } from "@/components/flat/ShowcaseArt";
 import { ProductImage } from "@/components/ui/ProductImage";
 import { findItem } from "@/data/collections";
 import { LIFESTYLE } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { useLenis } from "@/components/providers/SmoothScroll";
+import { Accent } from "@/components/ui/Accent";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Chapter copy: headlines are editorial; body text is quoted from the current site's brand pages. */
-const CHAPTERS = [
-  {
-    kicker: "Notebooks",
-    title: (
-      <>
-        Pages that open <span className="serif-accent font-normal">every</span> idea.
-      </>
-    ),
-    body: "Smartkids notebooks are high-quality notebooks and are well accepted by most of the schools in the Kingdom — alongside BnB’s own English notebook range.",
-    link: { href: "/gallery/?c=english-notebook", label: "Browse English Notebooks" },
-    photo: findItem("english-notebook", 29)!,
-  },
-  {
-    kicker: "Writing instruments",
-    title: (
-      <>
-        Made to <span className="serif-accent font-normal">write</span>, every day.
-      </>
-    ),
-    body: "We are the sole distributor of Cello pen, and Cello Trimate is the most selling ball point pen in KSA — with Montex, Orion, Digno, Flexoffice and Pelikan alongside.",
-    link: { href: "/brand/", label: "Meet our brands" },
-    photo: findItem("pelikan", 17)!,
-  },
-  {
-    kicker: "Colour & art",
-    title: (
-      <>
-        A spectrum for <span className="serif-accent font-normal">every</span> artist.
-      </>
-    ),
-    body: "Camel and Camlin have over 2000 innovative products — the most recognized stationery and art brand in India as well as abroad.",
-    link: { href: "/gallery/?c=camlin", label: "Explore Camlin" },
-    photo: findItem("camlin", 159)!,
-  },
-  {
-    kicker: "One partner",
-    title: (
-      <>
-        A to Z, for school <span className="serif-accent font-normal">&amp;</span> office.
-      </>
-    ),
-    body: "We offer a comprehensive range of stationery supplies and packaging products, providing an all-encompassing solution for your needs.",
-    link: { href: "/gallery/", label: "See the full collection" },
-    photo: null,
-  },
+/** Chapter links + photos; the copy (kicker, title, body, link label) comes from the i18n dictionary. */
+const CHAPTER_META = [
+  { href: "/gallery/?c=english-notebook", photo: findItem("english-notebook", 29)! },
+  { href: "/brand/", photo: findItem("pelikan", 17)! },
+  { href: "/gallery/?c=camlin", photo: findItem("camlin", 159)! },
+  { href: "/gallery/", photo: null },
 ] as const;
+
+function useChapters() {
+  const { t, l } = useI18n();
+  return {
+    heading: t.home.showcase.heading,
+    goTo: t.home.showcase.goTo,
+    chapters: t.home.showcase.chapters.map((c, i) => ({
+      kicker: c.kicker,
+      title: <Accent parts={c.title} />,
+      body: c.body,
+      link: { href: l(CHAPTER_META[i].href), label: c.link },
+      photo: CHAPTER_META[i].photo,
+    })),
+  };
+}
 
 const BOUNDS = [0, 0.25, 0.5, 0.74, 1.01];
 
 function StaticShowcase() {
+  const { heading, chapters: CHAPTERS } = useChapters();
+  const { t } = useI18n();
   return (
     <section id="showcase" aria-labelledby="showcase-title" className="container-x py-24 lg:py-36">
       <h2 id="showcase-title" className="eyebrow text-indigo">
-        Product showcase
+        {heading}
       </h2>
       <ol className="mt-10 grid gap-6 md:grid-cols-2">
         {CHAPTERS.map((c, i) => (
@@ -75,7 +55,7 @@ function StaticShowcase() {
               {c.photo ? (
                 <ProductImage item={c.photo} className="size-full p-6" />
               ) : (
-                <img src={LIFESTYLE.artDesk} alt="Art supplies on a studio desk" className="size-full object-cover" loading="lazy" />
+                <img src={LIFESTYLE.artDesk} alt={t.home.story.photoAlts[0]} className="size-full object-cover" loading="lazy" />
               )}
             </div>
             <p className="eyebrow mt-6 text-ink-mute">
@@ -84,7 +64,7 @@ function StaticShowcase() {
             <h3 className="mt-3 text-h3 font-semibold">{c.title}</h3>
             <p className="mt-3 text-ink-soft">{c.body}</p>
             <Link href={c.link.href} className="mt-5 inline-block font-medium text-indigo underline-offset-4 hover:underline">
-              {c.link.label} →
+              {c.link.label} <span className="rtl-flip">→</span>
             </Link>
           </li>
         ))}
@@ -99,11 +79,12 @@ export function Showcase() {
   const bar = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
   const lenis = useLenis();
+  const { heading, goTo, chapters: CHAPTERS } = useChapters();
 
   useGSAP(
     () => {
       if (reduce) return;
-      const mid = (PENCIL_COLOURS.length - 1) / 2;
+      const mid = (FAN.length - 1) / 2;
       // One timeline, scrubbed by scroll. Positions are in scroll progress (0 → 1) and line up with BOUNDS.
       const tl = gsap.timeline({
         defaults: { ease: "power2.inOut" },
@@ -127,25 +108,20 @@ export function Showcase() {
         .to(".sc-nb", { xPercent: 0, rotation: -6, duration: 0.05 }, 0.18)
         .to(".sc-nb", { xPercent: -130, rotation: -20, autoAlpha: 0, duration: 0.05, ease: "power2.in" }, 0.22)
 
-        // 02 — pen glides in, the cap pulls fully clear of the tip (lifting and tipping away),
-        //      the pen tilts into a writing angle, then the cap snaps back on and the pen leaves.
-        //      Cap units are the pen's SVG units: the cap starts at x=196 and the tip ends at ~309,
-        //      so it has to travel > 113 to uncover the tip.
-        .fromTo(".sc-pen", { xPercent: 60, rotation: -50, autoAlpha: 0 }, { xPercent: 0, rotation: -20, autoAlpha: 1, duration: 0.06 }, 0.25)
-        // make room on the right so the removed cap stays in frame
-        .to(".sc-pen", { xPercent: -16, scale: 0.88, rotation: -14, duration: 0.07 }, 0.315)
+        // 02 — real pens slide in one after another, settle into a neat stack, then tilt together
+        //      into a writing angle and leave.
+        .set(".sc-pens", { autoAlpha: 1 }, 0.25)
         .fromTo(
-          ".sc-cap",
-          { x: 0, y: 0, rotation: 0 },
-          { x: 150, y: -16, rotation: 10, transformOrigin: "50% 50%", duration: 0.07, ease: "power3.inOut" },
-          0.325,
+          ".sc-pen-i",
+          { xPercent: 90, rotation: -24, autoAlpha: 0 },
+          { xPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.07, stagger: 0.025, ease: "power3.out" },
+          0.25,
         )
-        .to(".sc-pen", { rotation: -5, duration: 0.05 }, 0.395)
-        .to(".sc-cap", { x: 0, y: 0, rotation: 0, duration: 0.045, ease: "power3.inOut" }, 0.445)
-        .to(".sc-pen", { xPercent: 0, scale: 1, rotation: -12, duration: 0.045 }, 0.445)
-        .to(".sc-pen", { xPercent: 70, rotation: 10, autoAlpha: 0, duration: 0.04, ease: "power2.in" }, 0.5)
+        .fromTo(".sc-pens", { rotation: 0, scale: 1 }, { rotation: -14, scale: 0.94, duration: 0.08 }, 0.37)
+        .to(".sc-pen-i", { xPercent: (i: number) => (i - 1) * 6, duration: 0.06 }, 0.39)
+        .to(".sc-pens", { xPercent: 70, rotation: 6, autoAlpha: 0, duration: 0.04, ease: "power2.in" }, 0.5)
 
-        // 03 — colour pencils rise and fan into an arc.
+        // 03 — markers and highlighters rise and fan into an arc.
         .fromTo(".sc-pencils", { yPercent: 45, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.06 }, 0.5)
         .fromTo(
           ".sc-pencil",
@@ -197,7 +173,7 @@ export function Showcase() {
         {/* chapter copy */}
         <div className="container-x pointer-events-none relative flex h-full flex-col justify-end pb-24 lg:justify-center lg:pb-0">
           <h2 id="showcase-title" className="eyebrow pointer-events-auto absolute top-24 flex items-center gap-3 text-indigo lg:top-28">
-            <span className="h-px w-10 bg-indigo" /> Product showcase
+            <span className="h-px w-10 bg-indigo" /> {heading}
           </h2>
           <div className="pointer-events-auto max-w-[28rem] rounded-3xl bg-paper/80 p-5 backdrop-blur-md lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <AnimatePresence mode="wait">
@@ -218,7 +194,7 @@ export function Showcase() {
                   className="group mt-6 inline-flex items-center gap-2 border-b border-ink/30 pb-1 font-medium transition-colors hover:border-ink"
                 >
                   {c.link.label}
-                  <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">→</span>
+                  <span className="rtl-flip transition-transform duration-500 ease-out-expo group-hover:translate-x-1">→</span>
                 </Link>
               </motion.div>
             </AnimatePresence>
@@ -234,7 +210,7 @@ export function Showcase() {
                   key={ch.kicker}
                   type="button"
                   onClick={() => jump(i)}
-                  aria-label={`Go to chapter ${i + 1}: ${ch.kicker}`}
+                  aria-label={goTo(i + 1, ch.kicker)}
                   aria-current={chapter === i ? "step" : undefined}
                   className={cn(
                     "h-11 rounded-full px-3 text-xs font-medium transition-colors duration-300",
@@ -242,12 +218,12 @@ export function Showcase() {
                   )}
                 >
                   0{i + 1}
-                  <span className="ml-1.5 hidden md:inline">{ch.kicker}</span>
+                  <span className="ms-1.5 hidden md:inline">{ch.kicker}</span>
                 </button>
               ))}
             </div>
             <div className="h-px flex-1 bg-line">
-              <div ref={bar} className="h-full origin-left scale-x-0 bg-ink" />
+              <div ref={bar} className="h-full origin-left scale-x-0 bg-ink rtl:origin-right" />
             </div>
           </div>
         </div>

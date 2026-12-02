@@ -1,13 +1,17 @@
 "use client";
 
 import { useRef } from "react";
-import { COPY, LIFESTYLE, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
+import { Accent } from "@/components/ui/Accent";
+import { useI18n } from "@/i18n/I18nProvider";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 
 /** "Your Trusted Stationery & Packaging Partner" — words ink in as you scroll; photo unmasks. */
 export function Intro() {
   const ref = useRef<HTMLElement>(null);
+  const { t } = useI18n();
+  const tx = t.home.intro;
 
   useGSAP(
     () => {
@@ -36,21 +40,21 @@ export function Intro() {
     { scope: ref },
   );
 
-  const words = COPY.partnerBody.split(" ");
+  const words = t.copy.partnerBody.split(" ");
   const facts = [
-    { k: "Established", v: String(SITE.founded) },
-    { k: "Head office", v: "Riyadh" },
-    { k: "Branches", v: SITE.branches.join(" · ") },
+    { k: tx.established, v: String(SITE.founded) },
+    { k: tx.headOffice, v: t.cities.riyadh },
+    { k: tx.branches, v: [t.cities.dammam, t.cities.jeddah, t.cities["khamis-mushayt"]].join(" · "), wide: true },
   ];
 
   return (
     <section id="intro" ref={ref} aria-labelledby="intro-title" className="container-x py-24 lg:py-40">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <p className="eyebrow text-indigo">{COPY.homeTagline}</p>
+          <p className="eyebrow text-indigo">{t.copy.homeTagline}</p>
           <SplitReveal as="h2" className="mt-6 text-h1 font-semibold text-balance">
             <span id="intro-title">
-              Your trusted <span className="serif-accent font-normal text-indigo">stationery</span> &amp; packaging partner
+              <Accent parts={tx.title} className="text-indigo" />
             </span>
           </SplitReveal>
           <p className="intro-body mt-10 max-w-2xl text-[clamp(1.15rem,1.8vw,1.6rem)] leading-[1.45] tracking-[-0.01em]">
@@ -62,7 +66,7 @@ export function Intro() {
           </p>
           <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3">
             {facts.map((f) => (
-              <div key={f.k} className={f.k === "Branches" ? "col-span-2 sm:col-span-1" : ""}>
+              <div key={f.k} className={"wide" in f ? "col-span-2 sm:col-span-1" : ""}>
                 <dt className="eyebrow text-ink-mute">{f.k}</dt>
                 <dd className="mt-2 text-xl font-medium tracking-[-0.02em]">{f.v}</dd>
               </div>
@@ -71,9 +75,9 @@ export function Intro() {
         </div>
         <div className="lg:col-span-5 lg:pt-24">
           <figure className="intro-photo relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2">
-            <img src={LIFESTYLE.store} alt="Shelves stocked with stationery products" loading="lazy" className="size-full object-contain p-6" />
-            <figcaption className="absolute bottom-4 left-4 rounded-full bg-paper/90 px-4 py-2 text-xs font-medium backdrop-blur">
-              Stationery &amp; packaging, since 2006
+            <img src="/products/deli-pens-stationery.webp" width={1105} height={1424} alt={tx.photoAlt} loading="lazy" className="size-full object-cover" />
+            <figcaption className="absolute bottom-4 start-4 rounded-full bg-paper/90 px-4 py-2 text-xs font-medium backdrop-blur">
+              {tx.caption}
             </figcaption>
           </figure>
         </div>

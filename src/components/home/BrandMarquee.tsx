@@ -1,23 +1,29 @@
+"use client";
+
 import Link from "next/link";
 import { BRAND_LOGOS } from "@/data/brands";
+import { Accent } from "@/components/ui/Accent";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Two counter-scrolling rows of the brand logos we distribute (CSS-only, pauses on hover). */
 export function BrandMarquee() {
+  const { t, l } = useI18n();
+  const m = t.home.marquee;
   const rows = [BRAND_LOGOS, [...BRAND_LOGOS].reverse()];
   return (
     <section aria-labelledby="brands-title" className="py-24 lg:py-32">
       <div className="container-x mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="eyebrow text-indigo">Our brands</p>
+          <p className="eyebrow text-indigo">{m.eyebrow}</p>
           <h2 id="brands-title" className="mt-4 text-h2 font-semibold">
-            Names you <span className="serif-accent font-normal">already</span> trust.
+            <Accent parts={m.title} />
           </h2>
         </div>
-        <Link href="/brand/" className="group inline-flex items-center gap-2 self-start border-b border-ink/30 pb-1 font-medium hover:border-ink sm:self-auto">
-          All brands <span className="transition-transform group-hover:translate-x-1">→</span>
+        <Link href={l("/brand/")} className="group inline-flex items-center gap-2 self-start border-b border-ink/30 pb-1 font-medium hover:border-ink sm:self-auto">
+          {m.all} <span className="rtl-flip transition-transform group-hover:translate-x-1">→</span>
         </Link>
       </div>
-      <div className="space-y-4">
+      <div dir="ltr" className="space-y-4">
         {rows.map((row, r) => (
           <div key={r} className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
             <ul

@@ -1,7 +1,11 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { COPY, LIFESTYLE, SITE } from "@/data/site";
+import { LIFESTYLE, SITE } from "@/data/site";
+import { BRANCHES } from "@/data/locations";
+import Link from "next/link";
+import { Accent } from "@/components/ui/Accent";
+import { useI18n } from "@/i18n/I18nProvider";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { Button } from "@/components/ui/Button";
@@ -10,24 +14,9 @@ const YEARS = new Date().getFullYear() - SITE.founded;
 
 /** Only figures already stated on the current site (founding year, HQ + branch cities). */
 const FACTS = [
-  {
-    value: SITE.founded,
-    from: 1990,
-    suffix: "",
-    label: "Established in Riyadh",
-  },
-  {
-    value: YEARS,
-    from: 0,
-    suffix: "+",
-    label: "Years serving the Saudi market",
-  },
-  {
-    value: 1 + SITE.branches.length,
-    from: 0,
-    suffix: "",
-    label: "Cities across the Kingdom",
-  },
+  { value: SITE.founded, from: 1990, suffix: "" },
+  { value: YEARS, from: 0, suffix: "+" },
+  { value: 1 + SITE.branches.length, from: 0, suffix: "" },
 ];
 
 const icon = (d: ReactNode) => (
@@ -47,8 +36,7 @@ const icon = (d: ReactNode) => (
 
 const PILLARS = [
   {
-    k: "Vision",
-    v: COPY.vision,
+    k: "vision",
     icon: icon(
       <>
         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
@@ -57,8 +45,7 @@ const PILLARS = [
     ),
   },
   {
-    k: "Mission",
-    v: COPY.mission,
+    k: "mission",
     icon: icon(
       <>
         <circle cx="12" cy="12" r="9" />
@@ -68,16 +55,17 @@ const PILLARS = [
     ),
   },
   {
-    k: "Strength",
-    v: COPY.strength,
+    k: "strength",
     icon: icon(
       <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3.5 9 2.5 2.5 4.5-5" />,
     ),
   },
-];
+] as const;
 
 /** Brand introduction on full indigo: story + key facts, layered parallax photography, and vision/mission/strength cards. */
 export function BrandStory() {
+  const { t, l } = useI18n();
+  const st = t.home.story;
   const ref = useRef<HTMLElement>(null);
   const grid = useRef<HTMLDivElement>(null);
 
@@ -156,10 +144,7 @@ export function BrandStory() {
     { scope: ref },
   );
 
-  const cities = [
-    { name: SITE.headOffice.split(",")[0], hq: true },
-    ...SITE.branches.map((name) => ({ name, hq: false })),
-  ];
+  const cities = BRANCHES.map((b) => ({ id: b.id, name: t.cities[b.id], hq: b.hq }));
 
   return (
     <section
@@ -170,16 +155,16 @@ export function BrandStory() {
       {/* ambient glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -right-40 size-[40rem] rounded-full bg-indigo-bright/50 blur-3xl"
+        className="pointer-events-none absolute -top-40 -end-40 size-[40rem] rounded-full bg-indigo-bright/50 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-60 -left-40 size-[36rem] rounded-full bg-indigo-deep/70 blur-3xl"
+        className="pointer-events-none absolute -bottom-60 -start-40 size-[36rem] rounded-full bg-indigo-deep/70 blur-3xl"
       />
       {/* faint oversized year as a backdrop */}
       <p
         aria-hidden
-        className="pointer-events-none absolute top-10 -left-6 font-semibold leading-none tracking-[-0.06em] text-paper/[0.04] select-none text-[clamp(8rem,26vw,24rem)]"
+        className="pointer-events-none absolute top-10 -start-6 font-semibold leading-none tracking-[-0.06em] text-paper/[0.04] select-none text-[clamp(8rem,26vw,24rem)]"
       >
         {SITE.founded}
       </p>
@@ -188,28 +173,26 @@ export function BrandStory() {
         <div className="lg:col-span-6">
           <p className="eyebrow story-fade inline-flex items-center gap-3 text-sun">
             <span className="h-px w-8 bg-sun" />
-            About BnB Group
+            {st.eyebrow}
           </p>
           <SplitReveal as="h2" className="mt-6 text-h1 font-semibold">
             <span id="story-title">
-              More than stationery.{" "}
-              <span className="serif-accent font-normal text-sun">
-                A part of every idea.
-              </span>
+              <Accent parts={st.title} className="text-sun" />
             </span>
           </SplitReveal>
           <p className="story-fade mt-8 max-w-xl text-lead text-paper/80">
-            {COPY.aboutIntro.split(". ").slice(0, 2).join(". ")}.
+            {t.copy.aboutIntroShort}
           </p>
 
           {/* where we are */}
           <ul
             className="story-fade mt-8 flex flex-wrap gap-2"
-            aria-label="Our locations"
+            aria-label={t.common.ourLocations}
           >
             {cities.map((c) => (
-              <li
-                key={c.name}
+              <li key={c.id}>
+                <Link
+                href={l(`/locations/${c.id}/`)}
                 className={
                   c.hq
                     ? "inline-flex items-center gap-2 rounded-full bg-sun px-4 py-2 text-sm font-medium text-ink"
@@ -227,27 +210,28 @@ export function BrandStory() {
                 {c.name}
                 {c.hq && (
                   <span className="text-[0.65rem] font-semibold tracking-[0.14em] uppercase opacity-70">
-                    HQ
+                    {t.common.hq}
                   </span>
                 )}
+                </Link>
               </li>
             ))}
           </ul>
 
           <div className="story-fade mt-10">
-            <Button href="/aboutus/" variant="light">
-              Our story
+            <Button href={l("/aboutus/")} variant="light">
+              {st.cta}
             </Button>
           </div>
 
           {/* key facts */}
           <dl className="mt-14 grid grid-cols-3 gap-4 border-t border-paper/15 pt-8 sm:gap-8">
-            {FACTS.map((f) => (
-              <div key={f.label} className="story-fade flex flex-col-reverse">
+            {FACTS.map((f, i) => (
+              <div key={i} className="story-fade flex flex-col-reverse">
                 <dt className="mt-3 text-xs leading-snug text-paper/60 sm:text-sm">
-                  {f.label}
+                  {st.facts[i]}
                 </dt>
-                <dd className="text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] tabular-nums">
+                <dd dir="ltr" className="text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-semibold text-start rtl:text-end tracking-[-0.04em] tabular-nums">
                   <span data-count={f.value} data-from={f.from}>
                     {f.value}
                   </span>
@@ -262,33 +246,33 @@ export function BrandStory() {
         <div className="relative min-h-[30rem] sm:min-h-[38rem] lg:col-span-6 lg:min-h-[44rem]">
           <figure
             data-depth="0.6"
-            className="story-mask group absolute top-0 right-0 w-[72%] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-paper/10"
+            className="story-mask group absolute top-0 end-0 w-[72%] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-paper/10"
           >
             <img
               src={LIFESTYLE.artDesk}
-              alt="Art supplies and paints laid out on a desk"
+              alt={st.photoAlts[0]}
               loading="lazy"
               className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
             />
           </figure>
           <figure
             data-depth="1.4"
-            className="story-mask group absolute bottom-10 left-0 w-[52%] overflow-hidden rounded-[1.5rem] shadow-2xl ring-1 ring-paper/10"
+            className="story-mask group absolute bottom-10 start-0 w-[52%] overflow-hidden rounded-[1.5rem] shadow-2xl ring-1 ring-paper/10"
           >
             <img
               src={LIFESTYLE.celloPens}
-              alt="Pens arranged on a red notebook"
+              alt={st.photoAlts[1]}
               loading="lazy"
               className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
             />
           </figure>
           <figure
             data-depth="2.2"
-            className="story-mask group absolute right-[8%] bottom-0 w-[38%] overflow-hidden rounded-[1.25rem] shadow-2xl ring-4 ring-indigo"
+            className="story-mask group absolute end-[8%] bottom-0 w-[38%] overflow-hidden rounded-[1.25rem] shadow-2xl ring-4 ring-indigo"
           >
             <img
               src={LIFESTYLE.oilPastels}
-              alt="Oil pastels in bright colours"
+              alt={st.photoAlts[2]}
               loading="lazy"
               className="aspect-square w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
             />
@@ -297,7 +281,7 @@ export function BrandStory() {
           {/* rotating "since" badge */}
           <div
             data-depth="1"
-            className="absolute top-[38%] left-[6%] z-10 sm:top-[34%]"
+            className="absolute top-[38%] start-[6%] z-10 sm:top-[34%]"
           >
             <div className="story-badge relative grid size-28 place-items-center rounded-full bg-sun text-ink shadow-xl sm:size-36">
               <svg
@@ -313,7 +297,7 @@ export function BrandStory() {
                 </defs>
                 <text className="fill-current text-[9.5px] font-semibold tracking-[0.2em] uppercase">
                   <textPath href="#badge-circle">
-                    Stationery • Packaging • Since {SITE.founded} •
+                    {st.badge(SITE.founded)}
                   </textPath>
                 </text>
               </svg>
@@ -333,7 +317,7 @@ export function BrandStory() {
               <div className="pillar-card group relative flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-paper/10 bg-paper/[0.04] p-7 backdrop-blur-sm transition-[translate,border-color,background-color] duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-sun/40 hover:bg-paper/[0.08] lg:p-9">
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sun transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
+                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 rtl:origin-right bg-sun transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
                 />
                 <div className="flex items-center justify-between">
                   <span className="grid size-12 place-items-center rounded-2xl bg-sun/15 text-sun transition-colors duration-500 group-hover:bg-sun group-hover:text-ink">
@@ -344,12 +328,12 @@ export function BrandStory() {
                   </span>
                 </div>
                 <h3 className="mt-8 text-h3 font-semibold">
-                  Our{" "}
+                  {st.pillarsPrefix && `${st.pillarsPrefix} `}
                   <span className="serif-accent font-normal text-sun">
-                    {p.k.toLowerCase()}
+                    {st.pillars[p.k]}
                   </span>
                 </h3>
-                <p className="mt-4 leading-relaxed text-paper/75">{p.v}</p>
+                <p className="mt-4 leading-relaxed text-paper/75">{t.copy[p.k]}</p>
               </div>
             </div>
           ))}
