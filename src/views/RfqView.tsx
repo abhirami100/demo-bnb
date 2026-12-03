@@ -24,7 +24,9 @@ export function RfqView({ locale }: { locale: Locale }) {
 
       <section aria-label={r.crumb} className="container-x pb-24 lg:pb-36">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="rounded-[2rem] bg-paper-2 p-5 sm:p-8 lg:col-span-8 lg:p-10">
+          <div className="grain relative isolate overflow-hidden rounded-[2rem] bg-indigo-deep p-5 sm:rounded-[2.5rem] sm:p-8 lg:col-span-8 lg:p-10">
+            <div aria-hidden className="pointer-events-none absolute -top-40 -start-32 -z-10 size-[30rem] rounded-full bg-indigo/60 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -end-32 -bottom-48 -z-10 size-[26rem] rounded-full bg-indigo-bright/25 blur-3xl" />
             <WholesaleForm />
           </div>
 

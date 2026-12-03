@@ -139,31 +139,78 @@ export function WholesaleView({ locale }: { locale: Locale }) {
       </section>
 
       {/* quote form */}
-      <section id="quote" aria-labelledby="quote-h" className="scroll-mt-24 bg-paper-2 py-24 lg:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
+      <section id="quote" aria-labelledby="quote-h" className="grain relative isolate scroll-mt-24 overflow-clip bg-indigo-deep py-24 text-paper lg:py-32">
+        {/* ambient glow + faint grid */}
+        <div aria-hidden className="pointer-events-none absolute -top-56 -start-40 -z-10 size-[44rem] rounded-full bg-indigo/60 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -end-40 -bottom-64 -z-10 size-[38rem] rounded-full bg-indigo-bright/25 blur-3xl" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,#000_25%,transparent_75%)]"
+        />
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="eyebrow text-indigo">{w.formEyebrow}</p>
-            <h2 id="quote-h" className="mt-5 text-h2 font-semibold">
-              <Accent parts={w.formTitle} className="text-indigo" />
-            </h2>
-            <p className="mt-5 text-ink-soft">{w.formBody}</p>
-            <ul className="mt-8 space-y-2 text-sm text-ink-soft">
-              <li>
-                {t.common.tollFree}:{" "}
-                <a href={SITE.tollFree.href} dir="ltr" className="font-medium text-ink hover:text-indigo">
-                  {SITE.tollFree.label}
-                </a>
-              </li>
-              <li>
-                {t.common.email}:{" "}
-                <a href={`mailto:${SITE.email}`} className="font-medium text-ink hover:text-indigo">
-                  {SITE.email}
-                </a>
-              </li>
-              <li>{t.hours[0]}</li>
-            </ul>
+            <div className="lg:sticky lg:top-28 lg:[@media(max-height:820px)]:top-24">
+              <p className="eyebrow inline-flex items-center gap-3 text-sun">
+                <span className="h-px w-8 bg-sun" />
+                {w.formEyebrow}
+              </p>
+              <h2 id="quote-h" className="mt-5 text-h2 font-semibold">
+                <Accent parts={w.formTitle} className="text-sun" />
+              </h2>
+              <p className="mt-5 text-paper/70 lg:[@media(max-height:820px)]:mt-3">{w.formBody}</p>
+
+              {/* what happens after submitting */}
+              <div className="mt-9 lg:[@media(max-height:820px)]:mt-6">
+                <p className="eyebrow text-paper/50">{w.form.nextTitle}</p>
+                <ol aria-label={t.rfq.stepsAria} className="mt-4 space-y-0">
+                  {t.rfq.steps.map((stepText, i) => (
+                    <li key={stepText} className="relative flex gap-4 pb-5 last:pb-0 lg:[@media(max-height:820px)]:pb-3">
+                      {i < t.rfq.steps.length - 1 && <span aria-hidden className="absolute start-[0.9375rem] top-8 bottom-0 w-px bg-paper/15" />}
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sun text-sm font-semibold text-ink">{i + 1}</span>
+                      <span className="pt-1 font-medium">{stepText}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* direct contact */}
+              <ul className="mt-9 grid gap-2.5 lg:[@media(max-height:820px)]:mt-6">
+                <li>
+                  <a href={SITE.tollFree.href} className="group flex items-center gap-4 rounded-2xl bg-paper/[0.06] p-4 ring-1 ring-paper/10 backdrop-blur transition-colors hover:ring-sun/50">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sun/15 text-sun">
+                      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs text-paper/50">{t.common.tollFree}</span>
+                      <span dir="ltr" className="block font-medium group-hover:text-sun">{SITE.tollFree.label}</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${SITE.email}`} className="group flex items-center gap-4 rounded-2xl bg-paper/[0.06] p-4 ring-1 ring-paper/10 backdrop-blur transition-colors hover:ring-sun/50">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sun/15 text-sun">
+                      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs text-paper/50">{t.common.email}</span>
+                      <span className="block truncate font-medium group-hover:text-sun">{SITE.email}</span>
+                    </span>
+                  </a>
+                </li>
+                <li className="flex items-center gap-4 lg:[@media(max-height:820px)]:hidden rounded-2xl bg-paper/[0.06] p-4 ring-1 ring-paper/10 backdrop-blur">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sun/15 text-sun">
+                    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                  </span>
+                  <span className="text-sm leading-snug text-paper/70">
+                    {t.hours[0]}
+                    <br />
+                    {t.hours[1]}
+                  </span>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div className="lg:col-span-8">
+          <div className="rounded-[2rem] bg-paper/[0.04] p-5 ring-1 ring-paper/10 backdrop-blur-sm sm:rounded-[2.5rem] sm:p-8 lg:col-span-8 lg:p-10">
             <WholesaleForm />
           </div>
         </div>

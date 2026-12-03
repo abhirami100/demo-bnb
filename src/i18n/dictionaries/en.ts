@@ -552,6 +552,12 @@ export const en = {
       errInterests: "Please select at least one product or brand.",
       sent: "Thank you — your wholesale enquiry has been sent. Our sales team will contact you shortly.",
       subject: "Wholesale quote request",
+      stepLabels: ["Your business", "Location & business type", "What you need", "Anything else?"],
+      categoriesLabel: "Product categories",
+      brandsLabel: "Brands",
+      selected: (n: number) => `${n} selected`,
+      privacy: "We only use your details to reply to this enquiry.",
+      nextTitle: "What happens next",
     },
     faqEyebrow: "Wholesale questions",
     faq: [
