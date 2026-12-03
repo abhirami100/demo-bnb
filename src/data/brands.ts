@@ -8,7 +8,7 @@ export const BRANDS: Brand[] = [
   {
     id: "cello",
     name: "Cello",
-    logo: "",
+    logo: "/brand-assets/cello-logo.webp",
     visual: "/brand-assets/cello.webp",
     tagline: "The Joy of Writing",
     description:
@@ -52,7 +52,7 @@ export const BRANDS: Brand[] = [
   {
     id: "smartkids",
     name: "Smart Kids",
-    logo: "",
+    logo: "/brand-assets/smartkids-logo.webp",
     visual: "/brand-assets/smartkid.webp",
     tagline: "Everyday Educational Essentials Built for Learning",
     description:

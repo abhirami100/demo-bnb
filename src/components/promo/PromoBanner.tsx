@@ -95,7 +95,7 @@ export function PromoPill() {
   const promo = usePromo(locale);
   if (!promo) return null;
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="mb-6">
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="mb-8 lg:mb-12">
       <PromoLink
         promo={promo}
         className="group inline-flex max-w-full items-center gap-3 rounded-full border border-ink/10 bg-card/80 py-1.5 ps-1.5 pe-4 text-sm backdrop-blur transition-colors hover:border-ink/30"

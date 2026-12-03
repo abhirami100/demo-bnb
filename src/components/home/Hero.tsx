@@ -100,7 +100,7 @@ export function Hero() {
     <section
       ref={section}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-24 lg:pt-28"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-24 lg:min-h-[calc(100svh+5.5rem)] lg:pt-28"
     >
       {/* soft paper backdrop + oversized brand glyph */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70rem_40rem_at_75%_40%,#fbfaf7_0%,transparent_60%)]" />
@@ -116,7 +116,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.9 }}
-            className="eyebrow mb-6 flex items-center gap-3 text-indigo"
+            className="eyebrow mb-6 flex items-center gap-3 text-indigo [@media(min-width:1024px)_and_(max-height:860px)]:mb-4"
           >
             <span className="h-px w-10 bg-indigo" /> {h.eyebrow}
           </motion.p>
@@ -125,7 +125,7 @@ export function Hero() {
             trigger="mount"
             delay={0.75}
             stagger={0.1}
-            className="text-display font-semibold text-balance"
+            className="text-display font-semibold text-balance lg:text-[length:clamp(3rem,min(7.8vw,12.5svh),7rem)]"
           >
             <span id="hero-title">
               <Accent parts={h.title} className="text-indigo" />
@@ -135,7 +135,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, ease, delay: 1.35 }}
-            className="mt-7 max-w-lg text-lead text-ink-soft"
+            className="mt-7 max-w-lg text-lead text-ink-soft [@media(min-width:1024px)_and_(max-height:860px)]:mt-5"
           >
             {h.body}
           </motion.p>
@@ -143,7 +143,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, ease, delay: 1.5 }}
-            className="mt-9"
+            className="mt-9 [@media(min-width:1024px)_and_(max-height:860px)]:mt-6"
           >
             {/* Two distinct browsing routes (client brief): by brand, by category. */}
             <div className="flex flex-wrap gap-3">
@@ -166,12 +166,12 @@ export function Hero() {
         </div>
       </div>
 
-      {/* bottom rail: genuine brand names + scroll cue */}
+      {/* bottom rail: genuine brand names + scroll cue. On desktop the hero is 100svh + this rail, so the rail sits just below the first screen. */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 1.8 }}
-        className="relative z-10 order-3 mt-6 border-t border-line lg:mt-10"
+        className="relative z-10 order-3 mt-6 border-t border-line lg:mt-10 [@media(min-width:1024px)_and_(max-height:860px)]:mt-6"
       >
         <div className="container-x flex items-center gap-6 py-4">
           <a href="#intro" className="group hidden shrink-0 items-center gap-3 text-sm text-ink-soft sm:flex" aria-label={t.common.scrollAria}>

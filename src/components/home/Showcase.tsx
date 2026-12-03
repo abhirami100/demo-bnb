@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useMedia";
-import { ShowcaseArt, FAN } from "@/components/flat/ShowcaseArt";
+import { ShowcaseArt, FAN, RED_CAR_SPIRAL } from "@/components/flat/ShowcaseArt";
 import { ProductImage } from "@/components/ui/ProductImage";
 import { findItem } from "@/data/collections";
 import { LIFESTYLE } from "@/data/site";
@@ -101,10 +101,16 @@ export function Showcase() {
         },
       });
 
-      // 01 — notebook turns to face us and opens flat into a centred spread, then closes and slides away.
-      tl.fromTo(".sc-nb", { rotation: -8, yPercent: 4, xPercent: 0 }, { rotation: 0, yPercent: 0, xPercent: 50, duration: 0.14 }, 0.02)
+      // 01 — notebook turns to face us and the cover swings round the spiral into a flat spread (centred on
+      //      the binding), then closes and slides away. The faces darken while edge-on to sell the turn.
+      const spreadX = 50 - RED_CAR_SPIRAL.hinge;
+      tl.fromTo(".sc-nb", { rotation: -8, yPercent: 4, xPercent: 0 }, { rotation: 0, yPercent: 0, xPercent: spreadX, duration: 0.14 }, 0.02)
         .fromTo(".sc-nb-cover", { rotationY: 0 }, { rotationY: -179, duration: 0.14 }, 0.02)
+        .fromTo(".sc-nb .nb-shade-front", { opacity: 0 }, { opacity: 0.35, duration: 0.07, ease: "power2.in" }, 0.02)
+        .fromTo(".sc-nb .nb-shade-back", { opacity: 0.3 }, { opacity: 0, duration: 0.07, ease: "power2.out" }, 0.09)
         .to(".sc-nb-cover", { rotationY: 0, duration: 0.05 }, 0.18)
+        .to(".sc-nb .nb-shade-back", { opacity: 0.3, duration: 0.025, ease: "power2.in" }, 0.18)
+        .to(".sc-nb .nb-shade-front", { opacity: 0, duration: 0.025, ease: "power2.out" }, 0.205)
         .to(".sc-nb", { xPercent: 0, rotation: -6, duration: 0.05 }, 0.18)
         .to(".sc-nb", { xPercent: -130, rotation: -20, autoAlpha: 0, duration: 0.05, ease: "power2.in" }, 0.22)
 

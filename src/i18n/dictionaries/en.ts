@@ -238,7 +238,7 @@ export const en = {
       headOffice: "Head office",
       branches: "Branches",
       caption: "Stationery & packaging, since 2006",
-      photoAlt: "Deli gel pens, ballpoint pens and stationery from the brands BnB Group distributes",
+      photoAlt: "Cello Finegrip Neo, Butterflow and Tri-Mate pens from the brands BnB Group distributes",
     },
     showcase: {
       heading: "Product showcase",
@@ -353,6 +353,7 @@ export const en = {
     navAria: "Brands",
     productsAlt: (name: string) => `${name} stationery products distributed in Saudi Arabia by BnB Group`,
     linesAria: (name: string) => `${name} product lines`,
+    linesLabel: "Product lines",
   },
 
   gallery: {
@@ -427,6 +428,11 @@ export const en = {
     noProducts: "Product photos for this category are coming soon — ask our team for the full range.",
     enquire: "Enquire about this category",
     byBrand: "Prefer to browse by brand?",
+    jumpLabel: "Jump to a category",
+    productCount: (n: number) => `${n} products`,
+    ctaEyebrow: "Can’t find it?",
+    ctaTitle: ["Send us your ", "list", "."] as Accent,
+    ctaBody: "Tell us the products, brands and quantities you need — our sales team replies with availability and wholesale pricing.",
     items: {
       writing: {
         name: "Writing instruments",

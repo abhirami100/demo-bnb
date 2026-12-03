@@ -75,7 +75,7 @@ export function Intro() {
         </div>
         <div className="lg:col-span-5 lg:pt-24">
           <figure className="intro-photo relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2">
-            <img src="/products/deli-pens-stationery.webp" width={1105} height={1424} alt={tx.photoAlt} loading="lazy" className="size-full object-cover" />
+            <img src="/products/pens-collage.webp" width={1105} height={1424} alt={tx.photoAlt} loading="lazy" className="size-full object-cover" />
             <figcaption className="absolute bottom-4 start-4 rounded-full bg-paper/90 px-4 py-2 text-xs font-medium backdrop-blur">
               {tx.caption}
             </figcaption>

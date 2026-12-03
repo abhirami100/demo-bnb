@@ -166,12 +166,25 @@ export function PaperClip({ color = "#c9ccd3", className, style }: Base & { colo
   );
 }
 
+/**
+ * Geometry of a photographed spiral notebook (cut-out on transparency), all in % of the image box.
+ * `rings` is the same-sized image holding only the wire coils (scripts/extract-rings.mjs), so they can
+ * stay at the binding while the cover swings round them.
+ */
+export type SpiralPhoto = {
+  rings: string;
+  /** x of the punched holes: the line the cover hinges on. */
+  hinge: number;
+  /** Insets of the cover board inside the image: top, right, bottom. */
+  body: [number, number, number];
+};
+
 /* ───────── Notebook (HTML + CSS 3D cover, no WebGL) ───────── */
 export function Notebook({
   cover,
   spine = "#2b3194",
   spiral = false,
-  bare = false,
+  photo,
   eager = false,
   page,
   coverClassName,
@@ -181,8 +194,8 @@ export function Notebook({
   cover: string;
   spine?: string;
   spiral?: boolean;
-  /** The cover photo already shows its own binding: draw no rings or spine strip. */
-  bare?: boolean;
+  /** The cover is a product photo that already shows its own spiral binding. */
+  photo?: SpiralPhoto;
   eager?: boolean;
   coverClassName?: string;
   /** Content written on the first page (revealed when the cover opens). */
@@ -191,6 +204,78 @@ export function Notebook({
   const ruled = {
     backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 7%, rgb(43 49 148 / .14) 7% calc(7% + 1px))",
   };
+  const img = (cls?: string, css?: CSSProperties) => (
+    <img
+      src={cover}
+      alt=""
+      draggable={false}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className={cn("absolute inset-0 size-full object-fill", cls)}
+      style={css}
+    />
+  );
+  const sheen = "bg-[linear-gradient(115deg,rgb(255_255_255/.3),transparent_42%,rgb(0_0_0/.14))]";
+  const pageText = page && (
+    <div className="absolute inset-x-[20%] top-[15.6%] font-serif text-[8.4cqw] leading-[9.33cqw] text-indigo italic">{page}</div>
+  );
+
+  if (photo) {
+    const { hinge: h, body } = photo;
+    const [t, r, b] = body;
+    // The cover board right of the hinge; the strip left of it (coils + board edge) never moves.
+    const board = { top: `${t}%`, right: `${r}%`, bottom: `${b}%`, left: `${h}%` };
+    const alpha = {
+      maskImage: `url("${cover}")`,
+      WebkitMaskImage: `url("${cover}")`,
+      maskSize: "100% 100%",
+      WebkitMaskSize: "100% 100%",
+    } as CSSProperties;
+    return (
+      <div
+        className={cn("relative aspect-[3/4] [container-type:inline-size] [perspective:2600px] drop-shadow-[0_22px_22px_rgb(18_21_77/0.28)]", className)}
+        style={style}
+        aria-hidden
+      >
+        {/* first page: same height as the board so the rules line up across the spread; sheet thickness on the fore-edge */}
+        <div
+          className="absolute rounded-r-[3%] bg-card shadow-[1px_1px_0_#e2ddd2,2px_2px_0_#f7f4ee,3px_3px_0_#d9d3c6]"
+          style={{ ...ruled, top: `${t}%`, right: `${r + 0.8}%`, bottom: `${b}%`, left: `${h - 1.5}%` }}
+        >
+          <div className="absolute inset-y-0 left-[10%] w-px bg-marker/40" />
+          <div className="absolute inset-y-0 left-0 w-[9%] bg-[linear-gradient(to_right,rgb(18_21_77/.18),transparent)]" />
+          {pageText}
+        </div>
+        {/* binding-side strip of the board, stays put. It stops just short of the hinge so none of it peeks out
+            beside the coils once the cover is open; the cover's front covers the gap while closed. */}
+        {img(undefined, { clipPath: `inset(0 ${100 - h + 0.5}% 0 0)` })}
+        {/* the cover swings on the hinge line; its front overlaps the strip so no seam shows when closed */}
+        <div
+          className={cn("absolute inset-0 [transform-style:preserve-3d]", coverClassName)}
+          style={{ transformOrigin: `${h}% 50%` }}
+        >
+          <div className="absolute inset-0 [backface-visibility:hidden]" style={{ clipPath: `inset(0 0 0 ${h - 0.9}%)` }}>
+            {img()}
+            <div className={cn("absolute inset-0", sheen)} style={alpha} />
+            <div className="nb-shade-front absolute inset-0 bg-ink opacity-0" style={alpha} />
+          </div>
+          {/* inside of the cover: the left page of the open spread. It is mirrored, so its local left ends up as
+              the outer edge and its local right against the coils. */}
+          <div
+            className="absolute overflow-hidden rounded-l-[3%] bg-card [backface-visibility:hidden] [transform:rotateY(180deg)]"
+            style={{ ...ruled, ...board }}
+          >
+            <div className="absolute inset-y-0 left-[10%] w-px bg-marker/40" />
+            <div className="absolute inset-y-0 right-0 w-[9%] bg-[linear-gradient(to_left,rgb(18_21_77/.18),transparent)]" />
+            <div className="nb-shade-back absolute inset-0 bg-ink opacity-0" />
+          </div>
+        </div>
+        {/* wire coils sit on top of everything, through the holes of both pages */}
+        <img src={photo.rings} alt="" draggable={false} loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full object-fill" />
+      </div>
+    );
+  }
+
   return (
     <div className={cn("relative aspect-[3/4] [container-type:inline-size] [perspective:2600px]", className)} style={style} aria-hidden>
       {/* page block with ruled lines */}
@@ -199,21 +284,14 @@ export function Notebook({
         style={ruled}
       >
         <div className="absolute inset-y-0 left-[14%] w-px bg-marker/40" />
-        {page && <div className="absolute inset-x-[20%] top-[15.6%] font-serif text-[8.4cqw] leading-[9.33cqw] text-indigo italic">{page}</div>}
+        {pageText}
       </div>
       {/* cover: front face + inside face */}
       <div className={cn("absolute inset-0 origin-left [transform-style:preserve-3d]", coverClassName)}>
         <div className="absolute inset-0 overflow-hidden rounded-l-sm rounded-r-lg [backface-visibility:hidden]" style={{ background: spine }}>
-          <img
-            src={cover}
-            alt=""
-            draggable={false}
-            loading={eager ? "eager" : "lazy"}
-            decoding="async"
-            className="size-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgb(255_255_255/.3),transparent_42%,rgb(0_0_0/.14))]" />
-          {!spiral && !bare && <div className="absolute inset-y-0 left-0 w-[8%]" style={{ background: spine }} />}
+          {img("object-cover")}
+          <div className={cn("absolute inset-0", sheen)} />
+          {!spiral && <div className="absolute inset-y-0 left-0 w-[8%]" style={{ background: spine }} />}
         </div>
         {/* inside of the cover reads as the left page of an open spread */}
         <div
@@ -223,7 +301,7 @@ export function Notebook({
           <div className="absolute inset-y-0 right-[14%] w-px bg-marker/40" />
         </div>
       </div>
-      {spiral && !bare && (
+      {spiral && (
         <div className="absolute inset-y-[3%] -left-[4%] flex w-[10%] flex-col justify-between">
           {Array.from({ length: 13 }, (_, i) => (
             <span key={i} className="block h-[2.6%] rounded-full bg-[linear-gradient(to_bottom,#f2f3f5,#8d929c)] shadow-[0_1px_1px_rgb(0_0_0/.25)]" />

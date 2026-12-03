@@ -21,9 +21,9 @@ export function Logo({ className, tone = "ink" }: { className?: string; tone?: "
       <img
         src={SITE.partnerLogo.src}
         alt={SITE.partnerLogo.name}
-        width={150}
-        height={100}
-        className={cn("h-9 w-auto sm:h-10 xl:h-9 2xl:h-10", tone === "paper" && "rounded-lg bg-white px-1.5 py-0.5")}
+        width={568}
+        height={200}
+        className={cn("h-6 w-auto sm:h-7", tone === "paper" && "rounded-lg bg-white px-1.5 py-0.5")}
       />
     </span>
   );

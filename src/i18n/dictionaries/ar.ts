@@ -239,7 +239,7 @@ export const ar: Dict = {
       headOffice: "المقر الرئيسي",
       branches: "الفروع",
       caption: "قرطاسية ومواد تغليف منذ 2006",
-      photoAlt: "أقلام جل وأقلام حبر جاف وقرطاسية من Deli، من العلامات التي توزعها مجموعة BnB",
+      photoAlt: "أقلام Cello ‏Finegrip Neo وButterflow وTri-Mate، من العلامات التي توزعها مجموعة BnB",
     },
     showcase: {
       heading: "عرض المنتجات",
@@ -354,6 +354,7 @@ export const ar: Dict = {
     navAria: "العلامات التجارية",
     productsAlt: (name: string) => `منتجات قرطاسية ${name} توزعها مجموعة BnB في المملكة العربية السعودية`,
     linesAria: (name: string) => `خطوط منتجات ${name}`,
+    linesLabel: "خطوط المنتجات",
   },
 
   gallery: {
@@ -428,6 +429,11 @@ export const ar: Dict = {
     noProducts: "صور منتجات هذه الفئة قريبًا — اسأل فريقنا عن التشكيلة الكاملة.",
     enquire: "استفسر عن هذه الفئة",
     byBrand: "تفضّل التصفح حسب العلامة التجارية؟",
+    jumpLabel: "انتقل إلى فئة",
+    productCount: (n: number) => `${n} منتج`,
+    ctaEyebrow: "لم تجد ما تبحث عنه؟",
+    ctaTitle: ["أرسل لنا ", "قائمتك", "."] as Accent,
+    ctaBody: "أخبرنا بالمنتجات والعلامات التجارية والكميات التي تحتاجها — وسيرد فريق المبيعات بالتوفر وأسعار الجملة.",
     items: {
       writing: {
         name: "أدوات الكتابة",

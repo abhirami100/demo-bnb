@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { CUTOUTS as P, type Cutout } from "@/data/products";
-import { Notebook } from "./Stationery2D";
+import { Notebook, type SpiralPhoto } from "./Stationery2D";
 import { ProductCutout } from "./ProductCutout";
 
 /** Chapter 03 fan: genuine markers, highlighters and a pencil, left → right. */
@@ -42,6 +42,9 @@ const FLAT: FlatItem[] = [
   { x: 74, y: 70, w: 20, r: -16, node: <ProductCutout item={P.eraserPelikan} /> },
 ];
 
+/** Where the red-car notebook photo's punched holes and cover board sit (see scripts/extract-rings.mjs). */
+export const RED_CAR_SPIRAL: SpiralPhoto = { rings: "/products/notebook-red-car-rings.webp", hinge: 10.5, body: [2.2, 2.2, 1.9] };
+
 const shadow = "drop-shadow-[0_14px_14px_rgb(18_21_77/0.2)]";
 
 /**
@@ -59,8 +62,7 @@ export function ShowcaseArt() {
       <div className="sc-nb absolute top-[11%] left-[28%] w-[44%]">
         <Notebook
           cover={P.notebookRedCar.src}
-          spine="transparent"
-          bare
+          photo={RED_CAR_SPIRAL}
           coverClassName="sc-nb-cover"
           page={
             <>

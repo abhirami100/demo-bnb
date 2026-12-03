@@ -10,13 +10,14 @@ import { Lightbox } from "@/components/ui/Lightbox";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
+// Phones: cards are capped by the viewport height too, so heading + card fit inside the pinned screen.
 const SIZES = [
-  "w-[74vw] sm:w-[44vw] lg:w-[min(28vw,50vh)]",
-  "w-[74vw] sm:w-[40vw] lg:w-[min(24vw,43vh)]",
+  "w-[min(72vw,30svh)] sm:w-[min(44vw,40svh)] lg:w-[min(28vw,50vh)]",
+  "w-[min(66vw,27svh)] sm:w-[min(40vw,36svh)] lg:w-[min(24vw,43vh)]",
 ];
 const OFFSETS = ["lg:mt-0", "lg:mt-[12vh]", "lg:-mt-[2vh]", "lg:mt-[8vh]"];
 
-/** Featured products: horizontal gallery driven by vertical scroll on desktop; swipeable rail on touch. */
+/** Featured products: horizontal gallery driven by vertical scroll (section pins while the rail slides) on every screen size. */
 export function FeaturedRail() {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -29,9 +30,9 @@ export function FeaturedRail() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
+      mm.add({ desktop: "(min-width: 1024px)", mobile: "(max-width: 1023.98px)" }, () => {
         const el = track.current!;
-        const distance = () => el.scrollWidth - window.innerWidth;
+        const distance = () => Math.max(0, el.scrollWidth - window.innerWidth);
         const tween = gsap.to(el, {
           x: () => -distance(),
           ease: "none",
@@ -85,7 +86,7 @@ export function FeaturedRail() {
         ref={section}
         dir="ltr"
         aria-labelledby="featured-title"
-        className="grain relative overflow-hidden bg-ink py-20 text-paper lg:flex lg:h-[100svh] lg:items-center lg:py-0"
+        className="grain relative flex h-[100svh] flex-col justify-center overflow-hidden pt-20 pb-6 bg-ink text-paper lg:flex-row lg:items-center lg:justify-start lg:py-0"
       >
         {/* ambient glow + faint grid */}
         <div aria-hidden className="pointer-events-none absolute -top-48 -left-40 size-[42rem] rounded-full bg-indigo/40 blur-3xl" />
@@ -94,22 +95,22 @@ export function FeaturedRail() {
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]"
         />
-        {/* Mobile/tablet: heading sits above a full-width swipe row (visual copy of the desktop intro below). */}
-        <div aria-hidden className="container-x relative mb-10 lg:hidden">
+        {/* Mobile/tablet: heading sits above the pinned rail (visual copy of the desktop intro below). */}
+        <div aria-hidden className="container-x relative mb-6 shrink-0 sm:mb-10 lg:hidden">
           <p className="eyebrow inline-flex items-center gap-3 text-sun">
             <span className="h-px w-8 bg-sun" />
             {tx.eyebrow}
           </p>
-          <p className="mt-5 text-h1 font-semibold">
+          <p className="mt-4 text-h1 font-semibold">
             <Accent parts={tx.title} className="text-sun" />
           </p>
-          <p className="mt-6 max-w-md leading-relaxed text-paper/70">{tx.body}</p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-paper/70 sm:mt-6 sm:text-base [@media(max-height:720px)]:hidden">{tx.body}</p>
         </div>
         {/* The rail always runs left → right (the scroll-driven translate assumes it); copy inside keeps the page direction. */}
         <div
           ref={track}
           dir="ltr"
-          className="no-scrollbar relative flex will-change-transform snap-x snap-mandatory scroll-px-4 items-center gap-5 overflow-x-auto px-4 sm:scroll-px-8 sm:px-8 lg:snap-none lg:overflow-visible lg:gap-8 lg:pr-[10vw] lg:pl-[clamp(1rem,4vw,3.5rem)]"
+          className="relative flex shrink-0 items-center gap-5 px-4 will-change-transform sm:px-8 lg:gap-8 lg:pr-[10vw] lg:pl-[clamp(1rem,4vw,3.5rem)]"
         >
           <div
             dir={t.locale === "ar" ? "rtl" : "ltr"}
@@ -139,7 +140,7 @@ export function FeaturedRail() {
               onClick={() => setOpen(i)}
               dir={t.locale === "ar" ? "rtl" : "ltr"}
               className={cn(
-                "group shrink-0 snap-center text-start",
+                "group shrink-0 text-start",
                 SIZES[i % SIZES.length],
                 OFFSETS[i % OFFSETS.length],
               )}
@@ -156,7 +157,7 @@ export function FeaturedRail() {
                     </span>
                   </span>
                   {/* product */}
-                  <span className="relative block aspect-[4/5] bg-[radial-gradient(circle_at_50%_55%,#fff_0%,#fff_45%,var(--color-paper)_100%)] px-8 pt-16 pb-6">
+                  <span className="relative block aspect-[4/5] bg-[radial-gradient(circle_at_50%_55%,#fff_0%,#fff_45%,var(--color-paper)_100%)] px-6 pt-14 pb-5 lg:px-8 lg:pt-16 lg:pb-6">
                     <ProductImage
                       item={item}
                       className="size-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]"
@@ -178,8 +179,8 @@ export function FeaturedRail() {
           ))}
         </div>
 
-        {/* scroll progress (desktop, where the rail is scroll-driven) */}
-        <div aria-hidden className="absolute inset-x-[clamp(1rem,4vw,3.5rem)] bottom-10 hidden items-center gap-6 lg:flex">
+        {/* scroll progress: in the flow below the cards on mobile (so it can never overlap them), pinned to the bottom on desktop */}
+        <div aria-hidden className="relative ms-4 me-24 mt-8 flex shrink-0 items-center gap-6 sm:ms-8 lg:absolute lg:inset-x-[clamp(1rem,4vw,3.5rem)] lg:bottom-10 lg:m-0">
           <span className="text-sm font-medium tabular-nums text-paper">
             <span ref={counter}>01</span>
             <span className="text-paper/40"> / {String(FEATURED.length).padStart(2, "0")}</span>
