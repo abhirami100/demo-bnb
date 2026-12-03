@@ -99,7 +99,7 @@ export function BrandList() {
                         {t.common.enquireNow}
                       </Link>
                       <Link
-                        href={l("/wholesale/#quote")}
+                        href={l("/request-quote/")}
                         className="inline-flex min-h-11 items-center rounded-full bg-indigo px-5 text-sm font-medium text-paper transition-colors hover:bg-ink"
                       >
                         {t.common.wholesaleQuoteShort}

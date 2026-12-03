@@ -103,7 +103,7 @@ export function LocationView({ locale, id }: { locale: Locale; id: LocationId })
         intro={<p>{lo.cityIntro(city, b.hq)}</p>}
         aside={
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={l("/wholesale/#quote")}>{t.common.wholesaleQuote}</Button>
+            <Button href={l("/request-quote/")}>{t.common.wholesaleQuote}</Button>
           </div>
         }
       />

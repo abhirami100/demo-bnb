@@ -18,7 +18,7 @@ export const en = {
       home: {
         title: "BnB Group | Wholesale Stationery & School Supplies Distributor in Saudi Arabia",
         description:
-          "Stationery distributor in Saudi Arabia since 2006. Wholesale school and office supplies, bulk stationery and trusted brands — Cello, Camlin, Pelikan, Flexoffice and more — from Riyadh, Dammam, Jeddah and Khamis Mushayth.",
+          "Stationery distributor in Saudi Arabia and stationery supplier to the GCC since 2006. Wholesale school and office supplies, bulk stationery and trusted brands — Cello, Kangaro, BnB, Camlin, Pelikan and more — from Riyadh, Dammam, Jeddah and Khamis Mushayth.",
       },
       about: {
         title: "About Us | Stationery Distributor in Saudi Arabia Since 2006",
@@ -26,9 +26,19 @@ export const en = {
           "Badarat Al-Aamal Trading Company (BnB Group) is a leading school and office stationery distributor in Saudi Arabia, founded in 2006 with its head office in Riyadh and branches in Dammam, Jeddah and Khamis Mushayth.",
       },
       brands: {
-        title: "Stationery Brands We Distribute in KSA | Cello, Camlin, Pelikan & More",
+        title: "Stationery Brands We Distribute in KSA | Cello, Kangaro, BnB & More",
         description:
-          "BnB Group distributes Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB, Double A and Kangaro across Saudi Arabia — school and office supplies from trusted brands.",
+          "BnB Group distributes Cello, Kangaro, BnB, Camlin, Smart Kids, Montex, Flex Office, Pelikan, boardEx, DBNB and Double A across Saudi Arabia — school and office supplies from trusted brands.",
+      },
+      categories: {
+        title: "Shop Stationery by Category | School & Office Supplies KSA",
+        description:
+          "Explore stationery by category — writing instruments, notebooks & paper, art & craft, school supplies, office stationery, packaging and classroom technology. Stationery supplier in Saudi Arabia and the GCC.",
+      },
+      rfq: {
+        title: "Request a Quotation | Bulk Stationery Supplier Saudi Arabia",
+        description:
+          "Request a quotation from BnB Group — wholesale stationery, school and office supplies in bulk for retailers, schools and businesses in Riyadh, across KSA and the GCC.",
       },
       gallery: {
         title: "Stationery Products Gallery | School & Office Supplies KSA",
@@ -58,7 +68,7 @@ export const en = {
     location: {
       title: (city: string) => `Stationery Wholesale & Supplies in ${city}`,
       description: (city: string, hq: boolean) =>
-        `${hq ? "BnB Group head office" : "BnB Group branch"} in ${city}, Saudi Arabia — wholesale stationery, school and office supplies from Cello, Camlin, Pelikan, Flexoffice and more. Request a wholesale quote or contact our team.`,
+        `${hq ? "BnB Group head office" : "BnB Group branch"} in ${city}, Saudi Arabia — wholesale stationery, school and office supplies from Cello, Kangaro, BnB, Camlin, Pelikan and more. Request a wholesale quote or contact our team.`,
     },
   },
 
@@ -67,7 +77,6 @@ export const en = {
     home: "Home",
     breadcrumb: "Breadcrumb",
     homeAria: "BnB Group — home",
-    logoTagline: "Since 2006 · Riyadh",
     tollFree: "Toll free",
     email: "Email",
     whatsapp: "WhatsApp",
@@ -77,8 +86,11 @@ export const en = {
     whatsappAria: "Chat with BnB Group on WhatsApp",
     enquire: "Enquire",
     enquireNow: "Enquire now",
-    wholesaleQuote: "Request a Wholesale Quote",
-    wholesaleQuoteShort: "Wholesale quote",
+    wholesaleQuote: "Request a Quotation",
+    wholesaleQuoteShort: "Request a quote",
+    exploreByBrand: "Explore by Brand",
+    exploreByCategory: "Explore by Category",
+    downloadCatalogue: "Download Catalogue",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     menu: "Menu",
@@ -110,6 +122,7 @@ export const en = {
     home: "Home",
     about: "About Us",
     brands: "Our Brands",
+    categories: "Categories",
     gallery: "Gallery",
     wholesale: "Wholesale",
     locations: "Branches",
@@ -240,7 +253,7 @@ export const en = {
         {
           kicker: "Writing instruments",
           title: ["Made to ", "write", ", every day."] as Accent,
-          body: "We are the sole distributor of Cello pen, and Cello Trimate is the most selling ball point pen in KSA — with Montex, Orion, Digno, Flexoffice and Pelikan alongside.",
+          body: "We are the sole distributor of Cello pen, and Cello Trimate is the most selling ball point pen in KSA — with Montex, Flexoffice and Pelikan alongside.",
           link: "Meet our brands",
         },
         {
@@ -263,9 +276,9 @@ export const en = {
       viewAll: "View the full gallery",
     },
     featured: {
-      eyebrow: "Featured products",
-      title: ["Picked from the ", "shelves", "."] as Accent,
-      body: "A handful of genuine products from across our five collections. Tap any piece for a closer look.",
+      eyebrow: "Best sellers & trending",
+      title: ["Popular on our ", "shelves", "."] as Accent,
+      body: "Popular, trending and recommended products from across our range. Tap any piece for a closer look.",
       keepScrolling: "Keep scrolling",
     },
     wholesale: {
@@ -316,7 +329,14 @@ export const en = {
     crumb: "About Us",
     title: ["More than stationery. ", "A part of every idea.", ""] as Accent,
     introHeading: "Introduction",
-    photoAlt: "Colourful stationery and writing instruments from brands distributed by BnB Group",
+    photoAlt: "Colourful Pelikan stationery flat lay: colour pencils, fineliners, crayons, watercolours and pens",
+    chairmanHeading: "Chairman's Message",
+    // Reconstructed from the live bnbgroup.org/aboutus text, which is garbled; confirm wording with the client.
+    chairmanQuote:
+      "A journey of a thousand miles begins with a single step, and that is how BnB began. By the grace of God, and then through the efforts of our team, our business has moved from success to success. Thank you to everyone who has contributed to our company's success. I hope they will continue their efforts in the years ahead.",
+    chairmanName: "Nasser bin Bader Al-Bader",
+    chairmanRole: "Chairman of the Board",
+    chairmanPhotoAlt: "Nasser bin Bader Al-Bader, Chairman of BnB Group",
     pillarsAria: "Vision, mission and strength",
     pillars: { vision: "Vision", mission: "Mission", strength: "Strength" },
     clientsEyebrow: "Our clients",
@@ -398,12 +418,64 @@ export const en = {
     prefillPromo: (p: string) => `Hello, I would like to know more about your current offer: ${p}.`,
   },
 
+  categories: {
+    crumb: "Categories",
+    title: ["Shop by ", "category", "."] as Accent,
+    intro: "Find school and office stationery by what you need — then see the brands we carry for it and browse genuine products.",
+    brandsLabel: "Brands",
+    productsLabel: "Browse products",
+    noProducts: "Product photos for this category are coming soon — ask our team for the full range.",
+    enquire: "Enquire about this category",
+    byBrand: "Prefer to browse by brand?",
+    items: {
+      writing: {
+        name: "Writing instruments",
+        summary: "Ballpoint, gel, liquid-ink and fountain pens, markers, highlighters and pencils.",
+      },
+      notebooks: {
+        name: "Notebooks & paper",
+        summary: "English and Arabic notebooks, school exercise books and premium A4 copy paper.",
+      },
+      "art-craft": {
+        name: "Art & craft",
+        summary: "Colours, crayons, pastels, brushes, colour papers and craft essentials.",
+      },
+      school: {
+        name: "School supplies",
+        summary: "Notebooks, school bags, geometry sets and classroom stationery for students and schools.",
+      },
+      office: {
+        name: "Office stationery",
+        summary: "Staplers, punches, files and folders, copy paper, calculators and desk essentials.",
+      },
+      packaging: {
+        name: "Packaging & tapes",
+        summary: "BOPP, masking, duct, double-sided and printed tapes, garbage bags and strapping.",
+      },
+      "classroom-tech": {
+        name: "Classroom technology",
+        summary: "Interactive flat panel displays, smart tablets and PTZ cameras for classrooms and boardrooms.",
+      },
+    },
+  },
+
+  rfq: {
+    crumb: "Request a Quotation",
+    title: ["Request a ", "quotation", "."] as Accent,
+    intro:
+      "Tell us what you need — products or brands, quantity and city. Our sales team replies with availability and pricing for bulk and wholesale orders.",
+    steps: ["Fill in the short form", "Our sales team reviews your requirement", "Receive availability and pricing"],
+    stepsAria: "How it works",
+    help: "Need help with your quotation?",
+    whatsapp: "Chat on WhatsApp",
+  },
+
   wholesale: {
     crumb: "Wholesale",
     title: ["Wholesale stationery for ", "Saudi Arabia", "."] as Accent,
     intro:
       "Bulk school and office supplies for retailers, wholesalers, schools and corporate buyers — from a stationery distributor trusted in the Saudi market since 2006.",
-    jump: "Request a Wholesale Quote",
+    jump: "Request a Quotation",
     whoEyebrow: "Who we supply",
     whoTitle: ["One supplier for ", "every", " kind of buyer."] as Accent,
     audiences: [
@@ -468,7 +540,7 @@ export const en = {
       quantityOptions: ["Up to 50 cartons", "50 – 200 cartons", "200 – 500 cartons", "500+ cartons", "Not sure yet"],
       details: "Details",
       detailsPlaceholder: "Products, item codes, delivery timing or anything else we should know",
-      submit: "Request a Wholesale Quote",
+      submit: "Request a Quotation",
       sending: "Sending…",
       errRequired: "This field is required.",
       errInterests: "Please select at least one product or brand.",
@@ -479,7 +551,7 @@ export const en = {
     faq: [
       {
         q: "Which brands can I buy wholesale?",
-        a: "We distribute Cello, Camlin, Smart Kids, Montex, Orion, Digno, BnB, Flex Office, Pelikan, boardEx, DBNB, Double A and Kangaro. Mention the brands you need in your enquiry.",
+        a: "We distribute Cello, Kangaro, BnB, Camlin, Smart Kids, Montex, Flex Office, Pelikan, boardEx, DBNB and Double A. Mention the brands you need in your enquiry.",
       },
       {
         q: "Do you supply schools?",

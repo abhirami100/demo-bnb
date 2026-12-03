@@ -11,6 +11,8 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { useNearViewport } from "@/hooks/useCan3D";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { BRANDS } from "@/data/brands";
+import Link from "next/link";
+import { CatalogueLink } from "@/components/ui/CatalogueLink";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -141,12 +143,25 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, ease, delay: 1.5 }}
-            className="mt-9 flex flex-wrap gap-3"
+            className="mt-9"
           >
-            <Button href={l("/gallery/")}>{h.primary}</Button>
-            <Button href={l("/wholesale/#quote")} variant="outline">
-              {t.common.wholesaleQuote}
-            </Button>
+            {/* Two distinct browsing routes (client brief): by brand, by category. */}
+            <div className="flex flex-wrap gap-3">
+              <Button href={l("/brand/")}>{t.common.exploreByBrand}</Button>
+              <Button href={l("/categories/")} variant="outline">
+                {t.common.exploreByCategory}
+              </Button>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href={l("/request-quote/")}
+                className="group inline-flex items-center gap-2 border-b-2 border-marker pb-0.5 font-semibold text-ink transition-colors hover:text-indigo"
+              >
+                {t.common.wholesaleQuote}
+                <span aria-hidden className="rtl-flip transition-transform duration-500 ease-out-expo group-hover:translate-x-1">→</span>
+              </Link>
+              <CatalogueLink className="min-h-0 border-0 p-0 ps-0 pe-0 text-sm" />
+            </div>
           </motion.div>
         </div>
       </div>

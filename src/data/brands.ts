@@ -1,8 +1,8 @@
 import type { Brand } from "./types";
 
 /**
- * Brand copy from the BnB Group Company Profile (revised edition). Orion and Digno are not in the
- * profile, so they keep the copy from the existing "Our Brands" page.
+ * Brand copy from the BnB Group Company Profile (revised edition). Order follows the client brief
+ * (Dec 2026): Cello, Kangaro and BnB lead; Orion and Digno were removed from the portfolio.
  */
 export const BRANDS: Brand[] = [
   {
@@ -13,6 +13,25 @@ export const BRANDS: Brand[] = [
     tagline: "The Joy of Writing",
     description:
       "Cello Pen is a vertically integrated manufacturer with strong in-house research, product development, and marketing capabilities. With its broad portfolio of smooth-writing instruments and country-wide distribution network, Cello is the number one pen brand in Saudi Arabia. As the sole distributor of Cello pens in the Kingdom—led by Cello Tri-Mate, the most-selling ballpoint pen in KSA—we ensure consistent product excellence tailored to customer tastes and preferences.",
+  },
+  {
+    id: "kangaro",
+    name: "Kangaro",
+    logo: "/brand-assets/logo-min.png",
+    visual: "/brand-assets/kangaro.webp",
+    tagline: "Precision Tools That Make Everyday Tasks Simpler — Since 1959",
+    description:
+      "Trusted in over 100 countries worldwide, Kangaro (Kangaro Group of Companies) is a globally recognized manufacturer of desktop fastening and paper-handling tools. Engineered with durable steel components and ergonomic precision, Kangaro’s comprehensive range of plastic- and metal-body staplers, high-precision staples, damage-free staple removers, 1-to-4-hole paper punches, gun tackers, and tape dispensers delivers reliable speed, neatness, and long-lasting efficiency for offices, schools, and packaging workspaces.",
+  },
+  {
+    id: "bnb",
+    name: "BnB",
+    logo: "/brand-assets/brand18.webp",
+    visual: "/brand-assets/bnb.webp",
+    collection: "english-notebook",
+    tagline: "Best... Never... Before",
+    description:
+      "Our flagship proprietary brand, BnB, is committed to delivering quality products at competitive prices, with a strong focus on timely availability and customer satisfaction. Currently, BnB offers a diverse range of adhesive tapes and packaging solutions manufactured in Bahrain—including BOPP tapes (clear and brown), masking tapes, aluminum tapes, duct cloth tapes, double-sided adhesive tapes, kraft paper tapes, printed and colored tapes, garbage bags, and strapping products. Looking ahead, we are expanding the BnB portfolio with high-quality, customized school and office stationery—including pens, pencils, A4 copy paper, box files, Arabic notebooks, and vibrant art and craft supplies.",
   },
   {
     id: "camlin",
@@ -47,32 +66,6 @@ export const BRANDS: Brand[] = [
     tagline: "Create Imagination — Crafting Writing Masterpieces Since 1976",
     description:
       "Montex is a trusted name in the writing instruments industry, offering a wide range of pens including ballpoint pens, gel pens, liquid-ink pens, fountain pens, glitter pens, and executive metal pens. Over nearly five decades, the company has built a strong international reputation and become one of India’s leading ballpoint pen brands. Equipped with state-of-the-art precision molding machinery and driven by a skilled team committed to continuous innovation, Montex crafts every pen to an exceptional standard.",
-  },
-  {
-    id: "orion",
-    name: "Orion",
-    logo: "/brand-assets/brand7.png",
-    visual: "/brand-assets/orion.webp",
-    description:
-      "Saraju Agriways Exports Pvt Ltd (Brand Name Orion) is a private limited company established in 1998 and it is professionally organised in the field of manufacturing and exporting of writing Instruments. The company is recognised by India Govt as 'Star Export House' since last 10 years. The factory is equipped with modern machinery to produce good quality products.",
-  },
-  {
-    id: "digno",
-    name: "Digno",
-    logo: "/brand-assets/brand3.webp",
-    visual: "/brand-assets/digno.webp",
-    description:
-      "Anand International (Digno) is a leading Indian Manufacturer-Exporter of Metal & plastic range of Writing Instruments. Established in 1980, Anand International grew from strength to strength, making its mark in International Market. Growing from a budding company to finally rising on the leader board, has given us a wide insight in the requirement of market. Today the company enjoys an enviable reputation of reliability and high quality standards among its buyers In USA, Middle East & Far East Countries. It has been accredited with STAR EXPORT HOUSE status by the Government of India.",
-  },
-  {
-    id: "bnb",
-    name: "BnB",
-    logo: "/brand-assets/brand18.webp",
-    visual: "/brand-assets/bnb.webp",
-    collection: "english-notebook",
-    tagline: "Best... Never... Before",
-    description:
-      "Our flagship proprietary brand, BnB, is committed to delivering quality products at competitive prices, with a strong focus on timely availability and customer satisfaction. Currently, BnB offers a diverse range of adhesive tapes and packaging solutions manufactured in Bahrain—including BOPP tapes (clear and brown), masking tapes, aluminum tapes, duct cloth tapes, double-sided adhesive tapes, kraft paper tapes, printed and colored tapes, garbage bags, and strapping products. Looking ahead, we are expanding the BnB portfolio with high-quality, customized school and office stationery—including pens, pencils, A4 copy paper, box files, Arabic notebooks, and vibrant art and craft supplies.",
   },
   {
     id: "flexoffice",
@@ -126,29 +119,18 @@ export const BRANDS: Brand[] = [
     description:
       "Double A (1991) Public Company Limited, a fully integrated pulp and paper manufacturer incorporated in 1991 in Prachinburi, Thailand, operates with an annual capacity of 600,000 tons of pulp and 600,000 tons of paper. Supplied across more than 120 countries on six continents, Double A sets the global benchmark for premium copy paper—engineered with 30 million fibers per gram for a super-smooth surface, sharp print clarity, and proven 24-hour jam-free performance in high-speed copiers and printers.",
   },
-  {
-    id: "kangaro",
-    name: "Kangaro",
-    logo: "/brand-assets/logo-min.png",
-    visual: "/brand-assets/kangaro.webp",
-    tagline: "Precision Tools That Make Everyday Tasks Simpler — Since 1959",
-    description:
-      "Trusted in over 100 countries worldwide, Kangaro (Kangaro Group of Companies) is a globally recognized manufacturer of desktop fastening and paper-handling tools. Engineered with durable steel components and ergonomic precision, Kangaro’s comprehensive range of plastic- and metal-body staplers, high-precision staples, damage-free staple removers, 1-to-4-hole paper punches, gun tackers, and tape dispensers delivers reliable speed, neatness, and long-lasting efficiency for offices, schools, and packaging workspaces.",
-  },
 ];
 
-/** Logos for the marquee (every brand logo file published on the current site). */
+/** Logos for the marquee — BnB and Kangaro lead (brief: Cello, Kangaro and BnB most prominent; no Cello logo file yet). */
 export const BRAND_LOGOS = [
+  { name: "BnB", src: "/brand-assets/brand18.webp" },
+  { name: "Kangaro", src: "/brand-assets/logo-min.png" },
   { name: "Camlin Kokuyo", src: "/brand-assets/brand11.webp" },
   { name: "Pelikan", src: "/brand-assets/brand17.webp" },
   { name: "Flexoffice", src: "/brand-assets/brand15.webp" },
   { name: "Double A", src: "/brand-assets/brand14.webp" },
   { name: "Montex", src: "/brand-assets/brand16.webp" },
-  { name: "Orion", src: "/brand-assets/brand7.png" },
-  { name: "Digno", src: "/brand-assets/brand3.webp" },
   { name: "Colokit by Flexoffice", src: "/brand-assets/brand12.webp" },
-  { name: "BnB", src: "/brand-assets/brand18.webp" },
   { name: "boardEx", src: "/brand-assets/brand21.webp" },
   { name: "DBNB", src: "/brand-assets/brand24.webp" },
-  { name: "Kangaro", src: "/brand-assets/logo-min.png" },
 ] as const;

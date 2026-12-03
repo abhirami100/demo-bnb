@@ -151,13 +151,13 @@ function ClassicFooter() {
 
         <div className="mt-16 grid gap-12 border-t border-paper/10 pt-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="footer-in lg:col-span-5">
-            <Logo tone="paper" className="[&>span]:block" />
+            <Logo tone="paper" />
             <p className="mt-6 max-w-md leading-relaxed text-paper/65">{t.copy.footerIntro}</p>
             <div className="mt-8 max-w-md rounded-2xl border border-sun/30 bg-sun/[0.06] p-5">
               <p className="font-medium">{t.footer.wholesaleTitle}</p>
               <p className="mt-1 text-sm text-paper/60">{t.footer.wholesaleBody}</p>
               <Link
-                href={l("/wholesale/#quote")}
+                href={l("/request-quote/")}
                 className="mt-4 inline-flex min-h-11 items-center rounded-full bg-sun px-5 text-sm font-medium text-ink transition-colors hover:bg-paper"
               >
                 {t.common.wholesaleQuote}

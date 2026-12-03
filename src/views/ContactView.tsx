@@ -79,7 +79,7 @@ export function ContactView({ locale }: { locale: Locale }) {
             <Reveal className="rounded-[1.5rem] bg-indigo p-7 text-paper">
               <p className="text-lg font-medium">{c.wholesaleNote}</p>
               <Link
-                href={l("/wholesale/#quote")}
+                href={l("/request-quote/")}
                 className="mt-4 inline-flex min-h-11 items-center rounded-full bg-sun px-5 text-sm font-medium text-ink transition-colors hover:bg-paper"
               >
                 {t.common.wholesaleQuote}

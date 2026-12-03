@@ -10,7 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/wholesale/", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/request-quote/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/brand/", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/categories/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/gallery/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/locations/", priority: 0.8, changeFrequency: "monthly" },
     ...BRANCHES.map((b) => ({ path: `/locations/${b.id}/`, priority: 0.7, changeFrequency: "monthly" as const })),

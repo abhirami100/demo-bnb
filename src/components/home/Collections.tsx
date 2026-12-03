@@ -134,9 +134,14 @@ export function Collections() {
             </span>
           </SplitReveal>
         </div>
-        <Link href={l("/gallery/")} className="group inline-flex items-center gap-2 self-start border-b border-ink/30 pb-1 font-medium hover:border-ink lg:self-auto">
-          {tx.viewAll} <span className="rtl-flip transition-transform group-hover:translate-x-1">→</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 self-start lg:self-auto">
+          <Link href={l("/categories/")} className="group inline-flex items-center gap-2 border-b border-ink/30 pb-1 font-medium hover:border-ink">
+            {t.common.exploreByCategory} <span className="rtl-flip transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+          <Link href={l("/gallery/")} className="group inline-flex items-center gap-2 border-b border-ink/30 pb-1 font-medium hover:border-ink">
+            {tx.viewAll} <span className="rtl-flip transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+        </div>
       </div>
       <div className="grid gap-5 lg:grid-cols-12 lg:grid-rows-[auto_auto_auto]">
         {COLLECTIONS.map((c, i) => (

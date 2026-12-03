@@ -1,7 +1,6 @@
 /**
  * Arabic copy for BRANDS in ../brands.ts, keyed by brand id. `lines` matches the English order 1:1.
- * Taglines and descriptions follow the Arabic pages of the BnB Group Company Profile; Orion and Digno
- * are not in the profile and keep their earlier translation.
+ * Taglines and descriptions follow the Arabic pages of the BnB Group Company Profile.
  */
 export const BRANDS_AR: Record<string, { tagline?: string; description: string; lines?: string[] }> = {
   cello: {
@@ -47,14 +46,6 @@ export const BRANDS_AR: Record<string, { tagline?: string; description: string; 
     tagline: "نبتكر الخيال — إتقان صناعة أدوات الكتابة منذ عام 1976",
     description:
       "تُعد Montex اسمًا موثوقًا في صناعة أدوات الكتابة، حيث تقدّم تشكيلة واسعة من الأقلام تشمل أقلام الحبر الجاف وأقلام الجل وأقلام الحبر السائل وأقلام الحبر الفاخرة وأقلام الجليتر والأقلام المعدنية. وعلى مدى قرابة خمسة عقود، بنت الشركة سمعة دولية قوية وأصبحت من العلامات الرائدة في الهند في مجال أقلام الحبر الجاف، مستندةً إلى أحدث آلات القولبة الدقيقة وفريق متخصص يواكب الابتكار المستمر.",
-  },
-  orion: {
-    description:
-      "Saraju Agriways Exports Pvt Ltd (العلامة التجارية Orion) شركة خاصة محدودة تأسست عام 1998، وتعمل باحترافية في مجال تصنيع أدوات الكتابة وتصديرها. وتحمل الشركة اعتماد الحكومة الهندية بصفة «Star Export House» منذ 10 سنوات. والمصنع مجهز بآلات حديثة لإنتاج منتجات عالية الجودة.",
-  },
-  digno: {
-    description:
-      "Anand International (Digno) شركة هندية رائدة في تصنيع وتصدير أدوات الكتابة المعدنية والبلاستيكية. تأسست Anand International عام 1980، وواصلت نموها بثبات حتى رسّخت حضورها في السوق الدولية. وقد منحنا تطورنا من شركة ناشئة إلى مصاف الشركات الرائدة فهمًا واسعًا لمتطلبات السوق. واليوم تحظى الشركة بسمعة مرموقة في الموثوقية ومعايير الجودة العالية لدى عملائها في الولايات المتحدة الأمريكية والشرق الأوسط ودول الشرق الأقصى. وقد حصلت على صفة «STAR EXPORT HOUSE» من حكومة الهند.",
   },
   bnb: {
     tagline: "Best... Never... Before — جودة استثنائية وقيمة موثوقة",

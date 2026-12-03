@@ -6,8 +6,9 @@ import { SplitReveal } from "@/components/ui/SplitReveal";
 import { Accent } from "@/components/ui/Accent";
 import { useI18n } from "@/i18n/I18nProvider";
 import { AUDIENCE_ICONS } from "@/components/wholesale/icons";
+import { CatalogueLink } from "@/components/ui/CatalogueLink";
 
-/** Home page wholesale lead-generation band: who we supply + "Request a Wholesale Quote". */
+/** Home page wholesale lead-generation band: who we supply + "Request a Quotation" (RFQ page). */
 export function WholesaleCta() {
   const { t, l } = useI18n();
   const w = t.home.wholesale;
@@ -34,10 +35,11 @@ export function WholesaleCta() {
             </SplitReveal>
             <p className="mt-6 max-w-xl text-lead text-ink-soft">{w.body}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href={l("/wholesale/#quote")}>{t.common.wholesaleQuote}</Button>
+              <Button href={l("/request-quote/")}>{t.common.wholesaleQuote}</Button>
               <Button href={l("/wholesale/")} variant="outline">
                 {w.secondary}
               </Button>
+              <CatalogueLink />
             </div>
           </div>
           <ul className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-6 lg:pb-64">

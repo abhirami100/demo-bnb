@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { Accent } from "@/components/ui/Accent";
 import { ContactCta } from "@/components/home/ContactCta";
-import { CLIENT_LOGOS, LIFESTYLE, SISTER_KEYS, SITE } from "@/data/site";
+import { CLIENT_LOGOS, SISTER_KEYS, SITE } from "@/data/site";
 import { getDict, type Locale } from "@/i18n";
 
 const PILLARS = [
@@ -24,7 +24,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <figure className="overflow-hidden rounded-[2rem] bg-paper-2">
-              <img src={LIFESTYLE.colourSplit} alt={a.photoAlt} className="aspect-[4/5] w-full object-cover" />
+              <img src="/brand-assets/about-pelikan-flatlay.webp" alt={a.photoAlt} width={1136} height={1385} className="aspect-[4/5] w-full object-cover" />
             </figure>
           </Reveal>
           <div className="lg:col-span-7 lg:ps-8">
@@ -48,6 +48,61 @@ export function AboutView({ locale }: { locale: Locale }) {
                 <dd className="mt-2 text-lg font-medium">{[t.cities.dammam, t.cities.jeddah, t.cities["khamis-mushayt"]].join(" · ")}</dd>
               </div>
             </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* chairman's message (carried over from the live bnbgroup.org About page) */}
+      <section aria-labelledby="chairman-h" className="container-x pb-24 lg:pb-36">
+        <div className="relative overflow-hidden rounded-[2rem] border border-line bg-white p-6 shadow-[0_40px_80px_-50px_rgb(18_19_24/0.25)] sm:p-10 lg:p-16">
+          {/* soft colour glows + oversized quote mark as a light backdrop */}
+          <div aria-hidden className="pointer-events-none absolute -top-40 -end-40 size-[30rem] rounded-full bg-sun/25 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-48 -start-40 size-[28rem] rounded-full bg-indigo/10 blur-3xl" />
+          <span
+            aria-hidden
+            className="serif-accent pointer-events-none absolute -top-10 end-6 text-[16rem] leading-none text-indigo/[0.06] select-none lg:end-12 lg:text-[24rem]"
+          >
+            ”
+          </span>
+
+          <div className="relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-4">
+              <figure className="relative mx-auto w-full max-w-[15rem] pe-4 pb-4 sm:max-w-[17rem] lg:max-w-[18rem]">
+                <span aria-hidden className="absolute start-4 top-4 end-0 bottom-0 rounded-[1.5rem] bg-sun" />
+                <img
+                  src="/brand-assets/chairman.webp"
+                  alt={a.chairmanPhotoAlt}
+                  width={1000}
+                  height={1045}
+                  loading="lazy"
+                  className="relative aspect-[1000/1045] w-full rounded-[1.5rem] object-cover shadow-[0_30px_60px_-35px_rgb(18_19_24/0.45)]"
+                />
+              </figure>
+            </Reveal>
+
+            <figure className="lg:col-span-8">
+              <h2 id="chairman-h" className="eyebrow flex items-center gap-3 text-indigo">
+                <span aria-hidden className="h-px w-8 bg-indigo" />
+                {a.chairmanHeading}
+              </h2>
+              <Reveal>
+                <span aria-hidden className="serif-accent mt-6 block h-14 text-[7rem] leading-none text-indigo">
+                  “
+                </span>
+                <blockquote className="mt-2 text-[clamp(1.25rem,2vw,1.8rem)] leading-[1.5] tracking-[-0.015em]">
+                  <p>{a.chairmanQuote}</p>
+                </blockquote>
+              </Reveal>
+              <figcaption className="mt-10 flex items-center gap-4 border-t border-line pt-6">
+                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-indigo text-lg font-semibold text-paper">
+                  {a.chairmanName.trim().charAt(0)}
+                </span>
+                <span>
+                  <span className="block text-lg font-semibold tracking-[-0.02em]">{a.chairmanName}</span>
+                  <span className="mt-0.5 block text-sm text-ink-soft">{a.chairmanRole}</span>
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

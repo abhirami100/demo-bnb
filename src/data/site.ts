@@ -12,6 +12,8 @@ export const SITE = {
   email: "info@bnbgroup.org",
   whatsapp: "https://wa.me/966557772715",
   linkedin: "https://www.linkedin.com/company/baderat-al-amal-trading-company-bnb-group/",
+  /** Shown beside the BnB Group logo (client brief, Dec 2026). Artwork pending final confirmation. */
+  partnerLogo: { name: "Zeal International", src: "/brand-assets/zealschool.webp" },
   hours: ["Saturday – Thursday: 8:30 – 05:30", "Friday – Off Day"],
   headOffice: "Riyadh, KSA",
   branches: ["Dammam", "Jeddah", "Khamis Mushayth"],
@@ -102,6 +104,7 @@ export const MAIN_NAV = [
   { key: "home", href: "/" },
   { key: "about", href: "/aboutus/" },
   { key: "brands", href: "/brand/" },
+  { key: "categories", href: "/categories/" },
   { key: "gallery", href: "/gallery/" },
   { key: "wholesale", href: "/wholesale/" },
   { key: "locations", href: "/locations/" },

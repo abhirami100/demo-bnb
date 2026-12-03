@@ -12,6 +12,9 @@ import { Header2 } from "@/components/home2/Header2";
 import { useI18n } from "@/i18n/I18nProvider";
 import { stripLocale, switchLocalePath } from "@/i18n/config";
 
+/** Kept in the mobile menu and footer, but left out of the desktop menu bar (client request). */
+const DESKTOP_HIDDEN = new Set<string>(["locations"]);
+
 const isActive = (pathname: string, href: string) => {
   const p = stripLocale(pathname);
   return href === "/" ? p === "/" : p.startsWith(href.replace(/\/$/, ""));
@@ -112,7 +115,7 @@ function ClassicHeader() {
             <Logo tone={open ? "paper" : "ink"} />
             <nav aria-label={t.common.primaryNav} className="hidden xl:block">
               <ul className="flex items-center gap-0.5 rounded-full border border-line bg-card/60 p-1 backdrop-blur">
-                {MAIN_NAV.map((item) => {
+                {MAIN_NAV.filter((item) => !DESKTOP_HIDDEN.has(item.key)).map((item) => {
                   const active = isActive(pathname, item.href);
                   return (
                     <li key={item.href} className="relative">
@@ -149,7 +152,7 @@ function ClassicHeader() {
               </a>
               <LanguageSwitch tone={open ? "paper" : "ink"} />
               <Link
-                href={l("/wholesale/#quote")}
+                href={l("/request-quote/")}
                 className="hidden rounded-full bg-indigo px-5 py-2.5 text-sm font-medium whitespace-nowrap text-paper transition-colors duration-300 hover:bg-ink md:inline-block"
               >
                 {t.common.wholesaleQuoteShort}
@@ -221,7 +224,7 @@ function ClassicHeader() {
               </ul>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.55 } }} exit={{ opacity: 0 }} className="mt-8">
                 <Link
-                  href={l("/wholesale/#quote")}
+                  href={l("/request-quote/")}
                   className="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-medium text-ink"
                 >
                   {t.common.wholesaleQuote}
