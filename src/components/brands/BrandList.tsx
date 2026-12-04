@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState, type CSSProperties } from "react";
 import { BRANDS } from "@/data/brands";
 import { countOf } from "@/data/collections";
-import { brandCopy } from "@/data/localized";
+import { brandCopy, brandName } from "@/data/localized";
 import { useI18n } from "@/i18n/I18nProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
@@ -59,7 +59,7 @@ export function BrandList() {
                 >
                   <span className="w-6 text-xs tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   <span className="relative">
-                    {b.name}
+                    {brandName(b.name, locale)}
                     {active === b.id && <motion.span layoutId="brand-dot" className="absolute top-1/2 -end-4 size-1.5 -translate-y-1/2 rounded-full bg-marker" />}
                   </span>
                 </a>
@@ -88,12 +88,12 @@ export function BrandList() {
                     </span>
                     {b.logo && (
                       <span className="absolute top-4 end-4 grid h-12 place-items-center rounded-xl bg-white px-3 shadow-[0_8px_24px_-12px_rgb(18_21_77/0.35)] sm:top-5 sm:end-5 sm:h-14 sm:px-4">
-                        <img src={b.logo} alt={`${b.name} logo`} loading="lazy" className="max-h-8 w-auto max-w-[8.5rem] object-contain sm:max-h-9 sm:max-w-[10rem]" />
+                        <img src={b.logo} alt={t.brands.logoAlt(brandName(b.name, locale))} loading="lazy" className="max-h-8 w-auto max-w-[8.5rem] object-contain sm:max-h-9 sm:max-w-[10rem]" />
                       </span>
                     )}
                     <img
                       src={b.visual}
-                      alt={t.brands.productsAlt(b.name)}
+                      alt={t.brands.productsAlt(brandName(b.name, locale))}
                       loading="lazy"
                       className="mx-auto aspect-[16/9] w-full max-w-3xl object-contain transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
                     />
@@ -103,7 +103,7 @@ export function BrandList() {
                   <div className="grid gap-8 border-t border-line p-6 sm:p-8 lg:p-10 xl:grid-cols-12 xl:gap-12">
                     <div className="xl:col-span-5">
                       <h2 id={`${b.id}-name`} className="text-h2 font-semibold">
-                        {b.name}
+                        {brandName(b.name, locale)}
                       </h2>
                       {copy.tagline && (
                         <p className="mt-3 flex gap-3 text-lg leading-snug font-medium text-[color-mix(in_oklab,var(--brand)_80%,var(--color-ink))]">
@@ -145,7 +145,7 @@ export function BrandList() {
                           <p className="eyebrow text-ink-mute">
                             {t.brands.linesLabel} <span className="tabular-nums">· {copy.lines.length}</span>
                           </p>
-                          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.brands.linesAria(b.name)}>
+                          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.brands.linesAria(brandName(b.name, locale))}>
                             {copy.lines.map((line) => (
                               <li key={line} className="rounded-full bg-card px-3 py-1 text-xs text-ink-soft ring-1 ring-line">
                                 {line}

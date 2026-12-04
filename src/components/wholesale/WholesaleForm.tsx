@@ -7,6 +7,7 @@ import { BRANDS } from "@/data/brands";
 import { cn } from "@/lib/cn";
 import { useI18n } from "@/i18n/I18nProvider";
 import { getDict } from "@/i18n";
+import { brandName } from "@/data/localized";
 import {
   EMAIL_RE,
   PHONE_RE,
@@ -258,8 +259,8 @@ export function WholesaleForm() {
               <p className={cn(groupLabel, "mt-4")}>{w.categoriesLabel}</p>
               <div className="flex flex-wrap gap-2">{w.interestOptions.map((o, i) => pill("checkbox", "interests", EN.interestOptions[i], o))}</div>
               <p className={cn(groupLabel, "mt-5")}>{w.brandsLabel}</p>
-              <div dir="ltr" className="flex flex-wrap gap-2 rtl:justify-end">
-                {BRAND_NAMES.map((b) => pill("checkbox", "interests", b, b))}
+              <div className="flex flex-wrap gap-2">
+                {BRAND_NAMES.map((b) => pill("checkbox", "interests", b, brandName(b, locale)))}
               </div>
               {errors.interests && (
                 <p id="ws-interests-err" className={errCls}>

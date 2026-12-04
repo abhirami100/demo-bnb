@@ -9,6 +9,7 @@ import { BRANCH_BY_ID, BRANCHES, STORE_MEDIA, type LocationId } from "@/data/loc
 import { BRANDS } from "@/data/brands";
 import { SITE } from "@/data/site";
 import { getDict, localize, type Locale } from "@/i18n";
+import { brandName } from "@/data/localized";
 
 /** /locations/ — all branches, store & warehouse media, map. */
 export function LocationsView({ locale }: { locale: Locale }) {
@@ -228,11 +229,11 @@ export function LocationView({ locale, id }: { locale: Locale; id: LocationId })
                 <Link href={l(`/brand/#${br.id}`)} className="group block rounded-[1.5rem] bg-paper p-4 transition-colors hover:bg-paper-2">
                   <img
                     src={br.visual}
-                    alt={t.brands.productsAlt(br.name)}
+                    alt={t.brands.productsAlt(brandName(br.name, locale))}
                     loading="lazy"
                     className="aspect-[3/2] w-full rounded-2xl object-contain transition-transform duration-700 ease-out-expo group-hover:scale-105"
                   />
-                  <span className="mt-3 block text-center text-sm font-medium">{br.name}</span>
+                  <span className="mt-3 block text-center text-sm font-medium">{brandName(br.name, locale)}</span>
                 </Link>
               </li>
             ))}

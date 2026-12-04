@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BRAND_LOGOS, BRANDS } from "@/data/brands";
-import { brandCopy } from "@/data/localized";
+import { brandCopy, brandName } from "@/data/localized";
 import { Accent } from "@/components/ui/Accent";
 import { useI18n } from "@/i18n/I18nProvider";
 
@@ -45,7 +45,7 @@ export function BrandMarquee() {
                 </span>
                 <span className="flex flex-1 items-end justify-between gap-4 p-6">
                   <span>
-                    <span className="block text-2xl font-semibold tracking-[-0.03em]">{b.name}</span>
+                    <span className="block text-2xl font-semibold tracking-[-0.03em]">{brandName(b.name, locale)}</span>
                     {copy.tagline && <span className="mt-1 line-clamp-2 block text-sm text-ink-soft">{copy.tagline}</span>}
                   </span>
                   <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-paper transition-colors group-hover:bg-indigo">
@@ -70,7 +70,7 @@ export function BrandMarquee() {
                   aria-hidden={i >= row.length}
                   className="grid h-28 w-56 shrink-0 place-items-center rounded-2xl bg-card px-8 transition-colors duration-300 hover:bg-white sm:h-32 sm:w-64"
                 >
-                  <img src={b.src} alt={i < row.length ? b.name : ""} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" />
+                  <img src={b.src} alt={i < row.length ? brandName(b.name, locale) : ""} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" />
                 </li>
               ))}
             </ul>

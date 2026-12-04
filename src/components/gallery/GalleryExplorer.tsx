@@ -6,7 +6,7 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GALLERY } from "@/data/gallery.generated";
 import { COLLECTIONS } from "@/data/collections";
-import { itemLabelT } from "@/data/localized";
+import { itemLabelT, brandName } from "@/data/localized";
 import { useI18n } from "@/i18n/I18nProvider";
 import { BRANDS } from "@/data/brands";
 import type { CollectionId, GalleryItem } from "@/data/types";
@@ -51,7 +51,7 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
         <span className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-2 items-end justify-between gap-3 rounded-xl bg-paper/90 px-3 py-2.5 opacity-0 backdrop-blur transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
           <span className="min-w-0">
             <span className="eyebrow block text-[0.6rem] text-indigo">{t.collections[item.collection].name}</span>
-            <span className="mt-0.5 block truncate text-sm font-medium">{item.title ?? `#${item.n}`}</span>
+            <span className="mt-0.5 block truncate text-sm font-medium">{itemLabelT(t, item)}</span>
           </span>
           <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-xs text-paper">
             ⤢
@@ -64,7 +64,7 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
 
 export function GalleryExplorer() {
   const router = useRouter();
-  const { t, l } = useI18n();
+  const { t, l, locale } = useI18n();
   const g = t.gallery;
   const [filter, setFilter] = useState<Filter>("all");
   const [count, setCount] = useState(PAGE);
@@ -169,7 +169,7 @@ export function GalleryExplorer() {
                 <>
                   {" · "}
                   <Link href={l(`/brand/#${brand.id}`)} className="font-medium text-indigo hover:underline">
-                    {g.aboutBrand(brand.name)}
+                    {g.aboutBrand(brandName(brand.name, locale))}
                   </Link>
                 </>
               )}

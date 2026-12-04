@@ -80,6 +80,7 @@ export function Showcase() {
   const [chapter, setChapter] = useState(0);
   const lenis = useLenis();
   const { heading, goTo, chapters: CHAPTERS } = useChapters();
+  const { t } = useI18n();
 
   useGSAP(
     () => {
@@ -183,7 +184,7 @@ export function Showcase() {
         </div>
 
         <div className="relative my-4 min-h-0 flex-1 lg:static lg:my-0">
-          <ShowcaseArt />
+          <ShowcaseArt note={t.home.showcase.notebookNote} rtl={t.locale === "ar"} />
         </div>
 
         {/* chapter copy */}

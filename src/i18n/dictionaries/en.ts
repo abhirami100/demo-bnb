@@ -242,6 +242,7 @@ export const en = {
     },
     showcase: {
       heading: "Product showcase",
+      notebookNote: ["Big ideas", "start with", "little supplies."],
       goTo: (i: number, name: string) => `Go to chapter ${i}: ${name}`,
       chapters: [
         {
@@ -351,6 +352,7 @@ export const en = {
     title: ["Brands we ", "bring", " to the Kingdom."] as Accent,
     intro: "From everyday ball pens to premium writing instruments, art colours, paper and classroom technology.",
     navAria: "Brands",
+    logoAlt: (name: string) => `${name} logo`,
     productsAlt: (name: string) => `${name} stationery products distributed in Saudi Arabia by BnB Group`,
     linesAria: (name: string) => `${name} product lines`,
     linesLabel: "Product lines",

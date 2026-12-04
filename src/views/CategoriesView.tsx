@@ -10,6 +10,7 @@ import { countOf } from "@/data/collections";
 import { SITE } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { getDict, localize, type Locale } from "@/i18n";
+import { brandName } from "@/data/localized";
 
 const BRAND_NAME = Object.fromEntries(BRANDS.map((b) => [b.id, b.name]));
 
@@ -132,13 +133,13 @@ export function CategoriesView({ locale }: { locale: Locale }) {
                   <li key={b.id}>
                     <Link
                       href={l(`/brand/#${b.id}`)}
-                      aria-label={b.name}
+                      aria-label={brandName(b.name, locale)}
                       className="grid h-16 place-items-center rounded-xl bg-white px-3 text-ink transition-transform duration-500 ease-out-expo hover:-translate-y-0.5"
                     >
                       {b.logo ? (
                         <img src={b.logo} alt="" loading="lazy" className="max-h-9 w-auto max-w-full object-contain" />
                       ) : (
-                        <span className="text-sm font-semibold">{b.name}</span>
+                        <span className="text-sm font-semibold">{brandName(b.name, locale)}</span>
                       )}
                     </Link>
                   </li>
@@ -209,7 +210,7 @@ function CategoryCard({ cat, index, wide, locale }: { cat: Category; index: numb
                 href={l(`/brand/#${id}`)}
                 className="inline-flex min-h-9 items-center rounded-full border border-line px-3.5 text-sm font-medium transition-colors hover:border-indigo hover:text-indigo"
               >
-                {BRAND_NAME[id]}
+                {brandName(BRAND_NAME[id], locale)}
               </Link>
             </li>
           ))}

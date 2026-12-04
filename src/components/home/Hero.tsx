@@ -13,6 +13,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { BRANDS } from "@/data/brands";
 import Link from "next/link";
 import { CatalogueLink } from "@/components/ui/CatalogueLink";
+import { brandName } from "@/data/localized";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -38,7 +39,7 @@ const STATIONERY_ICONS = [
 
 export function Hero() {
   const section = useRef<HTMLElement>(null);
-  const { t, l } = useI18n();
+  const { t, l, locale } = useI18n();
   const h = t.home.hero;
   const { visible } = useNearViewport(section, "0px");
 
@@ -184,7 +185,7 @@ export function Hero() {
             <div className="flex w-max animate-[marquee_38s_linear_infinite] gap-10">
               {[...BRANDS, ...BRANDS].map((b, i) => (
                 <span key={i} aria-hidden={i >= BRANDS.length} className="eyebrow flex items-center whitespace-nowrap text-ink-mute">
-                  {b.name}
+                  {brandName(b.name, locale)}
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden

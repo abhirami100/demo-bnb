@@ -51,7 +51,7 @@ const shadow = "drop-shadow-[0_14px_14px_rgb(18_21_77/0.2)]";
  * Static markup for the showcase stage. All motion is driven by one scrubbed GSAP timeline in
  * `Showcase` targeting the `sc-*` class names, so scrolling costs only transforms on a few nodes.
  */
-export function ShowcaseArt() {
+export function ShowcaseArt({ note, rtl }: { note: readonly string[]; rtl?: boolean }) {
   return (
     <div
       aria-hidden
@@ -65,13 +65,13 @@ export function ShowcaseArt() {
           photo={RED_CAR_SPIRAL}
           coverClassName="sc-nb-cover"
           page={
-            <>
-              Big ideas
-              <br />
-              start with
-              <br />
-              little supplies.
-            </>
+            <span dir={rtl ? "rtl" : undefined} className="block">
+              {note.map((line, i) => (
+                <span key={i} className="block">
+                  {line}
+                </span>
+              ))}
+            </span>
           }
         />
       </div>
