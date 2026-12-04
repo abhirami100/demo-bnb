@@ -57,6 +57,14 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
+  /* Large screens (1440p / 4K): beyond 1920px the whole rem-based layout scales with the viewport,
+     so the page reads like a 1920px design blown up (2× at 3840px) instead of a narrow column with
+     tiny text. Media queries still use the initial 16px, so breakpoints are unaffected. */
+  @media (min-width: 1921px) {
+    html {
+      font-size: calc(100vw / 120);
+    }
+  }
   html.lenis,
   html.lenis body {
     height: auto;
