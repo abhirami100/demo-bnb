@@ -13,17 +13,17 @@ import { SITE } from "@/data/site";
 export function Logo({ className, tone = "ink" }: { className?: string; tone?: "ink" | "paper" }) {
   const { t, l } = useI18n();
   return (
-    <span className="inline-flex items-center gap-3 sm:gap-4 xl:gap-3 2xl:gap-4">
+    <span className="inline-flex items-center gap-2 sm:gap-4 xl:gap-3 2xl:gap-4">
       <Link href={l("/")} aria-label={t.common.homeAria} className={cn("inline-flex items-center", className)}>
         <img src="/brand-assets/logo-80.png" alt="" width={56} height={56} className="size-12 shrink-0 sm:size-14" />
       </Link>
-      <span aria-hidden className={cn("h-10 w-px", tone === "paper" ? "bg-paper/30" : "bg-ink/25")} />
+      <span aria-hidden className={cn("h-8 w-px sm:h-10", tone === "paper" ? "bg-paper/30" : "bg-ink/25")} />
       <img
         src={SITE.partnerLogo.src}
         alt={SITE.partnerLogo.name}
         width={568}
         height={200}
-        className={cn("h-6 w-auto sm:h-7", tone === "paper" && "rounded-lg bg-white px-1.5 py-0.5")}
+        className={cn("h-[1.125rem] w-auto sm:h-7", tone === "paper" && "rounded-lg bg-white px-1.5 py-0.5")}
       />
     </span>
   );
