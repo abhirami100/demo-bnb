@@ -11,7 +11,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { BRANDS } from "@/data/brands";
 import type { CollectionId, GalleryItem } from "@/data/types";
 import { ProductImage } from "@/components/ui/ProductImage";
-import { Lightbox } from "@/components/ui/Lightbox";
+import { LazyLightbox as Lightbox } from "@/components/ui/LazyLightbox";
 import { cn } from "@/lib/cn";
 import { ScrollTrigger } from "@/lib/gsap";
 

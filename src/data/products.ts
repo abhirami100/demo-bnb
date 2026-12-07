@@ -9,9 +9,9 @@ export type Cutout = { src: string; w: number; h: number; name: string };
 const c = (file: string, w: number, h: number, name: string): Cutout => ({ src: `/products/${file}.webp`, w, h, name });
 
 export const CUTOUTS = {
-  notebookRedCar: c("notebook-red-car", 678, 900, "BnB spiral notebook — vintage car"),
+  notebookRedCar: c("notebook-red-car", 272, 362, "BnB spiral notebook — vintage car"),
   notebookGuitar: c("notebook-guitar", 660, 900, "BnB spiral notebook — guitar"),
-  notebookFlowers: c("notebook-flowers", 693, 900, "BnB spiral notebook — flowers"),
+  notebookFlowers: c("notebook-flowers", 280, 352, "BnB spiral notebook — flowers"),
   penPelikan: c("pen-pelikan-white", 1100, 111, "Pelikan ballpoint pen"),
   penHiMaster: c("pen-hi-master-gel", 1100, 115, "Hi-Master gel pen"),
   pencilCamlin: c("pencil-camlin-klick-pro", 1100, 113, "Camlin Klick Pro mechanical pencil"),
