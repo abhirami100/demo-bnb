@@ -431,6 +431,7 @@ export const en = {
     intro: "Find school and office stationery by what you need — then see the brands we carry for it and browse genuine products.",
     brandsLabel: "Brands",
     productsLabel: "Browse products",
+    bestSellersLabel: "Best sellers",
     noProducts: "Product photos for this category are coming soon — ask our team for the full range.",
     enquire: "Enquire about this category",
     byBrand: "Prefer to browse by brand?",

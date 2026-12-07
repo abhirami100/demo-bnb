@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FEATURED } from "@/data/collections";
-import { collectionName, titleT } from "@/data/localized";
+import { HOME_BEST_SELLERS as FEATURED } from "@/data/best-sellers";
+import { productKickerT, productLabelT } from "@/data/localized";
 import { Accent } from "@/components/ui/Accent";
 import { useI18n } from "@/i18n/I18nProvider";
 import { ProductImage } from "@/components/ui/ProductImage";
@@ -150,7 +150,7 @@ export function FeaturedRail() {
                   {/* top meta */}
                   <span className="absolute inset-x-5 top-5 z-10 flex items-center justify-between gap-3">
                     <span className="truncate rounded-full bg-ink/[0.06] px-3 py-1.5 text-[0.65rem] font-semibold tracking-[0.14em] text-ink/70 uppercase">
-                      {collectionName(t, item.collection)}
+                      {productKickerT(t, item)}
                     </span>
                   </span>
                   {/* product */}
@@ -163,7 +163,7 @@ export function FeaturedRail() {
                   </span>
                   {/* footer */}
                   <span className="flex items-center justify-between gap-4 border-t border-ink/[0.07] px-5 py-4">
-                    <span className="line-clamp-1 font-medium tracking-[-0.01em]">{titleT(t, item) ?? collectionName(t, item.collection)}</span>
+                    <span className="line-clamp-1 font-medium tracking-[-0.01em]">{productLabelT(t, item)}</span>
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-paper transition-[background-color,rotate] duration-500 ease-out-expo group-hover:-rotate-45 group-hover:bg-indigo">
                       <svg viewBox="0 0 24 24" className="rtl-flip size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d="M5 12h14m-5-5 5 5-5 5" />
@@ -187,7 +187,7 @@ export function FeaturedRail() {
           </span>
         </div>
       </section>
-      <Lightbox items={FEATURED} index={open} onChange={setOpen} hideNumber />
+      <Lightbox items={FEATURED} index={open} onChange={setOpen} />
     </>
   );
 }

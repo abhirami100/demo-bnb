@@ -11,6 +11,8 @@ import { SITE } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { getDict, localize, type Locale } from "@/i18n";
 import { brandName } from "@/data/localized";
+import { bestSellersIn } from "@/data/best-sellers";
+import { CategoryBestSellers } from "@/components/categories/CategoryBestSellers";
 
 const BRAND_NAME = Object.fromEntries(BRANDS.map((b) => [b.id, b.name]));
 
@@ -216,6 +218,8 @@ function CategoryCard({ cat, index, wide, locale }: { cat: Category; index: numb
           ))}
         </ul>
 
+        <CategoryBestSellers category={cat.id} />
+
         <div className="mt-auto pt-7">
           {cat.collections.length > 0 ? (
             <>
@@ -235,7 +239,7 @@ function CategoryCard({ cat, index, wide, locale }: { cat: Category; index: numb
                 ))}
               </ul>
             </>
-          ) : (
+          ) : bestSellersIn(cat.id).length > 0 ? null : (
             <p className="rounded-2xl border border-dashed border-ink/15 px-4 py-3 text-sm leading-relaxed text-ink-mute">{c.noProducts}</p>
           )}
 

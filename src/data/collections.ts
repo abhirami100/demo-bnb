@@ -66,26 +66,6 @@ export const findItem = (id: CollectionId, n: number): GalleryItem | undefined =
 
 export const countOf = (id: CollectionId) => itemsOf(id).length;
 
-/** Curated mix for the home page featured rail. */
-export const FEATURED: GalleryItem[] = (
-  [
-    ["pelikan", 17],
-    ["camlin", 14],
-    ["english-notebook", 29],
-    ["flexoffice", 99],
-    ["art-craft", 43],
-    ["camlin", 96],
-    ["pelikan", 16],
-    ["flexoffice", 74],
-    ["english-notebook", 27],
-    ["camlin", 82],
-    ["art-craft", 12],
-    ["pelikan", 52],
-  ] as [CollectionId, number][]
-)
-  .map(([c, n]) => findItem(c, n))
-  .filter((x): x is GalleryItem => Boolean(x));
-
 /** Human label for an item. Uses the genuine product name when the photo carries one. */
 export const itemLabel = (item: GalleryItem) => item.title ?? `${COLLECTION_BY_ID[item.collection].name} — No. ${item.n}`;
 

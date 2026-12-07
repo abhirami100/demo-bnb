@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { imgSrc, imgSrcSet } from "@/data/collections";
-import { itemAltT } from "@/data/localized";
+import { productAltT, type ProductLike } from "@/data/localized";
 import { useI18n } from "@/i18n/I18nProvider";
-import type { GalleryItem } from "@/data/types";
 import { cn } from "@/lib/cn";
 
 type Props = {
-  item: GalleryItem;
+  item: ProductLike;
   sizes?: string;
   className?: string;
   imgClassName?: string;
@@ -35,7 +34,7 @@ export function ProductImage({ item, sizes = "(min-width: 1024px) 25vw, 50vw", c
         sizes={sizes}
         width={item.w}
         height={item.h}
-        alt={itemAltT(t, item)}
+        alt={productAltT(t, item)}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={priority ? "high" : undefined}

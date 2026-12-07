@@ -5,17 +5,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { imgSrc } from "@/data/collections";
-import { collectionName, itemAltT, itemLabelT, titleT } from "@/data/localized";
+import { productAltT, productKickerT, productLabelT, type ProductLike } from "@/data/localized";
 import { useI18n } from "@/i18n/I18nProvider";
-import type { GalleryItem } from "@/data/types";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { cn } from "@/lib/cn";
 
 type Props = {
-  items: GalleryItem[];
+  items: ProductLike[];
   index: number | null;
   onChange: (index: number | null) => void;
-  /** Show the product name (or just the collection) instead of "Collection — No. 14". */
+  /** Gallery photos: show the product name (or just the collection) instead of "Collection — No. 14". */
   hideNumber?: boolean;
 };
 
@@ -24,8 +23,7 @@ export function Lightbox({ items, index, onChange, hideNumber = false }: Props) 
   const lenis = useLenis();
   const { t, l } = useI18n();
   const lb = t.lightbox;
-  const itemLabel = (it: GalleryItem) =>
-    hideNumber ? (titleT(t, it) ?? collectionName(t, it.collection)) : itemLabelT(t, it);
+  const itemLabel = (it: ProductLike) => productLabelT(t, it, hideNumber);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const [dir, setDir] = useState(0);
@@ -172,7 +170,7 @@ export function Lightbox({ items, index, onChange, hideNumber = false }: Props) 
                 >
                   <img
                     src={imgSrc(item)}
-                    alt={itemAltT(t, item)}
+                    alt={productAltT(t, item)}
                     draggable={false}
                     className="size-full object-contain transition-transform duration-500 ease-out-expo"
                     style={{ transform: zoom ? "scale(2.2)" : "scale(1)", transformOrigin: origin }}
@@ -201,7 +199,7 @@ export function Lightbox({ items, index, onChange, hideNumber = false }: Props) 
 
           <div className="container-x flex flex-col gap-4 py-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow text-sun">{t.collections[item.collection].name}</p>
+              <p className="eyebrow text-sun">{productKickerT(t, item)}</p>
               <p className="mt-2 max-w-xl text-lg font-medium tracking-[-0.02em]">{itemLabel(item)}</p>
             </div>
             <div className="flex gap-2">
