@@ -195,6 +195,19 @@
   }
 }
 
+/* "opening soon" shop sign gently swinging on its string */
+@keyframes sign-swing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.sign-swing {
+  transform-origin: 50% -1.25rem;
+  animation: sign-swing 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-swing { animation: none; }
+}
+
 /* "keep scrolling" arrow cue in the featured rail */
 @keyframes nudge {
   0%, 100% { transform: translateX(0); }

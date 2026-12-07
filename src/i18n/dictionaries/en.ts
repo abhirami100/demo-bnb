@@ -43,7 +43,7 @@ export const en = {
       gallery: {
         title: "Stationery Products Gallery | School & Office Supplies KSA",
         description:
-          "Browse genuine stationery products from Camlin, Flexoffice, Pelikan, BnB English notebooks and Art & Craft — school and office supplies distributed by BnB Group across Saudi Arabia.",
+          "Browse genuine stationery products from Camlin, Flexoffice, Pelikan, BnB Arabic & English notebooks and Art & Craft — school and office supplies distributed by BnB Group across Saudi Arabia.",
       },
       contact: {
         title: "Contact Us | Stationery Supplier in Riyadh, Saudi Arabia",
@@ -102,6 +102,10 @@ export const en = {
     hq: "HQ",
     headOffice: "Head office",
     branch: "Branch",
+    comingSoon: "Coming soon",
+    openingSoon: "Opening soon",
+    newStore: "New store",
+    newStoreBody: "A new BnB store is opening soon. Watch this space for the location and opening date.",
     optional: "(optional)",
     scroll: "Scroll",
     scrollAria: "Scroll to content",
@@ -201,9 +205,9 @@ export const en = {
       summary: "Writing, painting, office and premium writing instruments from Pelikan.",
     },
     "english-notebook": {
-      name: "English Notebook",
+      name: "Arabic & English Notebooks",
       short: "Notebooks",
-      summary: "BnB English notebooks — classic covers and illustrated spiral editions.",
+      summary: "BnB Arabic & English notebooks — classic covers and illustrated spiral editions.",
     },
     "art-craft": {
       name: "Art & Craft",
@@ -216,7 +220,7 @@ export const en = {
     zeal: "Zeal International School",
     huda: "Huda Al-Noor International School",
     mis: "Modern International School",
-    bader: "Bader Nasser Al-Bader Trading Est.",
+    muna: "Al Muna International School",
   },
 
   promo: {
@@ -248,8 +252,8 @@ export const en = {
         {
           kicker: "Notebooks",
           title: ["Pages that open ", "every", " idea."] as Accent,
-          body: "Smartkids notebooks are high-quality notebooks and are well accepted by most of the schools in the Kingdom — alongside BnB’s own English notebook range.",
-          link: "Browse English Notebooks",
+          body: "Smartkids notebooks are high-quality notebooks and are well accepted by most of the schools in the Kingdom — alongside BnB’s own Arabic & English notebook range.",
+          link: "Browse Arabic & English Notebooks",
         },
         {
           kicker: "Writing instruments",
@@ -363,7 +367,7 @@ export const en = {
     title: ["The ", "collection", "."] as Accent,
     intro: (n: number, c: number) => `${n} genuine products across ${c} collections. Filter by collection, then open any piece full-screen.`,
     all: "All products",
-    allSummary: "Browse the full range — Camlin, Flexoffice, Pelikan, BnB English notebooks and Art & Craft.",
+    allSummary: "Browse the full range — Camlin, Flexoffice, Pelikan, BnB Arabic & English notebooks and Art & Craft.",
     filtersAria: "Filter by collection",
     showing: (shown: number, total: number) => `Showing ${shown} of ${total}`,
     enquire: "Enquire about this product",

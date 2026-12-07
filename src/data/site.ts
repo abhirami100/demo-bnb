@@ -82,8 +82,7 @@ export const SISTER_CONCERNS = [
   { name: "Zeal International School", logo: "/brand-assets/zealschool.webp" },
   { name: "Huda Al-Noor International School", logo: "/brand-assets/huda-al-noor.webp" },
   { name: "Modern International School", logo: "/brand-assets/mis-logo-transp.png" },
-  // Name as printed (in Arabic) on the logo: مؤسسة بدر ناصر البدر للتجارة
-  { name: "Bader Nasser Al-Bader Trading Est.", logo: "/brand-assets/al-bader.webp" },
+  { name: "Al Muna International School", logo: "/brand-assets/al-muna.png" },
 ] as const;
 
 /** Lifestyle product photography from the current home page "Our Product Range" strip. */
@@ -117,5 +116,5 @@ export const SISTER_KEYS = [
   { key: "zeal", logo: "/brand-assets/zealschool.webp" },
   { key: "huda", logo: "/brand-assets/huda-al-noor.webp" },
   { key: "mis", logo: "/brand-assets/mis-logo-transp.png" },
-  { key: "bader", logo: "/brand-assets/al-bader.webp" },
+  { key: "muna", logo: "/brand-assets/al-muna.png" },
 ] as const;

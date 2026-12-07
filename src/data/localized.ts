@@ -16,7 +16,7 @@ export const brandName = (name: string, locale: Locale) => (locale === "ar" ? br
 export const collectionName = (t: Dict, id: GalleryItem["collection"]) => t.collections[id].name;
 
 /** The product's own name in the page language (Art & Craft items have one; other photos don't). */
-const titleT = (t: Dict, item: GalleryItem) =>
+export const titleT = (t: Dict, item: GalleryItem) =>
   item.title && t.locale === "ar" && item.collection === "art-craft" ? (ART_TITLES_AR[item.n] ?? item.title) : item.title;
 
 /** Visible label: the genuine product name when the photo carries one, else "Collection — No. n". */

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { imgSrc } from "@/data/collections";
-import { itemAltT, itemLabelT } from "@/data/localized";
+import { collectionName, itemAltT, itemLabelT, titleT } from "@/data/localized";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { GalleryItem } from "@/data/types";
 import { useLenis } from "@/components/providers/SmoothScroll";
@@ -15,14 +15,17 @@ type Props = {
   items: GalleryItem[];
   index: number | null;
   onChange: (index: number | null) => void;
+  /** Show the product name (or just the collection) instead of "Collection — No. 14". */
+  hideNumber?: boolean;
 };
 
 /** Full-screen product viewer: keyboard, swipe, click-to-zoom, thumbnails, focus management. */
-export function Lightbox({ items, index, onChange }: Props) {
+export function Lightbox({ items, index, onChange, hideNumber = false }: Props) {
   const lenis = useLenis();
   const { t, l } = useI18n();
   const lb = t.lightbox;
-  const itemLabel = (it: GalleryItem) => itemLabelT(t, it);
+  const itemLabel = (it: GalleryItem) =>
+    hideNumber ? (titleT(t, it) ?? collectionName(t, it.collection)) : itemLabelT(t, it);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const [dir, setDir] = useState(0);

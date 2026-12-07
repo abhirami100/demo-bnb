@@ -188,7 +188,7 @@ export function WholesaleForm() {
   const pill = (type: "checkbox" | "radio", name: string, value: string, label: string) => (
     <label key={value} className="cursor-pointer">
       <input type={type} name={name} value={value} className="peer sr-only" />
-      <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-paper/15 bg-paper/[0.06] px-4 text-sm text-paper/85 transition-[background-color,border-color,color,padding] duration-300 hover:border-paper/40 hover:text-paper peer-checked:border-sun peer-checked:bg-sun peer-checked:ps-2.5 peer-checked:font-medium peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sun [&>svg]:hidden peer-checked:[&>svg]:block">
+      <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/15 bg-paper/[0.06] px-4 text-sm text-paper/85 transition-[background-color,border-color,color,padding] duration-300 hover:border-paper/40 hover:text-paper peer-checked:border-sun peer-checked:bg-sun peer-checked:ps-2.5 peer-checked:font-medium peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sun [&>svg]:hidden peer-checked:[&>svg]:block">
         <svg viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="m3.5 8.5 3 3 6-7" />
         </svg>

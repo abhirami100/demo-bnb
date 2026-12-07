@@ -41,9 +41,9 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     id: "english-notebook",
-    name: "English Notebook",
+    name: "Arabic & English Notebooks",
     short: "Notebooks",
-    summary: "BnB English notebooks — classic covers and illustrated spiral editions.",
+    summary: "BnB Arabic & English notebooks — classic covers and illustrated spiral editions.",
     covers: [27, 29, 30, 28, 1],
     tone: "#ff9a5c",
   },
