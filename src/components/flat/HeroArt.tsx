@@ -27,27 +27,28 @@ const sizesFor = (w: number) =>
   `(min-width: 1024px) min(${r1(w * 0.5)}vw, ${r1(w * 0.62)}rem), (min-width: 640px) min(${r1(w * 0.84)}vw, ${r1(w * 0.42)}rem), min(${r1(w * 0.84)}vw, ${r1(w * 0.28)}rem)`;
 
 /*
- * Original layout: three BnB notebooks layered at the back, real products scattered across them in the
- * slots the illustrated pens/pencils used. Angles keep every brand name reading upright. Ordered back → front.
+ * Banner layout, scattered loosely: Colokit crayons in the centre partly under the Cello pen pack, the BnB red-car notebook (left) and
+ * Pelikan pencils (right) beside them, and the pens, red FlexMARKER and Pelikan Textmarker lower down.
+ * Angles keep every brand name reading upright. Ordered back → front.
  */
 const PIECES: Piece[] = [
-  { x: 4, y: 4, w: 22, r: -16, depth: 0.15, d: 0.42, desktopOnly: true, shadow: true, item: P.notebookRedCar },
-  { x: 62, y: 0, w: 27, r: 10, depth: 0.2, d: 0.3, shadow: true, item: P.notebookGuitar },
-  { x: 30, y: 12, w: 35, r: -8, depth: 0.45, d: 0.15, shadow: true, item: P.notebookFlowers, priority: true },
-  // blue pen (top-left, across the white notebook)
-  { x: 0, y: 32, w: 38, r: 30, depth: 0.7, d: 0.82, shadow: true, item: P.penHiMaster },
-  // blue pencil
-  { x: 0, y: 60, w: 48, r: -26, depth: 0.9, d: 0.55, shadow: true, item: P.pencilCamlin },
-  // orange pencil slot (bottom)
+  { x: 0, y: 4, w: 27, r: -14, depth: 0.15, d: 0.42, desktopOnly: true, shadow: true, item: P.notebookRedCar },
+  // Pelikan pencils box (top-right)
+  { x: 80, y: -4, w: 15, r: 12, depth: 0.2, d: 0.3, shadow: true, item: P.pencilsPelikan },
+  // Colokit crayon fan (centre, its lower end tucked under the Cello pack)
+  { x: 21, y: 10, w: 60, r: -4, depth: 0.45, d: 0.15, shadow: true, item: P.crayonsColokit, priority: true },
+  // glue stick (right)
+  { x: 78, y: 42, w: 19, r: -8, depth: 1.1, d: 0.96, shadow: true, item: P.glueStickFlexoffice },
+  // Cello Tri-Mate pack (centre)
+  { x: 42, y: 40, w: 22, r: -2, depth: 0.6, d: 0.75, shadow: true, item: P.pensCelloTrimatePack },
+  // Cello Tri-Gold pen (left)
+  { x: 0, y: 60, w: 30, r: -20, depth: 0.9, d: 0.55, shadow: true, item: P.penCelloTrigold },
+  // blue retractable pen (bottom-right)
+  { x: 58, y: 80, w: 28, r: -12, depth: 0.8, d: 0.68, shadow: true, item: P.penBlueTransparent },
+  // red FlexMARKER (bottom)
   { x: 14, y: 80, w: 40, r: -10, depth: 1, d: 0.62, shadow: true, item: P.markerRed },
-  // yellow pencil slot (bottom-right)
-  { x: 56, y: 76, w: 40, r: 22, depth: 0.8, d: 0.68, shadow: true, item: P.flexlinerYellow },
-  // black pen (across the notebooks, tip down-left)
-  { x: 48, y: 46, w: 44, r: -36, depth: 1.1, d: 0.75, shadow: true, item: P.markerBlack },
-  // highlighter (bottom edge)
+  // Pelikan Textmarker (bottom edge)
   { x: 36, y: 88, w: 26, r: 8, depth: 1.2, d: 0.9, shadow: true, item: P.textmarkerPelikan },
-  // eraser (right)
-  { x: 84, y: 52, w: 15, r: 24, depth: 1.3, d: 0.96, shadow: true, item: P.eraserPelikan },
 ];
 
 /**
