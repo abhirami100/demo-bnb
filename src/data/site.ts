@@ -19,8 +19,6 @@ export const SITE = {
   branches: ["Dammam", "Jeddah", "Khamis Mushayth"],
   mapEmbed:
     "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14850035.69365452!2d46.7300538!3d24.6754365!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f04131a30181f%3A0x66d6ba4eb039bd62!2sBNB%20GROUP!5e0!3m2!1sen!2sin!4v1757571834612!5m2!1sen!2sin",
-  /** Existing PHP mailer on the current host; the form posts the same urlencoded fields. */
-  mailEndpoint: "/mailserver/server.php",
 } as const;
 
 export const NAV = [

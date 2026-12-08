@@ -8,7 +8,7 @@ import { HeroArt } from "@/components/flat/HeroArt";
 import { PromoPill } from "@/components/promo/PromoBanner";
 import { Accent } from "@/components/ui/Accent";
 import { useI18n } from "@/i18n/I18nProvider";
-import { useNearViewport } from "@/hooks/useCan3D";
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { BRANDS } from "@/data/brands";
 import Link from "next/link";

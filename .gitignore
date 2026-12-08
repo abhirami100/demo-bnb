@@ -42,3 +42,5 @@ next-env.d.ts
 
 # verification builds (NEXT_DIST_DIR)
 /.next-verify/
+
+!.env.example

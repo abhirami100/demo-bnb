@@ -8,12 +8,7 @@ import { cn } from "@/lib/cn";
 import { useI18n } from "@/i18n/I18nProvider";
 import { getDict } from "@/i18n";
 import { brandName } from "@/data/localized";
-import {
-  EMAIL_RE,
-  PHONE_RE,
-  cleanPhone,
-  postToMailer,
-} from "@/components/contact/fields";
+import { EMAIL_RE, FORM_ENDPOINTS, HONEYPOT, PHONE_RE, cleanPhone, postForm } from "@/components/contact/fields";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Field = "company" | "name" | "email" | "number" | "city" | "business" | "interests" | "quantity";
@@ -24,11 +19,10 @@ const EN = getDict("en").wholesale.form;
 const BRAND_NAMES = BRANDS.map((b) => b.name);
 
 /**
- * Wholesale enquiry → the existing PHP mailer. Sends the standard fields (name, company, email, number,
- * message) with every wholesale detail compiled into `message`, plus the individual fields, so it works
- * with the current mailer and stays parseable if the mailer is upgraded later.
+ * Wholesale enquiry → POST /api/wholesale/ (src/app/api/wholesale/route.ts), sent through Elastic Email.
+ * `source` picks the email templates: "wholesale" on /wholesale/, "rfq" on /request-quote/.
  */
-export function WholesaleForm() {
+export function WholesaleForm({ source = "wholesale" }: { source?: "wholesale" | "rfq" }) {
   const { t, locale } = useI18n();
   const w = t.wholesale.form;
   const form = useRef<HTMLFormElement>(null);
@@ -68,35 +62,22 @@ export function WholesaleForm() {
       return;
     }
     const get = (k: string) => String(d.get(k) ?? "").trim();
-    const interests = d.getAll("interests").map(String);
-    const message = [
-      `[${EN.subject}]${locale === "ar" ? " — submitted from the Arabic site" : ""}`,
-      `Company: ${get("company")}`,
-      `Contact person: ${get("name")}`,
-      `City: ${get("city")}`,
-      `Business type: ${get("business")}`,
-      `Interested in: ${interests.join(", ")}`,
-      `Estimated quantity: ${get("quantity")}`,
-      get("details") && `Details: ${get("details")}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
 
     setStatus("sending");
     try {
-      await postToMailer(SITE.mailEndpoint, {
+      await postForm(FORM_ENDPOINTS.wholesale, {
+        source,
         name: get("name"),
         company: get("company"),
         email: get("email"),
         number: get("number"),
-        message,
-        subject: EN.subject,
-        enquiry_type: "wholesale",
         city: get("city"),
-        business_type: get("business"),
-        interests: interests.join(", "),
+        business: get("business"),
+        interests: d.getAll("interests").map(String),
         quantity: get("quantity"),
-        language: locale,
+        details: get("details"),
+        locale,
+        [HONEYPOT]: get(HONEYPOT),
       });
       setStatus("sent");
       form.current?.reset();
@@ -225,8 +206,9 @@ export function WholesaleForm() {
       }}
       noValidate
       aria-describedby="ws-status"
-      className="text-paper"
+      className="relative text-paper"
     >
+      <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" aria-hidden className="absolute -start-[9999px] size-px opacity-0" />
       <div>
         {step(
           1,

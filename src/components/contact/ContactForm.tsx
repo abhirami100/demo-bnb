@@ -5,18 +5,18 @@ import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { useI18n } from "@/i18n/I18nProvider";
-import { EMAIL_RE, PHONE_RE, cleanPhone, errCls, inputCls, labelCls, postToMailer } from "./fields";
+import { EMAIL_RE, FORM_ENDPOINTS, HONEYPOT, PHONE_RE, cleanPhone, errCls, inputCls, labelCls, postForm } from "./fields";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Field = "name" | "email" | "number" | "message";
 type Errors = Partial<Record<Field, string>>;
 
 /**
- * Posts the same urlencoded fields as the current site (name, company, email, number, message)
- * to the existing PHP mailer, so no backend change is needed.
+ * Contact Us form → POST /api/contact/ (src/app/api/contact/route.ts), which emails the BnB inbox and
+ * sends the visitor a confirmation in the page language through Elastic Email.
  */
 export function ContactForm() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const f = t.form;
   const form = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -68,7 +68,7 @@ export function ContactForm() {
     try {
       const fields: Record<string, string> = {};
       data.forEach((v, k) => (fields[k] = String(v)));
-      await postToMailer(SITE.mailEndpoint, fields);
+      await postForm(FORM_ENDPOINTS.contact, { ...fields, locale });
       setStatus("sent");
       form.current?.reset();
       setPrefill("");
@@ -79,6 +79,7 @@ export function ContactForm() {
 
   return (
     <form ref={form} onSubmit={onSubmit} noValidate className="relative" aria-describedby="form-status">
+      <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" aria-hidden className="absolute -start-[9999px] size-px opacity-0" />
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map((fd) => {
           const err = errors[fd.name as Field];

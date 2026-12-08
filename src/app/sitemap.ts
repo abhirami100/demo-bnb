@@ -5,7 +5,7 @@ import { localize } from "@/i18n/config";
 
 export const dynamic = "force-static";
 
-/** Every public page in English and Arabic, each with hreflang alternates. (home-2 is a hidden variant: excluded.) */
+/** Every public page in English and Arabic, each with hreflang alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },

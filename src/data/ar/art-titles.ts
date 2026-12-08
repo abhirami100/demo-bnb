@@ -1,6 +1,6 @@
 /**
  * Arabic names for the Art & Craft gallery products (keyed by gallery number `n`, matching
- * ART_TITLES in scripts/build-data.mjs). Paper sizes (A3/A4/A5) and codes stay in Latin script, as
+ * the English titles in src/data/gallery.generated.ts). Paper sizes (A3/A4/A5) and codes stay in Latin script, as
  * printed on the packs; `rtl` adds a right-to-left mark after them so the numbers that follow keep
  * their place in an Arabic sentence.
  */

@@ -24,13 +24,19 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const PHONE_RE = /^\+?\d{7,15}$/;
 export const cleanPhone = (v: string) => v.replace(/[\s()-]/g, "");
 
-/** POST urlencoded fields to the existing PHP mailer (same format as the current site). */
-export async function postToMailer(endpoint: string, fields: Record<string, string>) {
-  const body = new URLSearchParams(fields);
+/** Form endpoints (Next.js route handlers in src/app/api, sent through Elastic Email). */
+export const FORM_ENDPOINTS = { contact: "/api/contact/", wholesale: "/api/wholesale/" } as const;
+
+/** Hidden spam trap: visitors never see it, bots that fill every field are dropped by the API. */
+export const HONEYPOT = "website";
+
+/** POST the form as JSON; throws when the server could not send the email. */
+export async function postForm(endpoint: string, payload: Record<string, unknown>) {
   const res = await fetch(endpoint, {
     method: "POST",
-    body: body.toString(),
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: JSON.stringify({ ...payload, page: window.location.pathname }),
+    headers: { "Content-Type": "application/json" },
   });
-  if (!res.ok) throw new Error(String(res.status));
+  const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+  if (!res.ok || !data?.ok) throw new Error(String(res.status));
 }

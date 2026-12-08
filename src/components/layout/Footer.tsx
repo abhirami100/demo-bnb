@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { usePathname } from "next/navigation";
-import { Footer2 } from "@/components/home2/Footer2";
 import { Logo } from "@/components/ui/Logo";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { MAIN_NAV, SITE } from "@/data/site";
@@ -11,12 +9,6 @@ import { BRANCHES } from "@/data/locations";
 import { useI18n } from "@/i18n/I18nProvider";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useFitText } from "@/hooks/useFitText";
-
-/** Picks the footer that matches the page design: home-2 has its own. */
-export function Footer() {
-  const pathname = usePathname();
-  return pathname?.startsWith("/home-2") ? <Footer2 /> : <ClassicFooter />;
-}
 
 const ACTION_ICONS = [
   {
@@ -42,7 +34,7 @@ const ACTION_ICONS = [
 ];
 
 /** Modern footer: contact action tiles, compact link columns, oversized wordmark and a cursor-following glow. */
-function ClassicFooter() {
+export function Footer() {
   const ref = useRef<HTMLElement>(null);
   const word = useRef<HTMLDivElement>(null);
   useFitText(word);

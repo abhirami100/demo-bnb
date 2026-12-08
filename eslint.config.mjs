@@ -13,8 +13,8 @@ const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
-      // Images are pre-optimised into responsive webp variants (see scripts/build-data.mjs)
-      // and served through <ProductImage>, so next/image is not used with static export.
+      // Images are pre-optimised into responsive webp variants (public/gallery/w480|w960, public/products/w*)
+      // and served through <ProductImage> / <ProductCutout>, so next/image is not used.
       "@next/next/no-img-element": "off",
     },
   },

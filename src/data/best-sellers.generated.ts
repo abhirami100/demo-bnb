@@ -102,5 +102,11 @@ export const BEST_SELLER_IMAGES: Record<string, { file: string; w: number; h: nu
     "w": 856,
     "h": 1088,
     "color": "#e8f8f8"
+  },
+  "tri-mate-pens-product-studio-shot": {
+    "file": "best-seller18",
+    "w": 1058,
+    "h": 1303,
+    "color": "#f8f8f8"
   }
 };

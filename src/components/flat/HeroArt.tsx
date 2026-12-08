@@ -24,7 +24,7 @@ type Piece = {
 const r1 = (n: number) => Math.round(n * 10) / 10;
 /** Rendered width of a piece that is `w`% of the composition box (box widths mirror the classes below). */
 const sizesFor = (w: number) =>
-  `(min-width: 1024px) min(${r1(w * 0.5)}vw, ${r1(w * 0.62)}rem), (min-width: 640px) min(${r1(w * 0.84)}vw, ${r1(w * 0.42)}rem), min(${r1(w * 0.84)}vw, ${r1(w * 0.28)}rem)`;
+  `(min-width: 1024px) min(${r1(w * 0.46)}vw, ${r1(w * 0.57)}rem), (min-width: 640px) min(${r1(w * 0.84)}vw, ${r1(w * 0.42)}rem), min(${r1(w * 0.84)}vw, ${r1(w * 0.28)}rem)`;
 
 /*
  * Banner layout, scattered loosely: Colokit crayons top-centre above the Cello pen pack, the BnB red-car notebook (left) and
@@ -62,7 +62,7 @@ export function HeroArt({ paused }: { paused: boolean }) {
       aria-hidden
       dir="ltr"
       data-paused={paused || undefined}
-      className="absolute top-1/2 left-1/2 -translate-y-1/2 aspect-[5/4] w-[min(84vw,28rem)] -translate-x-1/2 sm:w-[min(84vw,42rem)] lg:top-1/2 lg:right-[3%] lg:left-auto lg:w-[min(50vw,62rem)] lg:translate-x-0 lg:-translate-y-[46%] rtl:lg:right-auto rtl:lg:left-[3%]"
+      className="absolute top-1/2 left-1/2 -translate-y-1/2 aspect-[5/4] w-[min(84vw,28rem)] -translate-x-1/2 sm:w-[min(84vw,42rem)] lg:top-1/2 lg:right-[3%] lg:left-auto lg:w-[min(46vw,57rem)] lg:translate-x-0 lg:-translate-y-[46%] rtl:lg:right-auto rtl:lg:left-[3%]"
     >
       <div className="hero-art-inner relative size-full">
         {PIECES.map((p, i) => (

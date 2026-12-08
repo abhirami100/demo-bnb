@@ -27,7 +27,7 @@ export function RfqView({ locale }: { locale: Locale }) {
           <div className="grain relative isolate overflow-hidden rounded-[2rem] bg-indigo-deep p-5 sm:rounded-[2.5rem] sm:p-8 lg:col-span-8 lg:p-10">
             <div aria-hidden className="pointer-events-none absolute -top-40 -start-32 -z-10 size-[30rem] rounded-full bg-indigo/60 blur-3xl" />
             <div aria-hidden className="pointer-events-none absolute -end-32 -bottom-48 -z-10 size-[26rem] rounded-full bg-indigo-bright/25 blur-3xl" />
-            <WholesaleForm />
+            <WholesaleForm source="rfq" />
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-28 lg:col-span-4">

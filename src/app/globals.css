@@ -17,7 +17,7 @@
   --color-marker: #ff5b36;
   --color-sun: #f4d23c;
 
-  /* home-2 playful block palette */
+  /* playful block palette (categories page, contact CTA, wholesale form) */
   --color-mist: #efefec;
   --color-sky: #bfe0f2;
   --color-sage: #a9c3a6;
@@ -130,22 +130,6 @@
     overflow: clip;
     padding-bottom: 0.08em;
     margin-bottom: -0.08em;
-  }
-  /* home-2: fine graph paper */
-  .graph-paper {
-    background-color: var(--color-mist);
-    background-image:
-      linear-gradient(rgb(18 19 24 / 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(18 19 24 / 0.045) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-  /* home-2: morphing mosaic cell */
-  .morph {
-    transition:
-      clip-path 0.9s var(--ease-out-expo),
-      border-radius 0.9s var(--ease-out-expo),
-      background-color 0.9s var(--ease-out-expo),
-      transform 0.9s var(--ease-out-expo);
   }
   .no-scrollbar {
     scrollbar-width: none;

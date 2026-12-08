@@ -8,7 +8,6 @@ import { MAIN_NAV, SITE } from "@/data/site";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/cn";
 import { useLenis } from "@/components/providers/SmoothScroll";
-import { Header2 } from "@/components/home2/Header2";
 import { useI18n } from "@/i18n/I18nProvider";
 import { stripLocale, switchLocalePath } from "@/i18n/config";
 
@@ -29,12 +28,6 @@ function RollText({ children }: { children: string }) {
       </span>
     </span>
   );
-}
-
-/** Picks the header that matches the page design: the hidden home-2 variant has its own. */
-export function Header() {
-  const pathname = usePathname();
-  return pathname?.startsWith("/home-2") ? <Header2 /> : <ClassicHeader />;
 }
 
 /** EN ⇄ AR switch: same page in the other language (a full load, since each language has its own root layout). */
@@ -63,7 +56,7 @@ export function LanguageSwitch({ className, tone = "ink" }: { className?: string
   );
 }
 
-function ClassicHeader() {
+export function Header() {
   const pathname = usePathname() ?? "/";
   const lenis = useLenis();
   const { t, l, rtl } = useI18n();

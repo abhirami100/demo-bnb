@@ -26,6 +26,7 @@ type Entry = Omit<BestSeller, "file" | "w" | "h" | "color">;
 
 const ENTRIES: Entry[] = [
   // ── home page rail (in display order) ──
+  { id: "tri-mate-pens-product-studio-shot", title: { en: "Cello Tri-Mate ballpoint pens", ar: "أقلام سيلو تراي-ميت" }, brand: "cello", category: "writing", home: true },
   { id: "cello-tri-gold-pen-packaging-shot", title: { en: "Cello Tri-Gold ballpoint pens", ar: "أقلام سيلو تراي-جولد" }, brand: "cello", category: "writing", home: true },
   { id: "pelikan-coloured-pencil-tubes-fan-arrangement", title: { en: "Pelikan coloured pencil tubes", ar: "أقلام تلوين بيليكان في علب أسطوانية" }, brand: "pelikan", category: "art-craft", home: true },
   { id: "bnb-blue-ballpoint-pen-jar", title: { en: "BnB blue ballpoint pen jar", ar: "علبة أقلام حبر جاف زرقاء من بي إن بي" }, brand: "bnb", category: "writing", home: true },

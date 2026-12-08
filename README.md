@@ -1,43 +1,63 @@
 # BnB Group — website revamp
 
-Next.js 15 (App Router, static export) · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger + SplitText · Framer Motion · React Three Fiber · Lenis.
+Next.js (App Router, Node server) · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger + SplitText · Framer Motion · React Three Fiber · Lenis.
 
 ## Run
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000 (dev mode is slow for the 3D scenes; judge performance on a build)
-npm run build          # static export → out/
-node scripts/serve-out.mjs out 3300   # preview the export; also stubs the mail endpoint
+cp .env.example .env.local   # fill in the Elastic Email credentials (forms won't send without them)
+npm run dev                  # http://localhost:3000 (judge performance on a production build)
+npm run build && npm start   # production build + server
 ```
+
+## Forms & email
+
+Every form posts JSON to a route handler, which emails the BnB inbox (reply-to = visitor) and sends the visitor a
+confirmation in the page language, through Elastic Email SMTP (nodemailer):
+
+| Form | Page(s) | Endpoint | Templates (`src/lib/mail/templates.ts`) | Inbox |
+| --- | --- | --- | --- | --- |
+| `ContactForm` | `/contact-us/` | `POST /api/contact/` | `contactNotification`, `contactAutoReply` | `MAIL_TO_CONTACT` |
+| `WholesaleForm source="wholesale"` | `/wholesale/` | `POST /api/wholesale/` | `wholesaleNotification`, `wholesaleAutoReply` | `MAIL_TO_SALES` |
+| `WholesaleForm source="rfq"` | `/request-quote/` | `POST /api/wholesale/` | same, with quote-request wording | `MAIL_TO_SALES` |
+
+All settings are environment variables (see `.env.example`). Visitor input is validated and HTML-escaped on the
+server; a hidden honeypot field and a per-IP rate limit (5 per 10 min) keep basic spam out.
 
 ## Deploy
 
-`out/` is plain static files. Upload it to the existing nginx host **next to the existing `/mailserver/server.php`** —
-the contact form posts the same urlencoded fields as the current site (`name, company, email, number, message`).
-URLs are unchanged (`/aboutus/`, `/brand/`, `/gallery/`, `/contact-us/`, `/privacy-policy/`); `trailingSlash` emits
-`<route>/index.html`, which works with a standard `try_files $uri $uri/ =404;`.
+A standard Next.js server app, host-neutral (no Vercel-specific config):
+
+- **Vercel (current preview)** — add the `.env.example` variables under Project → Settings → Environment Variables.
+- **Cloudways (production, later)** — Node.js application: `npm ci && npm run build`, then run `npm start`
+  (or `next start -p <port>`) under a process manager and point the domain at it; set the same environment variables.
+
+URLs are unchanged (`/aboutus/`, `/brand/`, `/gallery/`, `/contact-us/`, `/privacy-policy/`); `trailingSlash` keeps
+the trailing slashes.
 
 ## Content provenance
 
 All copy, product photos, logos and brand descriptions come from the current bnbgroup.org:
 
-- `scripts/fetch-assets.mjs` mirrors the original assets into `public/`.
-- `scripts/build-data.mjs` generates responsive webp variants (`public/gallery/w480|w960`), image dimensions, placeholder
-  colours, and `src/data/gallery.generated.ts` (471 products). Art & Craft product names were transcribed from the
-  names printed on the photos; other products have no published names and are labelled “Collection — No. n”.
-- 3D notebooks are wrapped in real BnB notebook cover photos (`public/textures`). Pens, pencils etc. are generic
-  procedural models — no product GLB models exist.
+- Gallery photos are served as responsive webp (`public/gallery/w480|w960`); their dimensions and placeholder colours
+  are in `src/data/gallery.generated.ts` (471 products, generated once from the old site's photos). Art & Craft
+  product names were transcribed from the names printed on the photos; other products have no published names and are
+  labelled “Collection — No. n”.
+- Best sellers: drop new packshots in `public/best-seller/` and run `node scripts/build-best-sellers.mjs`.
+- Hero / showcase product cut-outs: `public/products/*.webp`; run `node scripts/build-cutouts.mjs` after adding one.
 
 ## Structure
 
-- `src/app` — routes (home, aboutus, brand, gallery, contact-us, privacy-policy, 404, sitemap, robots)
-- `src/components/home` — hero, intro, pinned 3D showcase, collections, featured rail, why-BnB, brand story, marquee, CTA
-- `src/components/three` — stationery models, hero scene, scroll-driven showcase scene, studio lighting
+- `src/app` — routes (home, aboutus, brand, categories, gallery, wholesale, request-quote, locations, contact-us,
+  privacy-policy, 404, sitemap, robots) and `api/` form endpoints; Arabic under `src/app/ar`
+- `src/components/home` — hero, intro, pinned showcase, collections, featured rail, why-BnB, brand story, marquee, CTA
+- `src/components/flat` — product cut-out art for the hero and showcase
+- `src/lib/mail` — Elastic Email transport and the email templates for every form
 - `src/data` — site copy, brands, collections, generated gallery & privacy text
 
 ## Accessibility & performance notes
 
-- `prefers-reduced-motion`: no WebGL, no smooth scrolling, static photo showcase, transforms disabled.
-- No WebGL / data-saver: photo fallbacks. 3D is code-split and only mounted near the viewport; render loops pause off-screen.
+- `prefers-reduced-motion`: no smooth scrolling, static showcase, transforms disabled.
+- Hero animations pause while the hero is off-screen.
 - Fonts are self-hosted (no build-time network).
