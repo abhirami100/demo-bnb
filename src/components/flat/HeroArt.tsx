@@ -27,28 +27,28 @@ const sizesFor = (w: number) =>
   `(min-width: 1024px) min(${r1(w * 0.5)}vw, ${r1(w * 0.62)}rem), (min-width: 640px) min(${r1(w * 0.84)}vw, ${r1(w * 0.42)}rem), min(${r1(w * 0.84)}vw, ${r1(w * 0.28)}rem)`;
 
 /*
- * Banner layout, scattered loosely: Colokit crayons in the centre partly under the Cello pen pack, the BnB red-car notebook (left) and
+ * Banner layout, scattered loosely: Colokit crayons top-centre above the Cello pen pack, the BnB red-car notebook (left) and
  * Pelikan pencils (right) beside them, and the pens, red FlexMARKER and Pelikan Textmarker lower down.
  * Angles keep every brand name reading upright. Ordered back → front.
  */
 const PIECES: Piece[] = [
-  { x: 0, y: 4, w: 27, r: -14, depth: 0.15, d: 0.42, desktopOnly: true, shadow: true, item: P.notebookRedCar },
+  { x: -4, y: -2, w: 36, r: -14, depth: 0.15, d: 0.42, shadow: true, item: P.notebookRedCar },
   // Pelikan pencils box (top-right)
-  { x: 80, y: -4, w: 15, r: 12, depth: 0.2, d: 0.3, shadow: true, item: P.pencilsPelikan },
-  // Colokit crayon fan (centre, its lower end tucked under the Cello pack)
-  { x: 21, y: 10, w: 60, r: -4, depth: 0.45, d: 0.15, shadow: true, item: P.crayonsColokit, priority: true },
+  { x: 77, y: -4, w: 20, r: 12, depth: 0.2, d: 0.3, shadow: true, item: P.pencilsPelikan },
+  // Colokit crayon fan (top-centre, just above the Cello pack)
+  { x: 24, y: 3, w: 49, r: -4, depth: 0.45, d: 0.15, shadow: true, item: P.crayonsColokit, priority: true },
   // glue stick (right)
-  { x: 78, y: 42, w: 19, r: -8, depth: 1.1, d: 0.96, shadow: true, item: P.glueStickFlexoffice },
+  { x: 76, y: 40, w: 25, r: -8, depth: 1.1, d: 0.96, shadow: true, item: P.glueStickFlexoffice },
   // Cello Tri-Mate pack (centre)
-  { x: 42, y: 40, w: 22, r: -2, depth: 0.6, d: 0.75, shadow: true, item: P.pensCelloTrimatePack },
+  { x: 39, y: 41, w: 27, r: -2, depth: 0.6, d: 0.75, shadow: true, item: P.pensCelloTrimatePack },
   // Cello Tri-Gold pen (left)
-  { x: 0, y: 60, w: 30, r: -20, depth: 0.9, d: 0.55, shadow: true, item: P.penCelloTrigold },
+  { x: -4, y: 64, w: 39, r: -20, depth: 0.9, d: 0.55, shadow: true, item: P.penCelloTrigold },
   // blue retractable pen (bottom-right)
-  { x: 58, y: 80, w: 28, r: -12, depth: 0.8, d: 0.68, shadow: true, item: P.penBlueTransparent },
+  { x: 63, y: 84, w: 35, r: -16, depth: 0.8, d: 0.68, shadow: true, item: P.penBlueTransparent },
   // red FlexMARKER (bottom)
-  { x: 14, y: 80, w: 40, r: -10, depth: 1, d: 0.62, shadow: true, item: P.markerRed },
+  { x: 6, y: 80, w: 53, r: -10, depth: 1, d: 0.62, shadow: true, item: P.markerRed },
   // Pelikan Textmarker (bottom edge)
-  { x: 36, y: 88, w: 26, r: 8, depth: 1.2, d: 0.9, shadow: true, item: P.textmarkerPelikan },
+  { x: 24, y: 89, w: 35, r: 6, depth: 1.2, d: 0.9, shadow: true, item: P.textmarkerPelikan },
 ];
 
 /**
