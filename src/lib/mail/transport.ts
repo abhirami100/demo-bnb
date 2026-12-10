@@ -29,11 +29,10 @@ export function getTransport(): Transporter {
   const user = process.env.ELASTIC_EMAIL_SMTP_USER;
   const pass = process.env.ELASTIC_EMAIL_SMTP_PASSWORD;
   if (!user || !pass) throw new Error("ELASTIC_EMAIL_SMTP_USER / ELASTIC_EMAIL_SMTP_PASSWORD are not set");
-  const port = Number(process.env.ELASTIC_EMAIL_SMTP_PORT || 587);
   transporter = createTransport({
-    host: process.env.ELASTIC_EMAIL_SMTP_HOST || "smtp.elasticemail.com",
-    port,
-    secure: port === 465, // 587 / 2525 upgrade with STARTTLS
+    host: "smtp.elasticemail.com",
+    port: 587,
+    secure: false, // 587 upgrades with STARTTLS
     auth: { user, pass },
   });
   return transporter;
