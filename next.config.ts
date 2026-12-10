@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
   distDir: process.env.NEXT_DIST_DIR || ".next",
   experimental: { globalNotFound: true },
+  // Don't let `next dev` generate an AGENTS.md file in the project root.
+  agentRules: false,
   env: { NEXT_PUBLIC_CATALOGUE_URL: catalogueUrl },
 };
 
