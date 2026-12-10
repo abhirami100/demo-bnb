@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { useI18n } from "@/i18n/I18nProvider";
-import { EMAIL_RE, FORM_ENDPOINTS, HONEYPOT, PHONE_RE, cleanPhone, errCls, inputCls, labelCls, postForm } from "./fields";
+import { EMAIL_RE, FORM_ENDPOINTS, HONEYPOT, PHONE_RE, cleanPhone, errCls, phoneInputProps, inputCls, labelCls, postForm } from "./fields";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Field = "name" | "email" | "number" | "message";
@@ -92,6 +92,7 @@ export function ContactForm() {
                 autoComplete={fd.autoComplete}
                 placeholder={fd.label}
                 required={fd.required}
+                {...(fd.type === "tel" ? phoneInputProps : {})}
                 dir={fd.type === "email" || fd.type === "tel" ? "ltr" : undefined}
                 aria-invalid={!!err}
                 aria-describedby={err ? `${fd.name}-err` : undefined}

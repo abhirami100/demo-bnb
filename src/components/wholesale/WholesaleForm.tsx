@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { useI18n } from "@/i18n/I18nProvider";
 import { getDict } from "@/i18n";
 import { brandName } from "@/data/localized";
-import { EMAIL_RE, FORM_ENDPOINTS, HONEYPOT, PHONE_RE, cleanPhone, postForm } from "@/components/contact/fields";
+import { EMAIL_RE, FORM_ENDPOINTS, HONEYPOT, PHONE_RE, cleanPhone, phoneInputProps, postForm } from "@/components/contact/fields";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Field = "company" | "name" | "email" | "number" | "city" | "business" | "interests" | "quantity";
@@ -111,6 +111,7 @@ export function WholesaleForm({ source = "wholesale" }: { source?: "wholesale" |
           autoComplete={autoComplete}
           placeholder={label}
           required
+          {...(type === "tel" ? phoneInputProps : {})}
           dir={ltr ? "ltr" : undefined}
           aria-invalid={!!err}
           aria-describedby={err ? `ws-${name}-err` : undefined}

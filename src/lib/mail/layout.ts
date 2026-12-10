@@ -1,4 +1,5 @@
 import { SITE } from "@/data/site";
+import { LOGO_CID } from "./logo";
 
 /** Brand colours (globals.css): indigo-deep, indigo, sun, ink, paper. */
 const C = { deep: "#12154d", indigo: "#2b3194", sun: "#f4d23c", ink: "#121318", soft: "#4b4c57", mute: "#8a8a94", paper: "#f3f0e9", line: "#e9e5db" };
@@ -44,10 +45,9 @@ export const button = (label: string, href: string) =>
 
 /**
  * Shared email shell: BnB header, white card, footer with the company contacts.
- * `origin` is the site the form was sent from, so the logo loads from the same deployment.
+ * The logo is an inline attachment (cid:), added by `deliver`, so it shows even when the site URL is not reachable.
  */
 export function layout({
-  origin,
   title,
   badge,
   body,
@@ -74,7 +74,7 @@ export function layout({
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;">
         <tr>
           <td style="background:${C.deep};padding:28px 36px;text-align:center;">
-            <img src="${esc(origin)}/brand-assets/logo-80.png" width="48" height="48" alt="${esc(SITE.name)}" style="display:block;margin:0 auto 10px;border:0;">
+            <img src="cid:${LOGO_CID}" width="48" height="48" alt="${esc(SITE.name)}" style="display:block;margin:0 auto 10px;border:0;">
             <p style="margin:0;color:#ffffff;font-size:20px;font-weight:700;">${esc(title)}</p>
             ${badge ? tag(badge) : ""}
           </td>

@@ -1,5 +1,6 @@
 import { EMAIL_RE, PHONE_RE, cleanPhone } from "@/components/contact/fields";
 import { getTransport, mailConfig } from "./transport";
+import { LOGO_CID, LOGO_PNG_BASE64 } from "./logo";
 import type { Locale, Mail } from "./templates";
 
 /** Field-length caps so a single request can't push huge payloads into the inbox. */
@@ -53,6 +54,8 @@ export const json = (body: { ok: boolean; error?: string; fields?: string[] }, s
 export async function deliver({ to, visitor, notification, autoReply }: { to: string; visitor: { name: string; email: string }; notification: Mail; autoReply: Mail }) {
   const { from } = mailConfig();
   const transport = getTransport();
+  // Inline logo referenced by the layout as cid:LOGO_CID.
+  const attachments = [{ filename: "bnb-logo.png", content: LOGO_PNG_BASE64, encoding: "base64", contentType: "image/png", cid: LOGO_CID, contentDisposition: "inline" as const }];
   await transport.sendMail({
     from,
     to,
@@ -60,9 +63,10 @@ export async function deliver({ to, visitor, notification, autoReply }: { to: st
     subject: notification.subject,
     html: notification.html,
     text: notification.text,
+    attachments,
   });
   try {
-    await transport.sendMail({ from, to: { name: visitor.name, address: visitor.email }, subject: autoReply.subject, html: autoReply.html, text: autoReply.text });
+    await transport.sendMail({ from, to: { name: visitor.name, address: visitor.email }, subject: autoReply.subject, html: autoReply.html, text: autoReply.text, attachments });
   } catch (err) {
     console.error("[mail] auto-reply failed", err);
   }
