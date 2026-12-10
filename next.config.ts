@@ -10,7 +10,7 @@ const CATALOGUE_PATH = "/catalogue/bnb-group-catalogue.pdf";
 const catalogueUrl = existsSync(`${__dirname}/public${CATALOGUE_PATH}`) ? CATALOGUE_PATH : "";
 
 /**
- * Standard Next.js server app (`next build` + `next start`): runs on Vercel now and on Cloudways (Node) later.
+ * Standard Next.js server app (`next build` + `next start`): served on https://bnbgroup.org.
  * The forms post to route handlers in src/app/api that send email through Elastic Email (see .env.example).
  * `trailingSlash` keeps the original URLs (/aboutus/, /contact-us/ …).
  * English lives at the original URLs, Arabic under /ar/ (two root layouts, so a global 404 page).

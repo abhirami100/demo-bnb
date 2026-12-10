@@ -2,8 +2,8 @@ import { createTransport, type Transporter } from "nodemailer";
 import { SITE } from "@/data/site";
 
 /**
- * Elastic Email over SMTP. Everything comes from environment variables so the same build runs on
- * Vercel (Project → Settings → Environment Variables) and Cloudways (Application → .env / env settings).
+ * Elastic Email over SMTP. Everything comes from environment variables
+ * (the server's environment, or a .env file next to package.json).
  * See .env.example for the full list.
  */
 export type MailConfig = {

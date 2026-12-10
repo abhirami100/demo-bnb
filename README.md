@@ -27,11 +27,11 @@ server; a hidden honeypot field and a per-IP rate limit (5 per 10 min) keep basi
 
 ## Deploy
 
-A standard Next.js server app, host-neutral (no Vercel-specific config):
+A standard Next.js server app, live at https://bnbgroup.org:
 
-- **Vercel (current preview)** — add the `.env.example` variables under Project → Settings → Environment Variables.
-- **Cloudways (production, later)** — Node.js application: `npm ci && npm run build`, then run `npm start`
-  (or `next start -p <port>`) under a process manager and point the domain at it; set the same environment variables.
+- Node.js application: `npm ci && npm run build`, then run `npm start` (or `next start -p <port>`) under a process
+  manager and point the domain at it.
+- Set the `.env.example` variables in the server's environment (or a `.env` file next to `package.json`).
 
 URLs are unchanged (`/aboutus/`, `/brand/`, `/gallery/`, `/contact-us/`, `/privacy-policy/`); `trailingSlash` keeps
 the trailing slashes.

@@ -36,7 +36,7 @@ export function rateLimited(req: Request) {
   return recent.length > LIMIT;
 }
 
-/** Public origin of the request (for links and the logo in emails); works behind Vercel / Cloudways proxies. */
+/** Public origin of the request (for links and the logo in emails); works behind a reverse proxy. */
 export function originOf(req: Request) {
   const env = process.env.NEXT_PUBLIC_SITE_URL;
   if (env) return env.replace(/\/$/, "");

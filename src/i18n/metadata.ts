@@ -20,7 +20,7 @@ export function rootMetadata(locale: Locale): Metadata {
     title: { default: t.seo.defaultTitle, template: "%s | BnB Group" },
     description: t.seo.defaultDescription,
     applicationName: "BnB Group",
-    icons: { icon: "/brand-assets/logo-80.png" },
+    icons: { icon: "/brand-assets/logo-80.png", apple: "/brand-assets/logo-80.png" },
     openGraph: {
       type: "website",
       siteName: t.seo.siteName,
