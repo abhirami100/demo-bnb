@@ -26,6 +26,18 @@ const nextConfig: NextConfig = {
   // Don't let `next dev` generate an AGENTS.md file in the project root.
   agentRules: false,
   env: { NEXT_PUBLIC_CATALOGUE_URL: catalogueUrl },
+  /**
+   * `next start` serves /public with `max-age=0`, so every visit re-downloads the photos.
+   * Images are cached for 30 days (and served stale for a further 7 while revalidating);
+   * replacing a file under the same name shows up within that window. `/_next/static` is already immutable.
+   */
+  async headers() {
+    const longCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }];
+    return ["/gallery/:path*", "/products/:path*", "/brand-assets/:path*", "/stores/:path*"].map((source) => ({
+      source,
+      headers: longCache,
+    }));
+  },
 };
 
 export default nextConfig;
