@@ -57,13 +57,14 @@ jobs:
                   host: ${{ env.CLOUDWAYS_HOST }}
                   username: ${{ env.CLOUDWAYS_USER }}
                   key: ${{ env.CLOUDWAYS_KEY }}
+                  envs: ELASTIC_EMAIL_SMTP_USER,ELASTIC_EMAIL_SMTP_PASSWORD,MAIL_FROM,MAIL_TO_CONTACT
                   script: |
                       podman load -i applications/wmsbmgcxee/public_html/bnb-next.tar
                       podman stop bnb-next-app || true
                       podman rm bnb-next-app || true
                       podman run \
-                      -e ELASTIC_EMAIL_SMTP_USER="$env.ELASTIC_EMAIL_SMTP_USER" \
-                      -e ELASTIC_EMAIL_SMTP_PASSWORD="$env.ELASTIC_EMAIL_SMTP_PASSWORD" \
-                      -e MAIL_FROM="$env.MAIL_FROM" \
-                      -e MAIL_TO_CONTACT="$env.MAIL_TO_CONTACT" \
+                      -e ELASTIC_EMAIL_SMTP_USER="$ELASTIC_EMAIL_SMTP_USER" \
+                      -e ELASTIC_EMAIL_SMTP_PASSWORD="$ELASTIC_EMAIL_SMTP_PASSWORD" \
+                      -e MAIL_FROM="$MAIL_FROM" \
+                      -e MAIL_TO_CONTACT="$MAIL_TO_CONTACT" \
                       -d -p 3000:3000 --name bnb-next-app bnb-next:latest
