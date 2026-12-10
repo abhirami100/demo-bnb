@@ -38,7 +38,7 @@ jobs:
                   --build-arg MAIL_TO_CONTACT=${{ env.MAIL_TO_CONTACT }} \
                   -t bnb-next:latest . -f Dockerfile
 
-            - name: Save Podman Image as TAR
+            - name: Save Podman Image as Compressed Version
               run: |
                   podman save -o bnb-next.tar bnb-next:latest
 
