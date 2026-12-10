@@ -32,10 +32,10 @@ jobs:
             - name: Build Podman Image
               run: |
                   podman build \
-                  --build-arg ELASTIC_EMAIL_SMTP_USER=${{ env.ELASTIC_EMAIL_SMTP_USER }} \
-                  --build-arg ELASTIC_EMAIL_SMTP_PASSWORD=${{ env.ELASTIC_EMAIL_SMTP_PASSWORD }} \
-                  --build-arg MAIL_FROM=${{ env.MAIL_FROM }} \
-                  --build-arg MAIL_TO_CONTACT=${{ env.MAIL_TO_CONTACT }} \
+                  --build-arg ELASTIC_EMAIL_SMTP_USER="$env.ELASTIC_EMAIL_SMTP_USER" \
+                  --build-arg ELASTIC_EMAIL_SMTP_PASSWORD="$env.ELASTIC_EMAIL_SMTP_PASSWORD" \
+                  --build-arg MAIL_FROM="$env.MAIL_FROM" \
+                  --build-arg MAIL_TO_CONTACT="$env.MAIL_TO_CONTACT" \
                   -t bnb-next:latest . -f Dockerfile
 
             - name: Save Podman Image as Compressed Version
@@ -62,8 +62,8 @@ jobs:
                       podman stop bnb-next-app || true
                       podman rm bnb-next-app || true
                       podman run \
-                      -e ELASTIC_EMAIL_SMTP_USER=${{ env.ELASTIC_EMAIL_SMTP_USER }} \
-                      -e ELASTIC_EMAIL_SMTP_PASSWORD=${{ env.ELASTIC_EMAIL_SMTP_PASSWORD }} \
-                      -e MAIL_FROM=${{ env.MAIL_FROM }} \
-                      -e MAIL_TO_CONTACT=${{ env.MAIL_TO_CONTACT }} \
+                      -e ELASTIC_EMAIL_SMTP_USER="$env.ELASTIC_EMAIL_SMTP_USER" \
+                      -e ELASTIC_EMAIL_SMTP_PASSWORD="$env.ELASTIC_EMAIL_SMTP_PASSWORD" \
+                      -e MAIL_FROM="$env.MAIL_FROM" \
+                      -e MAIL_TO_CONTACT="$env.MAIL_TO_CONTACT" \
                       -d -p 3000:3000 --name bnb-next-app bnb-next:latest
