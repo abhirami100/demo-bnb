@@ -26,8 +26,8 @@ ENV MAIL_TO_CONTACT=${MAIL_TO_CONTACT}
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Copy dependencies from deps stage
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/package.json ./
+COPY --from=base /app/node_modules ./node_modules
+COPY --from=base /app/package.json ./
 
 # Copy application source code
 COPY . .
