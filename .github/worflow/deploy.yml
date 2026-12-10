@@ -1,0 +1,69 @@
+name: Build and Deploy BNB E-Commerce
+
+on:
+    pull_request:
+        types:
+            - closed
+        branches:
+            - master-deploy
+
+jobs:
+    deploy:
+        if: github.event.pull_request.merged == true
+        runs-on: ubuntu-latest
+        env:
+            CLOUDWAYS_HOST: 167.71.231.176
+            CLOUDWAYS_USER: master_znnbbzcpnr
+            CLOUDWAYS_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+            ELASTIC_EMAIL_SMTP_USER: ${{ secrets.ELASTIC_EMAIL_SMTP_USER }}
+            ELASTIC_EMAIL_SMTP_PASSWORD: ${{ secrets.ELASTIC_EMAIL_SMTP_PASSWORD }}
+            MAIL_FROM: ${{ secrets.MAIL_FROM }}
+            MAIL_TO_CONTACT: ${{ secrets.MAIL_TO_CONTACT }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Install Podman
+              run: |
+                  sudo apt update
+                  sudo apt install -y podman
+
+            - name: Build Podman Image
+              run: |
+                  podman build \
+                  --build-arg ELASTIC_EMAIL_SMTP_USER=${{ env.ELASTIC_EMAIL_SMTP_USER }} \
+                  --build-arg ELASTIC_EMAIL_SMTP_PASSWORD=${{ env.ELASTIC_EMAIL_SMTP_PASSWORD }} \
+                  --build-arg MAIL_FROM=${{ env.MAIL_FROM }} \
+                  --build-arg MAIL_TO_CONTACT=${{ env.MAIL_TO_CONTACT }} \
+                  -t bnb-next:latest . -f Dockerfile
+
+            - name: Save Podman Image as TAR
+              run: |
+                  podman save -o bnb-next.tar bnb-next:latest
+
+            - name: Upload TAR to 3D React Server
+              uses: appleboy/scp-action@master
+              with:
+                  host: ${{ env.CLOUDWAYS_HOST }}
+                  username: ${{ env.CLOUDWAYS_USER }}
+                  key: ${{ env.CLOUDWAYS_KEY }}
+                  source: "bnb-next.tar"
+                  target: "applications/wmsbmgcxee/public_html/"
+
+            - name: Deploy and Run on Cloudways
+              uses: appleboy/ssh-action@master
+              with:
+                  host: ${{ env.CLOUDWAYS_HOST }}
+                  username: ${{ env.CLOUDWAYS_USER }}
+                  key: ${{ env.CLOUDWAYS_KEY }}
+                  script: |
+                      podman load -i applications/wmsbmgcxee/public_html/bnb-next.tar
+                      podman stop bnb-next-app || true
+                      podman rm bnb-next-app || true
+                      podman run \
+                      -e ELASTIC_EMAIL_SMTP_USER=${{ env.ELASTIC_EMAIL_SMTP_USER }} \
+                      -e ELASTIC_EMAIL_SMTP_PASSWORD=${{ env.ELASTIC_EMAIL_SMTP_PASSWORD }} \
+                      -e MAIL_FROM=${{ env.MAIL_FROM }} \
+                      -e MAIL_TO_CONTACT=${{ env.MAIL_TO_CONTACT }} \
+                      -d -p 3000:3000 --name bnb-next-app bnb-next:latest
