@@ -11,8 +11,6 @@ import { useLenis } from "@/components/providers/SmoothScroll";
 import { useI18n } from "@/i18n/I18nProvider";
 import { stripLocale, switchLocalePath } from "@/i18n/config";
 
-/** Kept in the mobile menu and footer, but left out of the desktop menu bar (client request). */
-const DESKTOP_HIDDEN = new Set<string>(["locations"]);
 
 const isActive = (pathname: string, href: string) => {
   const p = stripLocale(pathname);
@@ -108,7 +106,7 @@ export function Header() {
             <Logo tone={open ? "paper" : "ink"} />
             <nav aria-label={t.common.primaryNav} className="hidden xl:block">
               <ul className="flex items-center gap-0.5 rounded-full border border-line bg-card/60 p-1 backdrop-blur">
-                {MAIN_NAV.filter((item) => !DESKTOP_HIDDEN.has(item.key)).map((item) => {
+                {MAIN_NAV.map((item) => {
                   const active = isActive(pathname, item.href);
                   return (
                     <li key={item.href} className="relative">
