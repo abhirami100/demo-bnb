@@ -42,6 +42,11 @@ export const BRANCHES: Branch[] = [
   },
 ];
 
+/** New store (Dec 2026): Zeal International Co. | BnB Group — the first wholesale store in Dammam. Name/address text lives in the dictionaries (common.newStore*). */
+export const NEW_STORE = {
+  mapLink: "https://maps.app.goo.gl/dFDoXMogCHBN7Zsb6?g_st=ic",
+};
+
 export const BRANCH_BY_ID = Object.fromEntries(BRANCHES.map((b) => [b.id, b])) as Record<LocationId, Branch>;
 
 /**

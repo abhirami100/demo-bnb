@@ -4,10 +4,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useLenis } from "@/components/providers/SmoothScroll";
+import { NEW_STORE } from "@/data/locations";
 
 /** Grand-opening flyer for the new Dammam store. */
 const IMAGE = "/brand-assets/new-store.jpeg";
-const DIRECTIONS = "https://maps.app.goo.gl/dFDoXMogCHBN7Zsb6?g_st=ic";
+const DIRECTIONS = NEW_STORE.mapLink;
 /** The popup stops showing after this moment (end of 20 Dec, Riyadh time). Change or remove to extend. */
 const SHOW_UNTIL = new Date("2026-12-21T00:00:00+03:00");
 /** Shown once per browser session, so it doesn't reappear on every page. */

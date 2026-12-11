@@ -110,11 +110,11 @@ export const ar: Dict = {
 		hq: "المقر",
 		headOffice: "المقر الرئيسي",
 		branch: "فرع",
-		comingSoon: "قريباً",
-		openingSoon: "افتتاح قريب",
 		newStore: "متجر جديد",
-		newStoreBody:
-			"متجر جديد من بي إن بي يفتتح قريباً. ترقّبوا الإعلان عن الموقع وموعد الافتتاح.",
+		newStoreName: "شركة زيل إنترناشونال | مجموعة بي إن بي",
+		newStoreAddress: "4464 شارع الأمير منصور، العدامة، الدمام",
+		newStoreBody: "أول متجر جملة لنا في الدمام.",
+		newStoreSign: "جملة",
 		optional: "(اختياري)",
 		scroll: "مرّر",
 		scrollAria: "انتقل إلى المحتوى",
@@ -353,6 +353,7 @@ export const ar: Dict = {
 			directions: "الاتجاهات",
 			details: "تفاصيل الفرع",
 			call: "اتصال",
+			alsoIn: "نتواجد أيضاً في",
 			slot: "مكان لصورة / فيديو",
 		},
 		cta: {

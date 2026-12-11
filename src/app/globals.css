@@ -138,8 +138,8 @@
   }
   /* SplitText line masks: clip only vertically (that's what hides the slide-up). Clipping
      horizontally cut off italic serif accents and glyphs that overhang the line box. */
-  .split-line,
-  .split-line-mask {
+  .splitline,
+  .splitline-mask {
     overflow-x: visible !important;
     overflow-y: clip !important;
     padding-bottom: 0.08em;

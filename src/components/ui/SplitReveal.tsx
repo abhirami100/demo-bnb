@@ -29,7 +29,7 @@ export function SplitReveal({ as: Tag = "div", children, className, trigger = "s
         split = SplitText.create(el, {
           type: by === "lines" ? "lines" : "words,lines",
           mask: "lines",
-          linesClass: "split-line",
+          linesClass: "splitline", // no hyphen: GSAP names the mask by suffixing each word, so this gives "splitline-mask"
           autoSplit: true,
           onSplit(self) {
             const targets = by === "lines" ? self.lines : self.words;
