@@ -114,7 +114,6 @@ export const MAIN_NAV = [
 	{ key: "categories", href: "/categories/" },
 	{ key: "gallery", href: "/gallery/" },
 	{ key: "wholesale", href: "/wholesale/" },
-	{ key: "locations", href: "/locations/" },
 	{ key: "contact", href: "/contact-us/" },
 ] as const;
 export type NavKey = (typeof MAIN_NAV)[number]["key"];
