@@ -7,9 +7,7 @@ import type { NextConfig } from "next";
  * the file is missing so the site never links to a 404.
  */
 const CATALOGUE_PATH = "/catalogue/bnb-group-catalogue.pdf";
-const catalogueUrl = existsSync(`${__dirname}/public${CATALOGUE_PATH}`)
-	? CATALOGUE_PATH
-	: "";
+const catalogueUrl = existsSync(`${__dirname}/public${CATALOGUE_PATH}`) ? CATALOGUE_PATH : "";
 
 /**
  * Standard Next.js server app (`next build` + `next start`): served on https://bnbgroup.org.
