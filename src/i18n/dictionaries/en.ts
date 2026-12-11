@@ -108,11 +108,11 @@ export const en = {
 		hq: "HQ",
 		headOffice: "Head office",
 		branch: "Branch",
-		comingSoon: "Coming soon",
-		openingSoon: "Opening soon",
 		newStore: "New store",
-		newStoreBody:
-			"A new BnB store is opening soon. Watch this space for the location and opening date.",
+		newStoreName: "Zeal International Co. | BnB Group",
+		newStoreAddress: "4464 Prince Mansour St, Al Adamah, Dammam",
+		newStoreBody: "Our first wholesale store in Dammam.",
+		newStoreSign: "Wholesale",
 		optional: "(optional)",
 		scroll: "Scroll",
 		scrollAria: "Scroll to content",
@@ -241,6 +241,13 @@ export const en = {
 		close: "Hide offer",
 	},
 
+	storePopup: {
+		label: "Grand opening of our new store in Dammam",
+		alt: "You are cordially invited to the grand opening of Zeal International Company, BnB Group, on Saturday 12 December from 6:00 PM at 4464 Prince Mansour St, Al Adamah, Dammam. Wholesale and retail school and office stationery.",
+		close: "Close",
+		directions: "Get directions",
+	},
+
 	home: {
 		hero: {
 			eyebrow: "School & office stationery · Saudi Arabia",
@@ -346,6 +353,7 @@ export const en = {
 			directions: "Get directions",
 			details: "Branch details",
 			call: "Call",
+			alsoIn: "We are also available in",
 			slot: "Photo / video slot",
 		},
 		cta: {

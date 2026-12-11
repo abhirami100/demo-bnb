@@ -156,12 +156,12 @@ export function Hero() {
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href={l("/request-quote/")}
-                className="group inline-flex items-center gap-2 border-b-2 border-marker pb-0.5 font-semibold text-ink transition-colors hover:text-indigo"
+                className="group inline-flex items-center gap-1.5 border-b-2 border-marker pb-0.5 text-[0.95rem] font-semibold text-ink transition-colors hover:text-indigo"
               >
                 {t.common.wholesaleQuote}
                 <span aria-hidden className="rtl-flip transition-transform duration-500 ease-out-expo group-hover:translate-x-1">→</span>
               </Link>
-              <CatalogueLink className="min-h-0 border-0 p-0 ps-0 pe-0 text-sm" />
+              <CatalogueLink variant="inline" />
             </div>
           </motion.div>
         </div>

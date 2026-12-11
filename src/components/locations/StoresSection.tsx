@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BRANCHES, STORE_MEDIA } from "@/data/locations";
+import { BRANCHES, NEW_STORE, STORE_MEDIA, type Branch, type LocationId } from "@/data/locations";
 import { SITE } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitReveal } from "@/components/ui/SplitReveal";
@@ -15,82 +15,134 @@ const Pin = () => (
   </svg>
 );
 
-/** Branch cards: name, role, region, contact, directions and a link to the branch page. */
+/**
+ * Branch cards. Riyadh HQ is featured large beside the new Dammam store; the other cities are listed by
+ * name underneath. `exclude` drops one city (used on that city's own page).
+ */
 export function BranchCards({ exclude }: { exclude?: string }) {
-  const { t, l, locale } = useI18n();
-  const s = t.home.stores;
   const shown = BRANCHES.filter((b) => b.id !== exclude);
-  // With all four branches the grid is full, so the "coming soon" card runs the full width underneath.
-  const wide = shown.length % 2 === 0;
+  const hq = shown.find((b) => b.hq);
+  const rest = shown.filter((b) => !b.hq);
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {shown.map((b, i) => (
-        <li key={b.id}>
-          <Reveal
-            delay={i * 0.06}
-            className={cn(
-              "flex h-full flex-col rounded-[1.75rem] p-6 lg:p-7",
-              b.hq ? "bg-indigo text-paper" : "border border-line bg-card",
-            )}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <span className={cn("eyebrow inline-flex items-center gap-2", b.hq ? "text-sun" : "text-indigo")}>
-                <Pin />
-                {b.hq ? t.common.headOffice : t.common.branch}
-              </span>
-              <span className={cn("text-xs", b.hq ? "text-paper/60" : "text-ink-mute")}>{t.locations.regions[b.id]}</span>
-            </div>
-            <h3 className="mt-6 text-h3 font-semibold">{t.cities[b.id]}</h3>
-            {b.address && <p className={cn("mt-2 text-sm", b.hq ? "text-paper/75" : "text-ink-soft")}>{b.address[locale]}</p>}
-            <dl className={cn("mt-5 space-y-1 text-sm", b.hq ? "text-paper/80" : "text-ink-soft")}>
-              <div>
-                <dt className="sr-only">{s.call}</dt>
-                <dd>
-                  <a href={b.phone.href} dir="ltr" className="hover:underline">
-                    {b.phone.label}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="sr-only">{t.common.email}</dt>
-                <dd>
-                  <a href={`mailto:${b.email}`} className="hover:underline">
-                    {b.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-auto flex flex-wrap gap-2 pt-6">
-              <Link
-                href={l(`/locations/${b.id}/`)}
-                className={cn(
-                  "inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium transition-colors",
-                  b.hq ? "bg-paper text-ink hover:bg-sun" : "bg-ink text-paper hover:bg-indigo",
-                )}
-              >
-                {s.details}
-              </Link>
-              <a
-                href={b.mapLink}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  "inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors",
-                  b.hq ? "border-paper/30 hover:border-paper" : "border-ink/20 hover:border-ink",
-                )}
-              >
-                {s.directions}
-              </a>
-            </div>
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      {hq && (
+        <li className="sm:col-span-2 lg:col-span-3">
+          <Reveal className="h-full">
+            <HqCard b={hq} />
           </Reveal>
         </li>
-      ))}
-      <li className={cn(wide && "sm:col-span-2 lg:col-span-4")}>
-        <Reveal delay={shown.length * 0.06} className="h-full">
-          <ComingSoonCard wide={wide} />
+      )}
+      <li className={cn("sm:col-span-2", hq ? "lg:col-span-3" : "lg:col-span-6")}>
+        <Reveal delay={0.06} className="h-full">
+          <NewStoreCard />
         </Reveal>
       </li>
+      {rest.length > 0 && (
+        <li className="sm:col-span-2 lg:col-span-6">
+          <Reveal delay={0.12}>
+            <AlsoIn ids={rest.map((b) => b.id)} />
+          </Reveal>
+        </li>
+      )}
     </ul>
+  );
+}
+
+function Contact({ b, className }: { b: Branch; className: string }) {
+  const { t } = useI18n();
+  return (
+    <dl className={cn("space-y-1 text-sm", className)}>
+      <div>
+        <dt className="sr-only">{t.home.stores.call}</dt>
+        <dd>
+          <a href={b.phone.href} dir="ltr" className="hover:underline">
+            {b.phone.label}
+          </a>
+        </dd>
+      </div>
+      <div>
+        <dt className="sr-only">{t.common.email}</dt>
+        <dd>
+          <a href={`mailto:${b.email}`} className="hover:underline">
+            {b.email}
+          </a>
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
+/** Riyadh head office: the featured card. */
+function HqCard({ b }: { b: Branch }) {
+  const { t, l, locale } = useI18n();
+  const s = t.home.stores;
+  return (
+    <div className="relative isolate flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] bg-indigo p-6 text-paper shadow-[0_30px_60px_-30px_rgb(43_49_148/.7)] lg:p-8">
+      <div className="flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-2 rounded-full bg-sun px-3 py-1.5 text-xs font-bold tracking-[0.12em] text-ink uppercase">
+          <Pin />
+          {t.common.headOffice}
+        </span>
+        <span className="text-xs text-paper/60">{t.locations.regions[b.id]}</span>
+      </div>
+      <h3 className="mt-8 text-h2 font-semibold">{t.cities[b.id]}</h3>
+      {b.address && <p className="mt-2 text-sm text-paper/75">{b.address[locale]}</p>}
+      <Contact b={b} className="mt-5 text-paper/80" />
+      <div className="mt-auto flex flex-wrap gap-2 pt-8">
+        <Link href={l(`/locations/${b.id}/`)} className="inline-flex min-h-10 items-center rounded-full bg-paper px-4 text-sm font-medium text-ink transition-colors hover:bg-sun">
+          {s.details}
+        </Link>
+        <a
+          href={b.mapLink}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-10 items-center rounded-full border border-paper/30 px-4 text-sm font-medium transition-colors hover:border-paper"
+        >
+          {s.directions}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/** The other cities we serve: names and regions only, no contact or directions. */
+function AlsoIn({ ids }: { ids: LocationId[] }) {
+  const { t } = useI18n();
+  return (
+    <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-line bg-card p-6 lg:p-8">
+      {/* faint dotted "map" texture */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:radial-gradient(var(--color-line)_1.2px,transparent_1.2px)] [background-size:18px_18px] [mask-image:linear-gradient(to_left,#000,transparent_70%)] rtl:[mask-image:linear-gradient(to_right,#000,transparent_70%)]"
+      />
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="flex items-center gap-4 lg:col-span-4">
+          <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl bg-indigo text-paper">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z" />
+              <path d="M9 4v13M15 6.5v13" />
+            </svg>
+          </span>
+          <p className="text-xl font-semibold leading-tight tracking-[-0.02em] lg:text-2xl">{t.home.stores.alsoIn}</p>
+        </div>
+        <ul className={cn("grid gap-3 lg:col-span-8", ids.length >= 3 ? "sm:grid-cols-3" : ids.length === 2 ? "sm:grid-cols-2" : "")}>
+          {ids.map((id) => (
+            <li
+              key={id}
+              className="group flex items-center gap-3 rounded-2xl bg-paper-2/70 p-4 ring-1 ring-transparent transition-[background-color,box-shadow,transform] duration-500 ease-out-expo hover:-translate-y-0.5 hover:bg-paper hover:ring-indigo/20"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-indigo/10 text-indigo transition-colors duration-500 group-hover:bg-indigo group-hover:text-paper">
+                <Pin />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-lg font-semibold tracking-[-0.02em]">{t.cities[id]}</span>
+                <span className="block truncate text-xs text-ink-mute">{t.locations.regions[id]}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -98,11 +150,11 @@ export function BranchCards({ exclude }: { exclude?: string }) {
 const AWNING_MASK =
   "radial-gradient(circle at 50% 0, #000 68%, transparent 70%) bottom / 2.75rem 1.4rem repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 1.375rem) no-repeat";
 
-/** "New store — coming soon": a little shopfront with an awning and a swinging sign. */
-function ComingSoonCard({ wide }: { wide: boolean }) {
+/** New store: Zeal International Co. | BnB Group, Dammam — shopfront awning and a swinging sign. */
+function NewStoreCard() {
   const { t } = useI18n();
   return (
-    <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-indigo-deep text-paper shadow-[0_30px_60px_-30px_rgb(18_21_77/.6)]">
+    <div className="relative isolate flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] bg-indigo-deep text-paper shadow-[0_30px_60px_-30px_rgb(18_21_77/.6)]">
       {/* awning */}
       <div
         aria-hidden
@@ -116,33 +168,47 @@ function ComingSoonCard({ wide }: { wide: boolean }) {
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:36px_36px]"
       />
 
-      <div className={cn("flex flex-1 flex-col gap-6 px-6 pt-4 pb-6 lg:px-8", wide && "sm:flex-row sm:items-center sm:justify-between sm:gap-10")}>
-        <div className={cn(wide && "sm:max-w-xl")}>
-          <span className="eyebrow inline-flex items-center gap-2 text-sun">
+      <div className="flex flex-1 flex-col px-6 pt-4 pb-6 lg:px-8 lg:pb-8">
+        <div className="flex items-start justify-between gap-4">
+          <span className="eyebrow mt-2 inline-flex items-center gap-2 text-sun">
             <span aria-hidden className="relative flex size-2.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-sun opacity-70 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2.5 rounded-full bg-sun" />
             </span>
             {t.common.newStore}
           </span>
-          <h3 className={cn("mt-4 font-semibold leading-[0.95] tracking-[-0.03em]", wide ? "text-[clamp(2rem,4vw,3.4rem)]" : "text-h3")}>
-            {t.common.comingSoon}
-            <span className="text-sun">.</span>
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-paper/70 lg:text-base">{t.common.newStoreBody}</p>
+          {/* hanging sign */}
+          <div aria-hidden className="-mt-4 flex shrink-0 flex-col items-center">
+            <span className="block h-5 w-px bg-paper/50" />
+            <span className="sign-swing relative -mt-1 grid min-w-28 place-items-center rounded-xl border-2 border-ink bg-paper px-4 py-2 text-center text-ink shadow-[0_12px_0_-6px_var(--color-sun)]">
+              <span className="absolute -top-1.5 size-3 rounded-full border-2 border-ink bg-sun" />
+              <span className="mt-0.5 font-serif text-xs italic text-ink-soft">BnB</span>
+              <span className="text-sm font-bold tracking-[0.08em] uppercase">{t.common.newStoreSign}</span>
+            </span>
+          </div>
         </div>
 
-        {/* hanging "opening soon" sign */}
-        <div aria-hidden className={cn("relative mx-auto flex shrink-0 flex-col items-center", wide ? "sm:mx-0 sm:me-6" : "")}>
-          <span className="block h-6 w-px bg-paper/50" />
-          <span className="sign-swing relative -mt-1 grid min-w-36 place-items-center rounded-xl border-2 border-ink bg-paper px-5 py-3 text-center text-ink shadow-[0_14px_0_-6px_var(--color-sun)]">
-            <span className="absolute -top-1.5 size-3 rounded-full border-2 border-ink bg-sun" />
-            <span className="mt-1 font-serif text-sm italic text-ink-soft">BnB</span>
-            <span className="text-lg font-bold tracking-[0.08em] uppercase">{t.common.openingSoon}</span>
+        <h3 className="mt-6 text-h3 font-semibold leading-tight">{t.common.newStoreName}</h3>
+        <p className="mt-3 inline-flex items-start gap-2 text-sm text-paper/80">
+          <span className="mt-0.5 shrink-0 text-sun">
+            <Pin />
           </span>
+          {t.common.newStoreAddress}
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-paper/70">{t.common.newStoreBody}</p>
+
+        <div className="mt-auto flex flex-wrap gap-2 pt-8">
+          <a
+            href={NEW_STORE.mapLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-sun px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper"
+          >
+            {t.home.stores.directions}
+            <span aria-hidden className="rtl-flip">→</span>
+          </a>
         </div>
       </div>
-
     </div>
   );
 }

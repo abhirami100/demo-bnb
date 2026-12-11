@@ -3,6 +3,7 @@ import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { StorePopup } from "@/components/layout/StorePopup";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { DIR, getDict, localize, type Locale } from "@/i18n";
 import { SITE } from "@/data/site";
@@ -63,6 +64,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
             <main id="main">{children}</main>
             <Footer />
             <WhatsAppButton />
+            <StorePopup />
           </SmoothScroll>
         </I18nProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
