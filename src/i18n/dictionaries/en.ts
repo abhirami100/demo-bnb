@@ -241,6 +241,13 @@ export const en = {
 		close: "Hide offer",
 	},
 
+	storePopup: {
+		label: "Grand opening of our new store in Dammam",
+		alt: "You are cordially invited to the grand opening of Zeal International Company, BnB Group, on Saturday 12 December from 6:00 PM at 4464 Prince Mansour St, Al Adamah, Dammam. Wholesale and retail school and office stationery.",
+		close: "Close",
+		directions: "Get directions",
+	},
+
 	home: {
 		hero: {
 			eyebrow: "School & office stationery · Saudi Arabia",
